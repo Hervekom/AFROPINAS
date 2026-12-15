@@ -2,6 +2,7 @@ import {
   CalendarDays,
   ChartColumn,
   ExternalLink,
+  History,
   House,
   Images,
   KeyRound,
@@ -10,6 +11,7 @@ import {
   Mail,
   MapPin,
   Menu,
+  MessageSquareHeart,
   Scissors,
   ShoppingBag,
   Sparkles,
@@ -24,6 +26,8 @@ import { CollectionPanel } from './CollectionPanel';
 import { COLLECTION_CONFIGS } from './collections';
 import { HomePanel, MenuPanel } from './HomePanel';
 import { InboxPanel } from './InboxPanel';
+import { JournalPanel } from './JournalPanel';
+import { ReviewsPanel } from './ReviewsPanel';
 import { TextsPanel } from './TextsPanel';
 import { countNew, db } from './api';
 import { Badge, Button, Loading, Notice, PanelHeader, TextField } from './ui';
@@ -41,7 +45,7 @@ const COLLECTION_TABS: Record<CollectionName, Pick<Tab, 'icon' | 'description'>>
   products: { icon: ShoppingBag, description: 'Photos, prix, descriptions' },
   services: { icon: Scissors, description: 'Vos prestations' },
   gallery: { icon: Images, description: 'Vos réalisations' },
-  testimonials: { icon: Star, description: 'Les avis affichés' },
+  testimonials: { icon: Star, description: 'Ceux que vous gérez' },
   branches: { icon: MapPin, description: 'Vos salons' },
   showcase: { icon: LayoutGrid, description: 'Les six cartes' },
   trust: { icon: Sparkles, description: 'La bande dorée' },
@@ -57,6 +61,13 @@ const RESERVATIONS: Tab = {
   description: 'Les demandes reçues',
 };
 const MESSAGES: Tab = { id: 'messages', label: 'Messages', icon: Mail, description: 'Les questions reçues' };
+const REVIEWS: Tab = {
+  id: 'reviews',
+  label: 'Avis reçus',
+  icon: MessageSquareHeart,
+  description: 'À valider avant publication',
+};
+const JOURNAL: Tab = { id: 'journal', label: 'Journal', icon: History, description: 'Qui a fait quoi, et quand' };
 const TEXTS: Tab = {
   id: 'texts',
   label: 'Textes et images',
@@ -72,7 +83,8 @@ const CONTENT: Tab[] = [
   })),
   TEXTS,
 ];
-const SIDEBAR: Tab[] = [HOME, RESERVATIONS, MESSAGES, ...CONTENT, PASSWORD];
+const SECTIONS: Tab[] = [RESERVATIONS, MESSAGES, REVIEWS, ...CONTENT, JOURNAL, PASSWORD];
+const SIDEBAR: Tab[] = [HOME, ...SECTIONS];
 const BOTTOM_BAR: Tab[] = [HOME, RESERVATIONS, MESSAGES, CONTENT[0], MENU];
 const TAB_IDS = [...SIDEBAR, MENU].map((item) => item.id);
 
@@ -208,14 +220,20 @@ function Dashboard() {
   const [view, setView] = useState(() => ({ tab: tabFromAddress(), startWithNew: false, visit: 0 }));
   const [newReservations, setNewReservations] = useState(0);
   const [newMessages, setNewMessages] = useState(0);
+  const [newReviews, setNewReviews] = useState(0);
   const [dirty, setDirty] = useState(false);
   const { tab } = view;
   const collection = COLLECTION_CONFIGS.find((config) => config.name === tab);
-  const badges: Record<string, number> = { reservations: newReservations, messages: newMessages };
+  const badges: Record<string, number> = {
+    reservations: newReservations,
+    messages: newMessages,
+    reviews: newReviews,
+  };
 
   useEffect(() => {
     void countNew('reservations').then(setNewReservations);
     void countNew('contact_messages').then(setNewMessages);
+    void countNew('reviews').then(setNewReviews);
   }, []);
 
   useEffect(() => {
@@ -299,11 +317,15 @@ function Dashboard() {
         {tab === 'home' ? (
           <HomePanel newReservations={newReservations} newMessages={newMessages} onOpen={openTab} />
         ) : tab === 'menu' ? (
-          <MenuPanel items={[RESERVATIONS, MESSAGES, ...CONTENT, PASSWORD]} badges={badges} onOpen={openTab} onSignOut={signOut} />
+          <MenuPanel items={SECTIONS} badges={badges} onOpen={openTab} onSignOut={signOut} />
         ) : tab === 'reservations' ? (
           <InboxPanel key={view.visit} table="reservations" onNewCount={setNewReservations} />
         ) : tab === 'messages' ? (
           <InboxPanel key={view.visit} table="contact_messages" onNewCount={setNewMessages} />
+        ) : tab === 'reviews' ? (
+          <ReviewsPanel key={view.visit} onNewCount={setNewReviews} />
+        ) : tab === 'journal' ? (
+          <JournalPanel key={view.visit} />
         ) : tab === 'texts' ? (
           <TextsPanel key={view.visit} onDirtyChange={setDirty} />
         ) : collection ? (

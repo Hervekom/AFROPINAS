@@ -37,6 +37,36 @@ export interface MessageRow {
   message: string;
 }
 
+export interface ReviewRow {
+  id: string;
+  created_at: string;
+  status: 'pending' | 'published' | 'hidden';
+  author: string;
+  rating: number;
+  service: string;
+  quote: string;
+}
+
+/** Who made a change. Without an id, it was made in the Supabase dashboard. */
+export interface JournalActor {
+  actor_id: string | null;
+  actor_email: string | null;
+  actor_name: string | null;
+}
+
+export interface JournalRow extends JournalActor {
+  id: number;
+  created_at: string;
+  action: 'INSERT' | 'UPDATE' | 'DELETE';
+  section: string;
+  item_id: string;
+  item_label: string;
+  old_values: ItemData | null;
+  new_values: ItemData | null;
+}
+
+export const JOURNAL_PAGE = 50;
+type RequestTable = 'reservations' | 'contact_messages' | 'reviews';
 const MEDIA_BUCKET = 'site-media';
 const MAX_IMAGE_SIDE = 1600;
 
@@ -132,8 +162,8 @@ export async function listInbox<T>(
   return data as T[];
 }
 
-export async function countNew(table: 'reservations' | 'contact_messages'): Promise<number> {
-  const { data, error } = await db().from(table).select('id').eq('status', 'new').limit(300);
+export async function countNew(table: RequestTable): Promise<number> {
+  const { data, error } = await db().from(table).select('id').eq('status', table === 'reviews' ? 'pending' : 'new').limit(300);
   if (error) {
     console.error('Could not count the new requests:', error.message);
     return 0;
@@ -142,7 +172,7 @@ export async function countNew(table: 'reservations' | 'contact_messages'): Prom
 }
 
 export async function setInboxStatus(
-  table: 'reservations' | 'contact_messages',
+  table: RequestTable,
   id: string,
   status: string,
 ): Promise<void> {
@@ -152,12 +182,53 @@ export async function setInboxStatus(
 }
 
 export async function deleteInboxRow(
-  table: 'reservations' | 'contact_messages',
+  table: RequestTable,
   id: string,
 ): Promise<void> {
   const { data, error } = await db().from(table).delete().eq('id', id).select('id');
   check(error);
   checkChanged(data);
+}
+
+/** Reviews and the journal need the latest database migration. */
+function loadError(error: { code?: string; message: string }): Error {
+  console.error('Could not load the list:', error.message);
+  return new Error(
+    ['42P01', '42883', 'PGRST202', 'PGRST205'].includes(error.code ?? '')
+      ? 'Cette partie n’est pas encore activée : la mise à jour de la base de données reste à faire.'
+      : 'Le chargement a échoué. Vérifiez votre connexion, puis réessayez.',
+  );
+}
+
+export async function listReviews(): Promise<ReviewRow[]> {
+  const { data, error } = await db()
+    .from('reviews')
+    .select('id, created_at, status, author, rating, service, quote')
+    .order('created_at', { ascending: false })
+    .limit(300);
+  if (error) throw loadError(error);
+  return data as ReviewRow[];
+}
+
+/** One page of the journal, newest first, older than the given entry if any. */
+export async function listJournal(actor: string, before?: number): Promise<JournalRow[]> {
+  let query = db()
+    .from('admin_log')
+    .select('*')
+    .order('id', { ascending: false })
+    .limit(JOURNAL_PAGE);
+  if (actor === 'dashboard') query = query.is('actor_id', null);
+  else if (actor) query = query.eq('actor_id', actor);
+  if (before !== undefined) query = query.lt('id', before);
+  const { data, error } = await query;
+  if (error) throw loadError(error);
+  return data as JournalRow[];
+}
+
+export async function listJournalActors(): Promise<JournalActor[]> {
+  const { data, error } = await db().rpc('admin_log_actors');
+  if (error) throw loadError(error);
+  return data as JournalActor[];
 }
 
 function toBlob(canvas: HTMLCanvasElement, type: string): Promise<Blob | null> {

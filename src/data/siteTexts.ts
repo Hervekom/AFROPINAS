@@ -182,6 +182,15 @@ export const SITE_TEXT_GROUPS = [
     ],
   },
   {
+    id: 'map',
+    label: 'Carte',
+    fields: [
+      { key: 'map.eyebrow', label: 'Petit titre', value: 'Find Us', max: 40 },
+      { key: 'map.title', label: 'Titre', value: 'Get to Our Studios', max: 60 },
+      { key: 'map.button', label: 'Bouton d’itinéraire', value: 'Get Directions', max: 24 },
+    ],
+  },
+  {
     id: 'footer',
     label: 'Bas de page et Google',
     fields: [

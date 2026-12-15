@@ -1,19 +1,43 @@
 import { Star } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useClientStore } from '../../context/ClientStoreContext';
 import { CLIENT_TESTIMONIALS } from '../../data/brand';
 import { t } from '../../data/siteTexts';
+import { loadReviews, type ClientReview } from '../../lib/reviews';
+import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
+import { ReviewForm } from './ReviewForm';
 
-export function ClientTestimonialsSection() {
+export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: () => void }) {
+  const { currentUser } = useClientStore();
+  // Null until the database answers, or when it cannot take reviews.
+  const [clientReviews, setClientReviews] = useState<ClientReview[] | null>(null);
+  const [writing, setWriting] = useState(false);
+  const [sent, setSent] = useState(false);
+  const reviews = [
+    ...(clientReviews ?? []).map((review) => ({ ...review, avatarSrc: '' })),
+    ...CLIENT_TESTIMONIALS.map((review) => ({ ...review, rating: 5 })),
+  ];
+
+  useEffect(() => {
+    let cancelled = false;
+    loadReviews()
+      .then((list) => !cancelled && setClientReviews(list))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const [pageIndex, setPageIndex] = useState(0);
   const pageSize = 3;
-  const totalPages = Math.ceil(CLIENT_TESTIMONIALS.length / pageSize);
-  const visibleReviews = CLIENT_TESTIMONIALS.slice(
+  const totalPages = Math.ceil(reviews.length / pageSize);
+  const visibleReviews = reviews.slice(
     pageIndex * pageSize,
     pageIndex * pageSize + pageSize,
   );
 
-  if (CLIENT_TESTIMONIALS.length === 0) return null;
+  if (reviews.length === 0 && !clientReviews) return null;
 
   return (
     <section id="reviews" className="bg-[#050403] py-14 sm:py-18">
@@ -60,13 +84,13 @@ export function ClientTestimonialsSection() {
                 >
                   “
                 </span>
-                <p className="-mt-1 text-xs leading-relaxed text-[#EFE9DF]">{review.quote}</p>
+                <p className="-mt-1 text-xs leading-relaxed break-words text-[#EFE9DF]">{review.quote}</p>
 
-                <div className="mt-3 flex items-center gap-1" aria-label="5 out of 5 stars">
+                <div className="mt-3 flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
                   {[0, 1, 2, 3, 4].map((star) => (
                     <Star
                       key={star}
-                      className="h-3 w-3 fill-[#D4AA56] text-[#D4AA56]"
+                      className={`h-3 w-3 text-[#D4AA56] ${star < review.rating ? 'fill-[#D4AA56]' : ''}`}
                       aria-hidden="true"
                     />
                   ))}
@@ -106,6 +130,36 @@ export function ClientTestimonialsSection() {
             );
           })}
         </div>
+
+        {clientReviews ? (
+          <div className="mt-6 text-center">
+            {sent ? (
+              <p role="status" className="text-sm text-[#E8C97E]">
+                Thank you! Your review will appear here once our team has approved it.
+              </p>
+            ) : !currentUser ? (
+              <>
+                <p className="mb-3 text-sm text-[#D0C8BC]">You need a client account to leave a review.</p>
+                <LuxuryButton variant="secondary" size="md" onClick={onOpenAccount}>
+                  Sign in to leave a review
+                </LuxuryButton>
+              </>
+            ) : writing ? (
+              <ReviewForm
+                initialName={currentUser.fullName}
+                onCancel={() => setWriting(false)}
+                onSent={() => {
+                  setWriting(false);
+                  setSent(true);
+                }}
+              />
+            ) : (
+              <LuxuryButton variant="secondary" size="md" onClick={() => setWriting(true)}>
+                Leave a review
+              </LuxuryButton>
+            )}
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -13,7 +13,7 @@ import { Button, INPUT_CLASS, Loading, Notice, PanelHeader } from './ui';
 
 type InboxTable = 'reservations' | 'contact_messages';
 
-const STATUS_LABELS: Record<InboxTable, Record<string, string>> = {
+export const STATUS_LABELS: Record<InboxTable, Record<string, string>> = {
   reservations: {
     new: 'Nouvelle',
     confirmed: 'Confirmée',

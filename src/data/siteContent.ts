@@ -85,7 +85,7 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     isPortrait: false,
   },
   testimonials: { quote: '', author: '', service: '', avatarSrc: '' },
-  branches: { city: '', name: '', address: '', specialty: '', availabilityNote: '' },
+  branches: { city: '', name: '', address: '', mapPlace: '', specialty: '', availabilityNote: '' },
   showcase: {
     shortTitleTop: '',
     shortTitleBottom: '',
@@ -124,11 +124,18 @@ function writeCache(content: SiteContent): void {
   }
 }
 
+// Built-in entries, for the fields that a stored entry does not have yet.
+const DEFAULT_ITEMS = new Map(
+  (Object.keys(COLLECTIONS) as CollectionName[]).flatMap((name) =>
+    COLLECTIONS[name].map((item) => [`${name}/${item.id}`, item] as const),
+  ),
+);
+
 function applySiteContent(content: SiteContent): void {
   for (const name of Object.keys(COLLECTIONS) as CollectionName[]) {
     const items = content.items
       .filter((row) => row.collection === name)
-      .map((row) => ({ ...BLANK_ITEMS[name], ...row.data, id: row.id }));
+      .map((row) => ({ ...BLANK_ITEMS[name], ...DEFAULT_ITEMS.get(`${name}/${row.id}`), ...row.data, id: row.id }));
     if (items.length === 0 && REQUIRED_COLLECTIONS.includes(name)) continue;
     const target = COLLECTIONS[name] as unknown[];
     target.splice(0, target.length, ...items);

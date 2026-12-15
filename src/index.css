@@ -192,3 +192,8 @@ input[type="date"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The floating Home button never covers a field in use. */
+body:has(input:focus, textarea:focus, select:focus) .home-button {
+  display: none;
+}

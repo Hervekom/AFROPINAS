@@ -43,6 +43,8 @@ export interface BranchLocation {
   city: string;
   name: string;
   address: string;
+  /** Where the map points, when the address is not precise enough. */
+  mapPlace: string;
   specialty: string;
   availabilityNote: string;
 }
@@ -229,6 +231,7 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     city: 'Pasig City',
     name: 'AFROPINAS Flagship Lounge',
     address: 'ACM Building, Ground Floor, De Castro, Pasig',
+    mapPlace: '',
     specialty: 'Full Salon, African Hairstyles, Nails, Makeup, Spa & Photography Studio',
     availabilityNote: 'Appointments & Walk-In Inquiries',
   },
@@ -237,6 +240,8 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
     city: 'Taguig City',
     name: 'AFROPINAS Barbershop',
     address: 'Lakeview Building, Taguig',
+    // Google Maps knows the barbershop but not this address.
+    mapPlace: 'AfroPinas Barbershop, Taguig',
     specialty: 'Precision Fades, Beard Grooming, Braids & Men’s Styling',
     availabilityNote: 'Appointments & Walk-In Inquiries',
   },
