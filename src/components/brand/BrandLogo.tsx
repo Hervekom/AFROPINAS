@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BRAND_IDENTITY } from '../../data/brand';
+import { t } from '../../data/siteTexts';
 
 interface BrandLogoProps {
   variant?: 'header' | 'footer';
@@ -20,7 +21,7 @@ export function BrandLogo({ variant = 'header', onClick, className = '' }: Brand
     <div className={`relative overflow-hidden bg-[#050403] ${frameClass} ${className}`}>
       {!imageError ? (
         <img
-          src={BRAND_IDENTITY.officialLogoSrc}
+          src={t('image.logo')}
           alt={BRAND_IDENTITY.officialLogoAlt}
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}

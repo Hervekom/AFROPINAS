@@ -1,4 +1,4 @@
-import { BRAND_IMAGES } from '../../data/brand';
+import { t } from '../../data/siteTexts';
 
 /**
  * Renders the arched collage backdrop from the official AFROPINAS logo banner
@@ -9,7 +9,7 @@ export function PageHeroBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <img
-        src={BRAND_IMAGES.officialLogo}
+        src={t('image.logo')}
         alt=""
         referrerPolicy="no-referrer"
         className="h-full w-full object-cover object-center opacity-55"

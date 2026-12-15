@@ -1,5 +1,5 @@
 import { Check } from 'lucide-react';
-import { BRAND_IMAGES } from '../../data/brand';
+import { t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
 
 interface AboutBranchesSplitSectionProps {
@@ -7,13 +7,6 @@ interface AboutBranchesSplitSectionProps {
   onExploreServices?: () => void;
   onExploreAbout?: () => void;
 }
-
-const STUDIO_HIGHLIGHTS = [
-  'ACM Building, Ground Floor, De Castro Pasig',
-  'AFROPINAS Barbershop, Lakeview Building, Taguig',
-  'Haircuts, African Hairstyles, Nails & Makeup',
-  'Body Scrub, Massage, Facials & Photo Studio',
-] as const;
 
 export function AboutBranchesSplitSection({
   onOpenBooking,
@@ -27,7 +20,7 @@ export function AboutBranchesSplitSection({
           {/* Left Card: About Us with Vivid Right Salon Interior Photo */}
           <article className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[2px] border border-[#D4AA56]/40 bg-[#080605] p-6 sm:min-h-[340px] sm:p-9">
             <img
-              src={BRAND_IMAGES.interior}
+              src={t('image.about')}
               alt="AFROPINAS luxury black-and-gold salon interior"
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-center"
@@ -39,28 +32,28 @@ export function AboutBranchesSplitSection({
 
             <div className="relative z-10 max-w-xs">
               <span className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">
-                About Us
+                {t('home.about.eyebrow')}
               </span>
               <h2 className="mt-2 font-display text-3xl font-medium leading-tight text-[#FFFFFF]">
-                Where Beauty
-                <span className="block">Meets Excellence</span>
+                {t('home.about.title1')}
+                <span className="block">{t('home.about.title2')}</span>
               </h2>
               <p className="mt-4 text-xs leading-relaxed text-[#E5DDD0]">
-                AFROPINAS is a luxury beauty salon, barbershop, wellness sanctuary, and photography
-                studio in the Philippines—uniting African beauty heritage and modern Filipino
-                craftsmanship.
+                {t('home.about.text')}
               </p>
             </div>
 
             <div className="relative z-10 mt-6">
-              <p className="font-display text-3xl italic text-[#E8C97E]">Afropinas</p>
+              <p className="font-display text-3xl italic text-[#E8C97E]">
+                {t('home.about.signature')}
+              </p>
               <div className="mt-4">
                 <LuxuryButton
                   variant="secondary"
                   size="md"
-                  onClick={onExploreAbout ?? (() => onOpenBooking('pasig'))}
+                  onClick={onExploreAbout ?? (() => onOpenBooking())}
                 >
-                  Know More About Us
+                  {t('button.about')}
                 </LuxuryButton>
               </div>
             </div>
@@ -69,7 +62,7 @@ export function AboutBranchesSplitSection({
           {/* Right Card: Pasig & Taguig Studios with Vivid Right Barber Studio Photo */}
           <article className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[2px] border border-[#D4AA56]/40 bg-[#080605] p-6 sm:min-h-[340px] sm:p-9">
             <img
-              src={BRAND_IMAGES.barber}
+              src={t('image.studios')}
               alt="AFROPINAS Barbershop tailored fade and grooming craft"
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-top"
@@ -81,19 +74,18 @@ export function AboutBranchesSplitSection({
 
             <div className="relative z-10 max-w-sm">
               <span className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">
-                AFROPINAS Studios
+                {t('home.studios.eyebrow')}
               </span>
               <h2 className="mt-2 font-display text-3xl font-medium leading-tight text-[#FFFFFF]">
-                Two Destinations,
-                <span className="block">One Standard</span>
+                {t('home.studios.title1')}
+                <span className="block">{t('home.studios.title2')}</span>
               </h2>
               <p className="mt-3 text-xs leading-relaxed text-[#E5DDD0]">
-                Visit our Pasig flagship beauty lounge or our Taguig barbershop for precision
-                styling, restorative wellness, and portrait photography.
+                {t('home.studios.text')}
               </p>
 
               <ul className="mt-4 space-y-2">
-                {STUDIO_HIGHLIGHTS.map((item) => (
+                {tLines('home.studios.points').map((item) => (
                   <li key={item} className="flex items-start gap-2 text-xs text-[#FAF6EE]">
                     <Check
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]"
@@ -108,11 +100,11 @@ export function AboutBranchesSplitSection({
             <div className="relative z-10 mt-6">
               {onExploreServices ? (
                 <LuxuryButton variant="primary" size="md" onClick={onExploreServices}>
-                  Explore Services
+                  {t('button.services')}
                 </LuxuryButton>
               ) : (
                 <LuxuryButton variant="primary" size="md" href="/services">
-                  Explore Services
+                  {t('button.services')}
                 </LuxuryButton>
               )}
             </div>

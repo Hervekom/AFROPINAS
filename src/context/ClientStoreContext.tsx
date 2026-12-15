@@ -44,7 +44,7 @@ export interface ClientProfile {
   fullName: string;
   email: string;
   phone: string;
-  preferredBranchId: 'pasig' | 'taguig';
+  preferredBranchId: string;
   createdAt: string;
 }
 
@@ -52,7 +52,7 @@ interface RegisterInput {
   fullName: string;
   email: string;
   phone: string;
-  preferredBranchId: 'pasig' | 'taguig';
+  preferredBranchId: string;
   password: string;
 }
 
@@ -64,7 +64,7 @@ interface LoginInput {
 interface UpdateProfileInput {
   fullName: string;
   phone: string;
-  preferredBranchId: 'pasig' | 'taguig';
+  preferredBranchId: string;
 }
 
 type ActionResult = { ok: true } | { ok: false; error: string };
@@ -161,8 +161,8 @@ function mergeCartLists(base: CartItem[], incoming: CartItem[]): CartItem[] {
   return Array.from(map.values());
 }
 
-function toBranchId(value: unknown): ClientProfile['preferredBranchId'] {
-  return value === 'taguig' ? 'taguig' : 'pasig';
+function toBranchId(value: unknown): string {
+  return (BRANCH_LOCATIONS.find((branch) => branch.id === value) ?? BRANCH_LOCATIONS[0]).id;
 }
 
 function getBranchName(branchId: string): string {

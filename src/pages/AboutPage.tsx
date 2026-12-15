@@ -4,7 +4,8 @@ import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { AboutBranchesSplitSection } from '../components/sections/AboutBranchesSplitSection';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { MetricsStripSection } from '../components/sections/MetricsStripSection';
-import { BRANCH_LOCATIONS, BRAND_IDENTITY } from '../data/brand';
+import { BRANCH_LOCATIONS } from '../data/brand';
+import { CONTACT, t } from '../data/siteTexts';
 
 interface AboutPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
@@ -20,25 +21,23 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
 
         <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-12 text-center lg:px-8 lg:pt-20 lg:pb-16">
           <p className="text-[11px] font-medium tracking-[0.26em] text-[#D4AA56] uppercase">
-            Our Heritage &amp; Studios
+            {t('about.eyebrow')}
           </p>
 
           <h1 className="mt-3 font-display text-4xl font-medium uppercase tracking-[0.06em] leading-[1.06] sm:text-5xl lg:text-[58px]">
-            <span className="text-champagne-gradient">About AFROPINAS</span>
+            <span className="text-champagne-gradient">{t('about.title')}</span>
           </h1>
 
           <div className="mx-auto mt-5 flex max-w-md items-center gap-2.5 sm:gap-3">
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             <span className="text-[10px] font-medium tracking-[0.1em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
-              Barbershop · Fashion · Wellness · Studio
+              {t('about.subtitle')}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
           </div>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">
-            Born in the Philippines, AFROPINAS bridges African beauty culture and modern Filipino
-            salon craftsmanship—offering haircare, protective braiding, barbering, nails, makeup,
-            wellness rituals, and studio photography under one roof.
+            {t('about.text')}
           </p>
 
           <div className="mt-7 flex justify-center">
@@ -61,10 +60,10 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="text-[11px] font-medium tracking-[0.24em] text-[#D4AA56] uppercase">
-              Visit Us
+              {t('about.locations.eyebrow')}
             </span>
             <h2 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF] sm:text-4xl">
-              Pasig &amp; Taguig Locations
+              {t('about.locations.title')}
             </h2>
           </div>
 
@@ -97,14 +96,14 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF6EE]/10 pt-5">
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#D0C8BC]">
                     <a
-                      href={BRAND_IDENTITY.contact.phoneHref}
+                      href={CONTACT.phoneHref}
                       className="inline-flex items-center gap-1.5 hover:text-[#E8C97E]"
                     >
                       <Phone className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
-                      <span className="tabular-nums">{BRAND_IDENTITY.contact.phone}</span>
+                      <span className="tabular-nums">{CONTACT.phone}</span>
                     </a>
                     <a
-                      href={BRAND_IDENTITY.contact.whatsappHref}
+                      href={CONTACT.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 hover:text-[#E8C97E]"
@@ -113,7 +112,7 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
                       <span>WhatsApp</span>
                     </a>
                     <a
-                      href={BRAND_IDENTITY.contact.emailHref}
+                      href={CONTACT.emailHref}
                       className="inline-flex items-center gap-1.5 hover:text-[#E8C97E]"
                     >
                       <Mail className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
@@ -136,7 +135,7 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
         </div>
       </section>
 
-      <ConversionBannerSection onOpenBooking={() => onOpenBooking('pasig')} />
+      <ConversionBannerSection onOpenBooking={() => onOpenBooking()} />
     </div>
   );
 }

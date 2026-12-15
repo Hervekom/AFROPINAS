@@ -43,14 +43,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [preferredBranchId, setPreferredBranchId] = useState<'pasig' | 'taguig'>('pasig');
+  const [preferredBranchId, setPreferredBranchId] = useState(BRANCH_LOCATIONS[0].id);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
 
   // Signed-in profile fields
   const [editName, setEditName] = useState('');
   const [editPhone, setEditPhone] = useState('');
-  const [editBranchId, setEditBranchId] = useState<'pasig' | 'taguig'>('pasig');
+  const [editBranchId, setEditBranchId] = useState(BRANCH_LOCATIONS[0].id);
   const [profileSaved, setProfileSaved] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
@@ -210,7 +210,8 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 <p className="truncate text-xs font-medium text-[#FFFFFF]">{currentUser.email}</p>
                 <p className="mt-0.5 text-[11px] text-[#9A9082]">
                   Home Studio:{' '}
-                  {currentUser.preferredBranchId === 'taguig' ? 'Taguig City' : 'Pasig City'}
+                  {BRANCH_LOCATIONS.find((branch) => branch.id === currentUser.preferredBranchId)
+                    ?.city ?? BRANCH_LOCATIONS[0].city}
                 </p>
               </div>
 
@@ -326,7 +327,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                           key={branch.id}
                           type="button"
                           onClick={() => {
-                            setEditBranchId(branch.id as 'pasig' | 'taguig');
+                            setEditBranchId(branch.id);
                             setProfileSaved(false);
                           }}
                           className={`rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
@@ -509,7 +510,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                         <button
                           key={branch.id}
                           type="button"
-                          onClick={() => setPreferredBranchId(branch.id as 'pasig' | 'taguig')}
+                          onClick={() => setPreferredBranchId(branch.id)}
                           className={`rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                             active
                               ? 'border-[#D4AA56] bg-[#14100B] text-[#FFFFFF]'

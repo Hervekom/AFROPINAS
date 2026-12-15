@@ -1,6 +1,7 @@
 import { Calendar, Menu, ShoppingBag, User, X } from 'lucide-react';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
+import { t, type SiteTextKey } from '../../data/siteTexts';
 import { BrandLogo } from '../brand/BrandLogo';
 import { LuxuryButton } from '../brand/LuxuryButton';
 
@@ -15,18 +16,18 @@ interface NavbarProps {
 }
 
 const NAV_LINKS: Array<{
-  label: string;
+  labelKey: SiteTextKey;
   page: AppPage;
   href: string;
   sectionId?: string;
 }> = [
-  { label: 'Home', page: 'home', href: '/' },
-  { label: 'About Us', page: 'about', href: '/about' },
-  { label: 'Services', page: 'services', href: '/services' },
-  { label: 'Products', page: 'products', href: '/products' },
-  { label: 'Gallery', page: 'gallery', href: '/gallery' },
-  { label: 'Reviews', page: 'home', href: '/#reviews', sectionId: 'reviews' },
-  { label: 'Contact Us', page: 'contact', href: '/contact' },
+  { labelKey: 'nav.home', page: 'home', href: '/' },
+  { labelKey: 'nav.about', page: 'about', href: '/about' },
+  { labelKey: 'nav.services', page: 'services', href: '/services' },
+  { labelKey: 'nav.products', page: 'products', href: '/products' },
+  { labelKey: 'nav.gallery', page: 'gallery', href: '/gallery' },
+  { labelKey: 'nav.reviews', page: 'home', href: '/#reviews', sectionId: 'reviews' },
+  { labelKey: 'nav.contact', page: 'contact', href: '/contact' },
 ];
 
 export function Navbar({
@@ -61,6 +62,8 @@ export function Navbar({
   };
 
   const firstName = currentUser?.fullName.split(' ')[0];
+  // Medium screens only have room for the first word of the button.
+  const [bookFirstWord, ...bookOtherWords] = t('button.book').split(' ');
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#D4AA56]/20 bg-[#050403]/95 backdrop-blur-md">
@@ -82,7 +85,7 @@ export function Navbar({
 
             return (
               <a
-                key={item.label}
+                key={item.labelKey}
                 href={item.href}
                 onClick={(e) => handleLinkClick(e, item.page, item.sectionId)}
                 className={`relative py-1.5 transition-colors duration-150 hover:text-[#E8C97E] whitespace-nowrap shrink-0 ${
@@ -91,7 +94,7 @@ export function Navbar({
                     : 'border-b border-transparent'
                 }`}
               >
-                {item.label}
+                {t(item.labelKey)}
               </a>
             );
           })}
@@ -145,7 +148,8 @@ export function Navbar({
           >
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             <span>
-              Book <span className="hidden lg:inline">Appointment</span>
+              {bookFirstWord}
+              <span className="hidden lg:inline"> {bookOtherWords.join(' ')}</span>
             </span>
           </LuxuryButton>
 
@@ -168,14 +172,14 @@ export function Navbar({
               const isActive = item.page === currentPage && !item.sectionId;
               return (
                 <a
-                  key={item.label}
+                  key={item.labelKey}
                   href={item.href}
                   onClick={(e) => handleLinkClick(e, item.page, item.sectionId)}
                   className={`flex min-h-[44px] items-center text-xs font-medium tracking-[0.16em] uppercase transition-colors hover:text-[#E8C97E] ${
                     isActive ? 'text-[#E8C97E]' : 'text-[#FAF6EE]'
                   }`}
                 >
-                  {item.label}
+                  {t(item.labelKey)}
                 </a>
               );
             })}
@@ -217,7 +221,7 @@ export function Navbar({
                 className="w-full"
               >
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                Book Appointment
+                {t('button.book')}
               </LuxuryButton>
             </div>
           </nav>

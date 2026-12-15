@@ -1,7 +1,9 @@
-import { Calendar, Crown, Gem, Heart, Scissors, ShieldCheck, Sparkles, Star } from 'lucide-react';
+import { Calendar, Crown, Star } from 'lucide-react';
 import { useState } from 'react';
-import { BRAND_IDENTITY, BRAND_IMAGES, TRUST_PILLARS } from '../../data/brand';
+import { BRAND_IDENTITY, TRUST_PILLARS } from '../../data/brand';
+import { t } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
+import { SiteIcon } from '../brand/SiteIcon';
 
 interface HeroSectionProps {
   onOpenBooking: () => void;
@@ -9,27 +11,14 @@ interface HeroSectionProps {
 }
 
 const TRUST_AVATARS = [
-  { src: BRAND_IMAGES.heroPortrait, alt: 'AFROPINAS hairstyling client' },
-  { src: BRAND_IMAGES.braids, alt: 'AFROPINAS African braids client' },
-  { src: BRAND_IMAGES.makeup, alt: 'AFROPINAS makeup client' },
-  { src: BRAND_IMAGES.barber, alt: 'AFROPINAS barbershop client' },
-];
+  { key: 'image.client1', alt: 'AFROPINAS hairstyling client' },
+  { key: 'image.client2', alt: 'AFROPINAS African braids client' },
+  { key: 'image.client3', alt: 'AFROPINAS makeup client' },
+  { key: 'image.client4', alt: 'AFROPINAS barbershop client' },
+] as const;
 
-function TrustIcon({ iconKey }: { iconKey: (typeof TRUST_PILLARS)[number]['iconKey'] }) {
-  const iconClass = 'h-6 w-6 shrink-0 text-[#D4AA56] stroke-[1.35]';
-  switch (iconKey) {
-    case 'gem':
-      return <Gem className={iconClass} aria-hidden="true" />;
-    case 'scissors':
-      return <Scissors className={iconClass} aria-hidden="true" />;
-    case 'shield':
-      return <ShieldCheck className={iconClass} aria-hidden="true" />;
-    case 'sparkles':
-      return <Sparkles className={iconClass} aria-hidden="true" />;
-    case 'heart':
-      return <Heart className={iconClass} aria-hidden="true" />;
-  }
-}
+// Columns of the trust bar on large screens, by number of entries.
+const TRUST_COLUMNS = ['', 'lg:grid-cols-1', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4'];
 
 export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionProps) {
   const [heroImgError, setHeroImgError] = useState(false);
@@ -45,10 +34,10 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
           <div className="relative z-20 flex flex-col items-center pt-10 pb-8 text-center sm:py-12 lg:col-span-6 lg:py-16">
             <h1 className="font-display font-medium uppercase tracking-[0.04em] leading-[1.02]">
               <span className="block text-2xl text-[#FFFFFF] sm:text-3xl lg:text-[38px]">
-                Beauty. Luxury.
+                {t('hero.title1')}
               </span>
               <span className="text-champagne-gradient mt-1 block text-4xl sm:text-5xl lg:text-[62px]">
-                Confidence.
+                {t('hero.title2')}
               </span>
             </h1>
 
@@ -59,28 +48,27 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
             <div className="mt-2 flex w-full max-w-md items-center gap-2.5 sm:gap-3">
               <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
               <span className="text-[10px] font-medium tracking-[0.14em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
-                AFROPINAS Salon &amp; Studio
+                {t('hero.subtitle')}
               </span>
               <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             </div>
 
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[#E5DDD0]">
-              Experience world-class African hairstyles, barbering, beauty, wellness &amp; studio
-              photography in Pasig and Taguig.
+              {t('hero.text')}
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <LuxuryButton variant="primary" size="lg" onClick={onOpenBooking}>
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                Book Appointment
+                {t('button.book')}
               </LuxuryButton>
               {onExploreServices ? (
                 <LuxuryButton variant="secondary" size="lg" onClick={onExploreServices}>
-                  Explore Services
+                  {t('button.services')}
                 </LuxuryButton>
               ) : (
                 <LuxuryButton variant="secondary" size="lg" href="#services">
-                  Explore Services
+                  {t('button.services')}
                 </LuxuryButton>
               )}
             </div>
@@ -92,7 +80,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
                   return (
                     <img
                       key={avatar.alt}
-                      src={avatar.src}
+                      src={t(avatar.key)}
                       alt={avatar.alt}
                       referrerPolicy="no-referrer"
                       className={`h-10 w-10 rounded-full border border-[#D4AA56]/80 object-cover object-top bg-[#120E0A] ${zClasses[index] ?? 'z-0'}`}
@@ -102,7 +90,9 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
               </div>
               <div className="text-left">
                 <p className="text-xs font-medium text-[#FFFFFF]">
-                  Trusted by <span className="tabular-nums text-[#E8C97E]">1000+</span> Happy Clients
+                  {t('hero.trust.before')}{' '}
+                  <span className="tabular-nums text-[#E8C97E]">{t('hero.trust.number')}</span>{' '}
+                  {t('hero.trust.after')}
                 </p>
                 <div className="mt-1 flex items-center gap-1" aria-label="5 out of 5 stars">
                   {[0, 1, 2, 3, 4].map((star) => (
@@ -150,7 +140,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
 
                   <g clipPath="url(#heroCurvedPortraitClip)">
                     <image
-                      href={BRAND_IMAGES.heroPortrait}
+                      href={t('image.hero')}
                       x="0"
                       y="0"
                       width="600"
@@ -200,32 +190,40 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
                   />
                 </svg>
                 <span className="font-display text-3xl font-semibold leading-none text-[#E8C97E] tabular-nums">
-                  2
+                  {t('hero.crest.number')}
                 </span>
                 <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase">
-                  Studios
+                  {t('hero.crest.label')}
                 </span>
               </div>
               <p className="-mt-1 text-[10px] font-medium tracking-[0.22em] text-[#E8C97E] uppercase">
-                Pasig · Taguig
+                {t('hero.crest.places')}
               </p>
             </div>
           </div>
         </div>
       </div>
 
-      {/* 5-Column Veined Trust Bar */}
+      {/* Veined Trust Bar */}
+      {TRUST_PILLARS.length > 0 ? (
       <div className="luxury-veined-band border-y border-[#D4AA56]/30">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-y-1 py-2 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-[#D4AA56]/20 lg:py-0">
+          <div
+            className={`grid grid-cols-2 gap-y-1 py-2 sm:grid-cols-3 lg:divide-x lg:divide-[#D4AA56]/20 lg:py-0 ${
+              TRUST_COLUMNS[TRUST_PILLARS.length] ?? 'lg:grid-cols-5'
+            }`}
+          >
             {TRUST_PILLARS.map((item, idx) => (
               <div
                 key={item.id}
                 className={`flex items-center justify-center gap-2.5 px-2 py-3 sm:gap-3 sm:px-4 sm:py-4 ${
-                  idx === TRUST_PILLARS.length - 1 ? 'col-span-2 sm:col-span-1' : ''
+                  idx === TRUST_PILLARS.length - 1 && idx % 2 === 0 ? 'col-span-2 sm:col-span-1' : ''
                 }`}
               >
-                <TrustIcon iconKey={item.iconKey} />
+                <SiteIcon
+                  iconKey={item.iconKey}
+                  className="h-6 w-6 shrink-0 text-[#D4AA56] stroke-[1.35]"
+                />
                 <div className="text-left leading-tight">
                   <p className="text-[10px] font-semibold tracking-[0.12em] text-[#E8C97E] uppercase sm:text-[11px] sm:tracking-[0.14em]">
                     {item.topLabel}
@@ -239,6 +237,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
           </div>
         </div>
       </div>
+      ) : null}
     </section>
   );
 }

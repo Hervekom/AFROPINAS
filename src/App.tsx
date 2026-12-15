@@ -10,7 +10,7 @@ import { ConversionBannerSection } from './components/sections/ConversionBannerS
 import { HeroSection } from './components/sections/HeroSection';
 import { MetricsStripSection } from './components/sections/MetricsStripSection';
 import { ServicesShowcaseSection } from './components/sections/ServicesShowcaseSection';
-import { BEAUTY_PRODUCTS, SERVICE_PILLARS } from './data/brand';
+import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from './data/brand';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -43,9 +43,9 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [inquiryMode, setInquiryMode] = useState<InquiryMode>('appointment');
-  const [selectedBranchId, setSelectedBranchId] = useState('pasig');
-  const [selectedServiceTitle, setSelectedServiceTitle] = useState(SERVICE_PILLARS[0].title);
-  const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0].name);
+  const [selectedBranchId, setSelectedBranchId] = useState(BRANCH_LOCATIONS[0].id);
+  const [selectedServiceTitle, setSelectedServiceTitle] = useState(DETAILED_SERVICE_CATALOG[0].title);
+  const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0]?.name ?? '');
 
   useEffect(() => {
     const handlePopState = () => {
@@ -97,14 +97,17 @@ export default function App() {
     });
   }, []);
 
-  const handleOpenBooking = (branchId = 'pasig', serviceTitle = SERVICE_PILLARS[0].title) => {
+  const handleOpenBooking = (
+    branchId = BRANCH_LOCATIONS[0].id,
+    serviceTitle = DETAILED_SERVICE_CATALOG[0].title,
+  ) => {
     setInquiryMode('appointment');
     setSelectedBranchId(branchId);
     setSelectedServiceTitle(serviceTitle);
     setBookingOpen(true);
   };
 
-  const handleInquireProduct = (productName: string, branchId = 'pasig') => {
+  const handleInquireProduct = (productName: string, branchId = BRANCH_LOCATIONS[0].id) => {
     setInquiryMode('product');
     setSelectedBranchId(branchId);
     setSelectedProductName(productName);
@@ -116,7 +119,7 @@ export default function App() {
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
-        onOpenBooking={() => handleOpenBooking('pasig')}
+        onOpenBooking={() => handleOpenBooking()}
         onOpenCart={() => setCartOpen(true)}
         onOpenAccount={() => setAccountOpen(true)}
       />
@@ -132,7 +135,7 @@ export default function App() {
         ) : currentPage === 'products' ? (
           <ProductsPage
             onInquireProduct={handleInquireProduct}
-            onOpenBooking={() => handleOpenBooking('pasig')}
+            onOpenBooking={() => handleOpenBooking()}
             onOpenCart={() => setCartOpen(true)}
           />
         ) : currentPage === 'gallery' ? (
@@ -142,11 +145,11 @@ export default function App() {
         ) : (
           <>
             <HeroSection
-              onOpenBooking={() => handleOpenBooking('pasig')}
+              onOpenBooking={() => handleOpenBooking()}
               onExploreServices={() => handleNavigate('services')}
             />
             <ServicesShowcaseSection
-              onSelectServiceForBooking={(serviceTitle) => handleOpenBooking('pasig', serviceTitle)}
+              onSelectServiceForBooking={(serviceTitle) => handleOpenBooking(undefined, serviceTitle)}
               onViewAllServices={() => handleNavigate('services')}
             />
             <AboutBranchesSplitSection
@@ -156,7 +159,7 @@ export default function App() {
             />
             <MetricsStripSection />
             <ClientTestimonialsSection />
-            <ConversionBannerSection onOpenBooking={() => handleOpenBooking('pasig')} />
+            <ConversionBannerSection onOpenBooking={() => handleOpenBooking()} />
           </>
         )}
       </main>

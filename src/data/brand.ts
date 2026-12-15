@@ -1,19 +1,41 @@
+export type SiteIconKey =
+  | 'sparkles'
+  | 'crown'
+  | 'scissors'
+  | 'hand'
+  | 'flower'
+  | 'camera'
+  | 'gem'
+  | 'shield'
+  | 'heart'
+  | 'users'
+  | 'award'
+  | 'map';
+
 export interface ServiceShowcaseCard {
   id: string;
   shortTitleTop: string;
   shortTitleBottom: string;
-  iconKey: 'hair' | 'braids' | 'barber' | 'nails' | 'spa' | 'studio';
+  iconKey: SiteIconKey;
   imageSrc: string;
   imageAlt: string;
-  serviceTitle: string;
+  isPortrait: boolean;
+  /** Id of the service that opens in the booking form. */
+  serviceId: string;
 }
 
-export interface ServicePillar {
-  number: string;
-  title: string;
-  category: 'Hair & Barber' | 'Beauty & Nails' | 'Wellness & Studio';
-  subtitle: string;
-  highlights: string[];
+export interface TrustPillar {
+  id: string;
+  iconKey: SiteIconKey;
+  topLabel: string;
+  bottomLabel: string;
+}
+
+export interface StudioMetric {
+  id: string;
+  iconKey: SiteIconKey;
+  value: string;
+  label: string;
 }
 
 export interface BranchLocation {
@@ -34,26 +56,32 @@ export interface ClientTestimonial {
 }
 
 export interface DetailedServiceItem {
-  number: string;
   id: string;
   title: string;
-  category: 'Hair & Barber' | 'Beauty & Nails' | 'Wellness & Studio';
+  category: string;
   eyebrow: string;
   description: string;
   craftFocus: string[];
   branchNote: string;
+  /** Branch selected first in the booking form. */
+  branchId: string;
   imageSrc: string;
   imageAlt: string;
+  isPortrait: boolean;
 }
 
 export interface ProductItem {
   id: string;
   name: string;
-  category: 'Hair & Scalp' | 'Braids & Styling' | 'Beard & Grooming' | 'Skin & Body';
+  category: string;
+  /** Free text such as "₱850". Nothing is displayed when it is empty. */
+  price: string;
   subtitle: string;
   description: string;
   keyNotes: string[];
   branchAvailability: string;
+  /** Branch selected first in the reservation form. */
+  branchId: string;
   imageSrc: string;
   imageAlt: string;
 }
@@ -61,14 +89,18 @@ export interface ProductItem {
 export interface GalleryItem {
   id: string;
   title: string;
-  category: 'Hair & Braids' | 'Barber & Fades' | 'Nails & Makeup' | 'Wellness & Studio';
+  category: string;
   caption: string;
-  serviceTitle: string;
-  branchId: 'pasig' | 'taguig';
+  serviceId: string;
+  branchId: string;
   imageSrc: string;
   imageAlt: string;
-  isPortrait?: boolean;
+  isPortrait: boolean;
 }
+
+// Default content of the website. When the database is reachable, the lists
+// below are replaced at start-up by what was saved in the admin area
+// (see siteContent.ts). They stay as a fallback when it is not.
 
 export const BRAND_IMAGES = {
   officialLogo: '/assets/aistudio/43526adda7791b6593575ea523ff2bc_893d1659.jpg',
@@ -91,165 +123,103 @@ export const BRAND_IMAGES = {
 export const BRAND_IDENTITY = {
   name: 'AFROPINAS',
   tagline: 'BARBERSHOP · FASHION · WELLNESS · PHOTOGRAPHY',
-  officialLogoSrc: BRAND_IMAGES.officialLogo,
   officialLogoAlt:
     'Official AFROPINAS gold emblem featuring camera, feminine and masculine silhouettes, scissors, and Barbershop, Fashion, Wellness, Photography tagline',
-  contact: {
-    phone: '+63 947 928 5946',
-    phoneHref: 'tel:+639479285946',
-    whatsapp: '+63 956 127 0625',
-    whatsappHref: 'https://wa.me/639561270625',
-    email: 'afropinas@gmail.com',
-    emailHref: 'mailto:afropinas@gmail.com',
-  },
 } as const;
 
-export const TRUST_PILLARS = [
+export const TRUST_PILLARS: TrustPillar[] = [
   {
     id: 'products',
-    iconKey: 'gem' as const,
+    iconKey: 'gem',
     topLabel: 'PREMIUM',
     bottomLabel: 'QUALITY PRODUCTS',
   },
   {
     id: 'stylists',
-    iconKey: 'scissors' as const,
+    iconKey: 'scissors',
     topLabel: 'EXPERT',
     bottomLabel: 'PROFESSIONALS',
   },
   {
     id: 'hygiene',
-    iconKey: 'shield' as const,
+    iconKey: 'shield',
     topLabel: 'HYGIENE',
     bottomLabel: '& SAFETY',
   },
   {
     id: 'craft',
-    iconKey: 'sparkles' as const,
+    iconKey: 'sparkles',
     topLabel: 'AFRICAN &',
     bottomLabel: 'FILIPINO CRAFT',
   },
   {
     id: 'clients',
-    iconKey: 'heart' as const,
+    iconKey: 'heart',
     topLabel: '1000+',
     bottomLabel: 'HAPPY CLIENTS',
   },
-] as const;
+];
 
 export const SERVICE_SHOWCASE_CARDS: ServiceShowcaseCard[] = [
   {
     id: 'hair-styling',
     shortTitleTop: 'HAIR CARE',
     shortTitleBottom: '& STYLING',
-    iconKey: 'hair',
+    iconKey: 'sparkles',
     imageSrc: BRAND_IMAGES.hairColor,
     imageAlt: 'Hair coloring, glossing, and restorative salon care at AFROPINAS',
-    serviceTitle: 'Hair Color & Treatments',
+    isPortrait: true,
+    serviceId: 'hair-color-treatments',
   },
   {
     id: 'african-braids',
     shortTitleTop: 'AFRICAN',
     shortTitleBottom: 'HAIRSTYLES',
-    iconKey: 'braids',
+    iconKey: 'crown',
     imageSrc: BRAND_IMAGES.braids,
     imageAlt: 'Intricate neat knotless braids styled at AFROPINAS',
-    serviceTitle: 'African Hairstyles',
+    isPortrait: true,
+    serviceId: 'african-hairstyles',
   },
   {
     id: 'makeup-beauty',
     shortTitleTop: 'MAKEUP',
     shortTitleBottom: '& BEAUTY',
-    iconKey: 'studio',
+    iconKey: 'camera',
     imageSrc: BRAND_IMAGES.makeup,
     imageAlt: 'Editorial luxury makeup and complexion artistry at AFROPINAS',
-    serviceTitle: 'Makeup & Beauty',
+    isPortrait: true,
+    serviceId: 'makeup-beauty',
   },
   {
     id: 'nail-art',
     shortTitleTop: 'NAIL ART',
     shortTitleBottom: '& EXTENSIONS',
-    iconKey: 'nails',
+    iconKey: 'hand',
     imageSrc: BRAND_IMAGES.nails,
     imageAlt: 'Sculpted burgundy and champagne-gold chrome nails',
-    serviceTitle: 'Nails',
+    isPortrait: false,
+    serviceId: 'nails',
   },
   {
     id: 'body-spa',
     shortTitleTop: 'BODY SPA',
     shortTitleBottom: '& FACIALS',
-    iconKey: 'spa',
+    iconKey: 'flower',
     imageSrc: BRAND_IMAGES.bodyMassage,
     imageAlt: 'Candlelit restorative spa massage and botanical body scrub',
-    serviceTitle: 'Body Scrub & Massage',
+    isPortrait: false,
+    serviceId: 'body-scrub-massage',
   },
   {
     id: 'barber-studio',
     shortTitleTop: 'BARBER &',
     shortTitleBottom: 'PHOTO STUDIO',
-    iconKey: 'barber',
+    iconKey: 'scissors',
     imageSrc: BRAND_IMAGES.barber,
     imageAlt: 'Precision fades and studio grooming at AFROPINAS Barbershop',
-    serviceTitle: 'Haircuts & Hairstyling',
-  },
-];
-
-export const SERVICE_PILLARS: ServicePillar[] = [
-  {
-    number: '01',
-    title: 'Haircuts & Hairstyling',
-    category: 'Hair & Barber',
-    subtitle: 'Tailored precision cuts, fades, beard sculpting, and signature blowouts',
-    highlights: ['Executive Fades & Taper Cuts', 'Beard Line-Ups & Hot Towel', 'Bespoke Styling'],
-  },
-  {
-    number: '02',
-    title: 'African Hairstyles',
-    category: 'Hair & Barber',
-    subtitle: 'Protective artistry honoring texture, symmetry, and long-wear comfort',
-    highlights: ['Knotless & Box Braids', 'Cornrows & Stitch Braids', 'Locs & Hair Extensions'],
-  },
-  {
-    number: '03',
-    title: 'Hair Color & Treatments',
-    category: 'Hair & Barber',
-    subtitle: 'Rich dimensional toning paired with restorative moisture rituals',
-    highlights: ['Custom Color & Glossing', 'Deep Protein & Hydration Masks', 'Scalp Therapy'],
-  },
-  {
-    number: '04',
-    title: 'Nails',
-    category: 'Beauty & Nails',
-    subtitle: 'Sculpted extensions, mirror-finish gel color, and clean cuticle care',
-    highlights: ['Gel Extensions & Nail Art', 'Luxury Manicure & Pedicure', 'Velvet & Chrome Finishes'],
-  },
-  {
-    number: '05',
-    title: 'Makeup & Beauty',
-    category: 'Beauty & Nails',
-    subtitle: 'Radiant complexion artistry crafted across every skin tone and undertone',
-    highlights: ['Editorial & Event Glam', 'Bridal Complexion Artistry', 'Lash & Brow Definition'],
-  },
-  {
-    number: '06',
-    title: 'Body Scrub & Massage',
-    category: 'Wellness & Studio',
-    subtitle: 'Restorative spa rituals for circulation, relaxation, and luminous skin',
-    highlights: ['Aromatherapy Full-Body Massage', 'Botanical Exfoliating Scrubs', 'Tension Release'],
-  },
-  {
-    number: '07',
-    title: 'Facial Treatment',
-    category: 'Wellness & Studio',
-    subtitle: 'Targeted dermal care for clarity, hydration, and balanced radiance',
-    highlights: ['Deep Pore Cleansing', 'Brightening & Hydration Rituals', 'Soothing Aftercare'],
-  },
-  {
-    number: '08',
-    title: 'Photography & Studio',
-    category: 'Wellness & Studio',
-    subtitle: 'In-house editorial portrait sessions immediately following your styling',
-    highlights: ['Beauty & Fashion Portraits', 'Studio Lighting Direction', 'Lookbook Sessions'],
+    isPortrait: true,
+    serviceId: 'haircuts-hairstyling',
   },
 ];
 
@@ -272,13 +242,13 @@ export const BRANCH_LOCATIONS: BranchLocation[] = [
   },
 ];
 
-export const STUDIO_METRICS = [
-  { id: 'clients', value: '1000+', label: 'Happy Clients', iconKey: 'users' as const },
-  { id: 'disciplines', value: '8', label: 'House Disciplines', iconKey: 'award' as const },
-  { id: 'pillars', value: '4', label: 'Lifestyle Pillars', iconKey: 'sparkles' as const },
-  { id: 'branches', value: '2', label: 'Metro Studios', iconKey: 'map' as const },
-  { id: 'satisfaction', value: '100%', label: 'Tailored Care', iconKey: 'heart' as const },
-] as const;
+export const STUDIO_METRICS: StudioMetric[] = [
+  { id: 'clients', value: '1000+', label: 'Happy Clients', iconKey: 'users' },
+  { id: 'disciplines', value: '8', label: 'House Disciplines', iconKey: 'award' },
+  { id: 'pillars', value: '4', label: 'Lifestyle Pillars', iconKey: 'sparkles' },
+  { id: 'branches', value: '2', label: 'Metro Studios', iconKey: 'map' },
+  { id: 'satisfaction', value: '100%', label: 'Tailored Care', iconKey: 'heart' },
+];
 
 export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
   {
@@ -333,7 +303,6 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
 
 export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
-    number: '01',
     id: 'haircuts-hairstyling',
     title: 'Haircuts & Hairstyling',
     category: 'Hair & Barber',
@@ -346,11 +315,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Layered women’s cuts, silk presses, and signature blowouts',
     ],
     branchNote: 'Pasig Lounge & Taguig Barbershop',
+    branchId: 'taguig',
     imageSrc: BRAND_IMAGES.barber,
     imageAlt: 'Tailored fade and beard grooming at AFROPINAS Barbershop',
+    isPortrait: true,
   },
   {
-    number: '02',
     id: 'african-hairstyles',
     title: 'African Hairstyles',
     category: 'Hair & Barber',
@@ -363,11 +333,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Loc maintenance, twists, weaves, and seamless extensions',
     ],
     branchNote: 'Pasig Lounge & Taguig Barbershop',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.braids,
     imageAlt: 'Master stylist parting and braiding neat knotless braids at AFROPINAS',
+    isPortrait: true,
   },
   {
-    number: '03',
     id: 'hair-color-treatments',
     title: 'Hair Color & Treatments',
     category: 'Hair & Barber',
@@ -380,11 +351,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Soothing scalp detoxification and curl-defining therapy',
     ],
     branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.hairColor,
     imageAlt: 'Stylist applying warm honey-bronze color gloss and treatment at AFROPINAS',
+    isPortrait: true,
   },
   {
-    number: '04',
     id: 'nails',
     title: 'Nails',
     category: 'Beauty & Nails',
@@ -397,11 +369,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Restorative spa manicure and pedicure grooming',
     ],
     branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.nails,
     imageAlt: 'Sculpted burgundy and champagne-gold almond nails at AFROPINAS',
+    isPortrait: false,
   },
   {
-    number: '05',
     id: 'makeup-beauty',
     title: 'Makeup & Beauty',
     category: 'Beauty & Nails',
@@ -414,11 +387,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Precision brow sculpting and custom lash placement',
     ],
     branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.makeup,
     imageAlt: 'Editorial luxury makeup artistry featuring golden shimmer and sculpted glow',
+    isPortrait: true,
   },
   {
-    number: '06',
     id: 'body-scrub-massage',
     title: 'Body Scrub & Massage',
     category: 'Wellness & Studio',
@@ -431,11 +405,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Warm aromatic oil rituals in tranquil treatment suites',
     ],
     branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.bodyMassage,
     imageAlt: 'Candlelit aromatherapy back massage and botanical body scrub ritual',
+    isPortrait: false,
   },
   {
-    number: '07',
     id: 'facial-treatment',
     title: 'Facial Treatment',
     category: 'Wellness & Studio',
@@ -448,11 +423,12 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Relaxing facial massage to support natural luminosity',
     ],
     branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.spa,
     imageAlt: 'Calm candlelit facial treatment ritual at AFROPINAS wellness lounge',
+    isPortrait: false,
   },
   {
-    number: '08',
     id: 'photography-studio',
     title: 'Photography & Studio',
     category: 'Wellness & Studio',
@@ -465,8 +441,10 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Seamless post-styling shoots for events and milestones',
     ],
     branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.photoStudio,
     imageAlt: 'AFROPINAS in-house photography studio with warm studio lighting',
+    isPortrait: false,
   },
 ];
 
@@ -475,11 +453,13 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     id: 'revitalize-hair-serum',
     name: 'Hair & Scalp Conditioning Elixir',
     category: 'Hair & Scalp',
+    price: '',
     subtitle: 'Salon Hair Serum & Deep Moisture Mask',
     description:
       'Salon-curated hair elixir and moisture treatment mask designed to keep textured and styled hair soft, manageable, and conditioned between appointments.',
     keyNotes: ['Scalp Care', 'Daily Moisture', 'Natural & Styled Hair'],
     branchAvailability: 'Pasig & Taguig Inquiries',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.productHairElixir,
     imageAlt: 'Matte-black and champagne-gold hair serum dropper and moisture mask jar',
   },
@@ -487,11 +467,13 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     id: 'braid-sheen-edge-kit',
     name: 'Braid Sheen Mist & Edge Control',
     category: 'Braids & Styling',
+    price: '',
     subtitle: 'Protective Style Care & Satin Hair Wrap',
     description:
       'Lightweight edge styling pomade paired with a finishing braid mist and satin wrap to support neat protective hairstyles at home.',
     keyNotes: ['Edge Styling', 'Protective Care', 'Satin Wrap Set'],
     branchAvailability: 'Pasig & Taguig Inquiries',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.productBraidCare,
     imageAlt: 'Braid sheen spray, edge control jar, and black satin wrap on dark marble',
   },
@@ -499,11 +481,13 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     id: 'gentleman-beard-ritual',
     name: 'Signature Beard Oil & Sculpting Balm',
     category: 'Beard & Grooming',
+    price: '',
     subtitle: 'Conditioning Oil, Balm & Grooming Brush',
     description:
       'Barbershop grooming trio featuring beard conditioning oil, sculpting balm, and a firm bristle brush for neat daily beard maintenance.',
     keyNotes: ['Beard Conditioning', 'Clean Shaping', 'Daily Grooming'],
     branchAvailability: 'Taguig & Pasig Inquiries',
+    branchId: 'taguig',
     imageSrc: BRAND_IMAGES.productBeardKit,
     imageAlt: 'Matte-black and gold beard oil bottle, sculpting balm tin, and wooden grooming brush',
   },
@@ -511,11 +495,13 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     id: 'botanical-body-scrub-serum',
     name: 'Body Scrub & Facial Glow Ritual',
     category: 'Skin & Body',
+    price: '',
     subtitle: 'Exfoliating Body Scrub, Facial Serum & Body Butter',
     description:
       'At-home spa care set inspired by AFROPINAS body scrub and facial sessions, combining gentle exfoliation with rich skin hydration.',
     keyNotes: ['Body Exfoliation', 'Facial Care', 'Rich Hydration'],
     branchAvailability: 'Pasig Lounge Inquiries',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.productBodyRitual,
     imageAlt: 'Black and gold exfoliating body scrub jar, facial serum, and whipped body butter',
   },
@@ -523,11 +509,13 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     id: 'color-lock-gloss-care',
     name: 'Color-Care Gloss & Silk Mist',
     category: 'Hair & Scalp',
+    price: '',
     subtitle: 'Post-Color Conditioning & Styling Care',
     description:
       'Designed to complement salon coloring and blowout sessions, helping maintain smooth texture and polished shine in daily styling.',
     keyNotes: ['Color Care', 'Smooth Finish', 'Salon Styling Support'],
     branchAvailability: 'Pasig Lounge Inquiries',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.hairColor,
     imageAlt: 'Salon color gloss treatment and protective care ritual',
   },
@@ -535,11 +523,13 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     id: 'cuticle-velvet-nail-care',
     name: 'Cuticle & Hand Conditioning Elixir',
     category: 'Skin & Body',
+    price: '',
     subtitle: 'Cuticle Nourishment & Nail Care Routine',
     description:
       'Lightweight conditioning oil and hand care treatment crafted to support neat cuticles and polished manicure or nail extension upkeep.',
     keyNotes: ['Cuticle Care', 'Manicure Upkeep', 'Smooth Finish'],
     branchAvailability: 'Pasig Lounge Inquiries',
+    branchId: 'pasig',
     imageSrc: BRAND_IMAGES.nails,
     imageAlt: 'Glossy manicured almond nails cared for with cuticle conditioning elixir',
   },
@@ -551,7 +541,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Voluminous Salon Blowout',
     category: 'Hair & Braids',
     caption: 'Luminous waves and warm champagne highlights styled at our Pasig flagship lounge.',
-    serviceTitle: 'Haircuts & Hairstyling',
+    serviceId: 'haircuts-hairstyling',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.heroPortrait,
     imageAlt: 'AFROPINAS voluminous wavy hairstyling portrait',
@@ -562,7 +552,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Precision Knotless Braids',
     category: 'Hair & Braids',
     caption: 'Clean geometric parting and lightweight tension-controlled braiding.',
-    serviceTitle: 'African Hairstyles',
+    serviceId: 'african-hairstyles',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.braids,
     imageAlt: 'Master stylist creating neat knotless box braids at AFROPINAS',
@@ -573,7 +563,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Dimensional Gloss & Moisture',
     category: 'Hair & Braids',
     caption: 'Rich warm tonal coloring paired with restorative conditioning care.',
-    serviceTitle: 'Hair Color & Treatments',
+    serviceId: 'hair-color-treatments',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.hairColor,
     imageAlt: 'Stylist applying honey-bronze color gloss treatment',
@@ -584,7 +574,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Executive Skin Fade & Beard',
     category: 'Barber & Fades',
     caption: 'Sharp razor line-ups and sculpted beard symmetry at AFROPINAS Barbershop.',
-    serviceTitle: 'Haircuts & Hairstyling',
+    serviceId: 'haircuts-hairstyling',
     branchId: 'taguig',
     imageSrc: BRAND_IMAGES.barber,
     imageAlt: 'Tailored skin fade and sculpted beard grooming in Taguig',
@@ -595,7 +585,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Editorial Champagne Glam',
     category: 'Nails & Makeup',
     caption: 'Luminous complexion artistry and golden shimmer tailored across every skin tone.',
-    serviceTitle: 'Makeup & Beauty',
+    serviceId: 'makeup-beauty',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.makeup,
     imageAlt: 'Luxury champagne-gold eyeshadow and editorial makeup portrait',
@@ -606,49 +596,66 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Velvet Burgundy & Chrome Nails',
     category: 'Nails & Makeup',
     caption: 'Sculpted almond extensions pairing deep burgundy gloss with champagne chrome.',
-    serviceTitle: 'Nails',
+    serviceId: 'nails',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.nails,
     imageAlt: 'Sculpted burgundy and champagne-gold almond nails',
+    isPortrait: false,
   },
   {
     id: 'gallery-massage',
     title: 'Candlelit Body Scrub & Massage',
     category: 'Wellness & Studio',
     caption: 'Unhurried botanical exfoliation and restorative bodywork in serene suites.',
-    serviceTitle: 'Body Scrub & Massage',
+    serviceId: 'body-scrub-massage',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.bodyMassage,
     imageAlt: 'Candlelit restorative massage and botanical body scrub session',
+    isPortrait: false,
   },
   {
     id: 'gallery-facial',
     title: 'Purifying Facial Ritual',
     category: 'Wellness & Studio',
     caption: 'Gentle dermal cleansing and hydration therapy for calm, balanced radiance.',
-    serviceTitle: 'Facial Treatment',
+    serviceId: 'facial-treatment',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.spa,
     imageAlt: 'Serene candlelit facial treatment session at AFROPINAS',
+    isPortrait: false,
   },
   {
     id: 'gallery-studio',
     title: 'In-House Photography Studio',
     category: 'Wellness & Studio',
     caption: 'Sculpted studio lighting and portrait direction immediately following styling.',
-    serviceTitle: 'Photography & Studio',
+    serviceId: 'photography-studio',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.photoStudio,
     imageAlt: 'AFROPINAS photography studio portrait session',
+    isPortrait: false,
   },
   {
     id: 'gallery-lounge',
     title: 'Pasig Flagship Sanctuary',
     category: 'Wellness & Studio',
     caption: 'Arched backlit mirrors and obsidian marble finishes inside our De Castro lounge.',
-    serviceTitle: 'Haircuts & Hairstyling',
+    serviceId: 'haircuts-hairstyling',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.interior,
     imageAlt: 'AFROPINAS luxury black-and-gold salon interior',
+    isPortrait: false,
   },
 ];
+
+/** Title of a service, or of the first one when it no longer exists. */
+export function getServiceTitle(serviceId: string): string {
+  const service = DETAILED_SERVICE_CATALOG.find((item) => item.id === serviceId);
+  return (service ?? DETAILED_SERVICE_CATALOG[0]).title;
+}
+
+/** Two-digit position of a service in the full catalog, such as "03". */
+export function getServiceNumber(serviceId: string): string {
+  const index = DETAILED_SERVICE_CATALOG.findIndex((item) => item.id === serviceId);
+  return String(index + 1).padStart(2, '0');
+}

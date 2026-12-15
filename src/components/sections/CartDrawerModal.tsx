@@ -1,7 +1,8 @@
 import { CheckCircle2, Mail, Minus, Plus, ShoppingBag, Trash2, User, X } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
-import { BRANCH_LOCATIONS, BRAND_IDENTITY } from '../../data/brand';
+import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS } from '../../data/brand';
+import { CONTACT } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
 
 interface CartDrawerModalProps {
@@ -38,7 +39,7 @@ export function CartDrawerModal({
     recordReservation,
   } = useClientStore();
 
-  const [branchId, setBranchId] = useState<'pasig' | 'taguig'>('pasig');
+  const [branchId, setBranchId] = useState(BRANCH_LOCATIONS[0].id);
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
@@ -226,7 +227,7 @@ export function CartDrawerModal({
               <LuxuryButton
                 variant="primary"
                 size="md"
-                href={`${BRAND_IDENTITY.contact.whatsappHref}?text=${encodeURIComponent(
+                href={`${CONTACT.whatsappHref}?text=${encodeURIComponent(
                   submittedBag.whatsappText,
                 )}`}
                 target="_blank"
@@ -237,7 +238,7 @@ export function CartDrawerModal({
               <LuxuryButton
                 variant="secondary"
                 size="md"
-                href={`${BRAND_IDENTITY.contact.emailHref}?subject=${encodeURIComponent(
+                href={`${CONTACT.emailHref}?subject=${encodeURIComponent(
                   submittedBag.emailSubject,
                 )}&body=${encodeURIComponent(submittedBag.emailBody)}`}
               >
@@ -360,7 +361,9 @@ export function CartDrawerModal({
                         {item.name}
                       </h3>
                       <p className="text-[11px] text-[#9A9082]">
-                        Studio Pickup · Price Confirmed on Inquiry
+                        Studio Pickup ·{' '}
+                        {BEAUTY_PRODUCTS.find((product) => product.id === item.productId)?.price ||
+                          'Price Confirmed on Inquiry'}
                       </p>
                     </div>
 
@@ -405,12 +408,12 @@ export function CartDrawerModal({
               </label>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {BRANCH_LOCATIONS.map((branch) => {
-                  const active = branch.id === branchId;
+                  const active = branch.id === selectedBranch.id;
                   return (
                     <button
                       key={branch.id}
                       type="button"
-                      onClick={() => setBranchId(branch.id as 'pasig' | 'taguig')}
+                      onClick={() => setBranchId(branch.id)}
                       className={`rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                         active
                           ? 'border-[#D4AA56] bg-[#14100B] text-[#FFFFFF]'

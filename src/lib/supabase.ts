@@ -8,7 +8,7 @@ const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string |
 export const supabase = url && publishableKey ? createClient(url, publishableKey) : null;
 
 export interface ContactMessageInput {
-  branchId: 'pasig' | 'taguig';
+  branchId: string;
   fullName: string;
   email: string;
   phone: string;

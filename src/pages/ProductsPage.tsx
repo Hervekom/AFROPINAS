@@ -5,22 +5,13 @@ import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { useClientStore } from '../context/ClientStoreContext';
 import { BEAUTY_PRODUCTS, type ProductItem } from '../data/brand';
+import { t } from '../data/siteTexts';
 
 interface ProductsPageProps {
   onInquireProduct: (productName: string, defaultBranchId?: string) => void;
   onOpenBooking: () => void;
   onOpenCart: () => void;
 }
-
-type ProductFilter = 'All' | ProductItem['category'];
-
-const PRODUCT_CATEGORIES: ProductFilter[] = [
-  'All',
-  'Hair & Scalp',
-  'Braids & Styling',
-  'Beard & Grooming',
-  'Skin & Body',
-];
 
 function ProductMediaFrame({ src, alt, name }: { src: string; alt: string; name: string }) {
   const [hasError, setHasError] = useState(false);
@@ -53,7 +44,8 @@ export function ProductsPage({
   onOpenBooking,
   onOpenCart,
 }: ProductsPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<ProductFilter>('All');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...new Set(BEAUTY_PRODUCTS.map((item) => item.category))];
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
   const { cartItems, cartCount, addToCart } = useClientStore();
 
@@ -78,25 +70,23 @@ export function ProductsPage({
 
         <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-12 text-center lg:px-8 lg:pt-20 lg:pb-16">
           <p className="text-[11px] font-medium tracking-[0.26em] text-[#D4AA56] uppercase">
-            AFROPINAS Beauty Collection
+            {t('products.eyebrow')}
           </p>
 
           <h1 className="mt-3 font-display text-4xl font-medium uppercase tracking-[0.06em] leading-[1.06] sm:text-5xl lg:text-[58px]">
-            <span className="text-champagne-gradient">Our Products</span>
+            <span className="text-champagne-gradient">{t('products.title')}</span>
           </h1>
 
           <div className="mx-auto mt-5 flex max-w-md items-center gap-2.5 sm:gap-3">
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             <span className="text-[10px] font-medium tracking-[0.1em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
-              Salon-Grade Hair, Beard &amp; Skin Care
+              {t('products.subtitle')}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
           </div>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">
-            Extend the AFROPINAS salon ritual at home with curated hair elixirs, braid and edge
-            care, beard grooming essentials, and botanical skin treatments—available for studio
-            pickup in Pasig and Taguig.
+            {t('products.text')}
           </p>
         </div>
 
@@ -108,7 +98,7 @@ export function ProductsPage({
               aria-label="Filter beauty products"
               className="flex flex-wrap items-center justify-center gap-2"
             >
-              {PRODUCT_CATEGORIES.map((category) => {
+              {categories.map((category) => {
                 const active = selectedCategory === category;
                 return (
                   <button
@@ -153,8 +143,6 @@ export function ProductsPage({
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleProducts.map((product) => {
-              const defaultBranch =
-                product.category === 'Beard & Grooming' ? 'taguig' : 'pasig';
               const bagQuantity =
                 cartItems.find((item) => item.productId === product.id)?.quantity ?? 0;
               const justAdded = recentlyAddedId === product.id;
@@ -182,6 +170,12 @@ export function ProductsPage({
                       </h2>
 
                       <p className="mt-1 text-xs font-medium text-[#E8C97E]">{product.subtitle}</p>
+
+                      {product.price ? (
+                        <p className="mt-3 font-display text-2xl font-semibold text-[#E8C97E] tabular-nums">
+                          {product.price}
+                        </p>
+                      ) : null}
 
                       <p className="mt-3 text-xs leading-relaxed text-[#D0C8BC]">
                         {product.description}
@@ -219,7 +213,7 @@ export function ProductsPage({
                         ) : (
                           <>
                             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                            Add to Bag
+                            {t('button.addToBag')}
                           </>
                         )}
                       </LuxuryButton>
@@ -227,11 +221,11 @@ export function ProductsPage({
                       <LuxuryButton
                         variant="primary"
                         size="md"
-                        onClick={() => onInquireProduct(product.name, defaultBranch)}
+                        onClick={() => onInquireProduct(product.name, product.branchId)}
                         className="w-full px-3 text-[11px]"
                       >
                         <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                        Reserve
+                        {t('button.reserve')}
                       </LuxuryButton>
                     </div>
                   </div>

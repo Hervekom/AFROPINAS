@@ -3,21 +3,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
-import { GALLERY_ITEMS, type GalleryItem } from '../data/brand';
+import { GALLERY_ITEMS, getServiceTitle, type GalleryItem } from '../data/brand';
+import { t } from '../data/siteTexts';
 
 interface GalleryPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
 }
-
-type GalleryFilter = 'All' | GalleryItem['category'];
-
-const GALLERY_CATEGORIES: GalleryFilter[] = [
-  'All',
-  'Hair & Braids',
-  'Barber & Fades',
-  'Nails & Makeup',
-  'Wellness & Studio',
-];
 
 function GalleryMedia({ item }: { item: GalleryItem }) {
   const [hasError, setHasError] = useState(false);
@@ -44,7 +35,8 @@ function GalleryMedia({ item }: { item: GalleryItem }) {
 }
 
 export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<GalleryFilter>('All');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...new Set(GALLERY_ITEMS.map((item) => item.category))];
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const visibleItems =
@@ -54,7 +46,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
 
   const activeItem = activeIndex !== null ? visibleItems[activeIndex] ?? null : null;
 
-  const handleCategoryChange = (category: GalleryFilter) => {
+  const handleCategoryChange = (category: string) => {
     setSelectedCategory(category);
     setActiveIndex(null);
   };
@@ -104,24 +96,23 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
 
         <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-12 text-center lg:px-8 lg:pt-20 lg:pb-16">
           <p className="text-[11px] font-medium tracking-[0.26em] text-[#D4AA56] uppercase">
-            AFROPINAS Lookbook
+            {t('gallery.eyebrow')}
           </p>
 
           <h1 className="mt-3 font-display text-4xl font-medium uppercase tracking-[0.06em] leading-[1.06] sm:text-5xl lg:text-[58px]">
-            <span className="text-champagne-gradient">Our Gallery</span>
+            <span className="text-champagne-gradient">{t('gallery.title')}</span>
           </h1>
 
           <div className="mx-auto mt-5 flex max-w-md items-center gap-2.5 sm:gap-3">
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             <span className="text-[10px] font-medium tracking-[0.12em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
-              Hair · Barber · Beauty · Studio
+              {t('gallery.subtitle')}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
           </div>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">
-            Explore signature braiding, tailored fades, editorial makeup, sculpted nails, and
-            candlelit spa sessions crafted across our Pasig and Taguig studios.
+            {t('gallery.text')}
           </p>
         </div>
 
@@ -133,7 +124,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
               aria-label="Filter gallery categories"
               className="flex flex-wrap items-center justify-center gap-2"
             >
-              {GALLERY_CATEGORIES.map((category) => {
+              {categories.map((category) => {
                 const active = selectedCategory === category;
                 return (
                   <button
@@ -197,7 +188,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
         </div>
       </section>
 
-      <ConversionBannerSection onOpenBooking={() => onOpenBooking('pasig')} />
+      <ConversionBannerSection onOpenBooking={() => onOpenBooking()} />
 
       {/* Interactive Image Lightbox */}
       {activeItem ? (
@@ -270,13 +261,13 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
                 variant="primary"
                 size="md"
                 onClick={() => {
-                  const { branchId, serviceTitle } = activeItem;
+                  const { branchId, serviceId } = activeItem;
                   closeLightbox();
-                  onOpenBooking(branchId, serviceTitle);
+                  onOpenBooking(branchId, getServiceTitle(serviceId));
                 }}
               >
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                Book This Look
+                {t('button.look')}
               </LuxuryButton>
             </div>
           </div>

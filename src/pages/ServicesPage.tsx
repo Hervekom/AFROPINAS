@@ -1,6 +1,7 @@
 import { Calendar, Check, MapPin } from 'lucide-react';
 import { useState } from 'react';
-import { DETAILED_SERVICE_CATALOG, type DetailedServiceItem } from '../data/brand';
+import { DETAILED_SERVICE_CATALOG, getServiceNumber } from '../data/brand';
+import { t } from '../data/siteTexts';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
@@ -8,15 +9,6 @@ import { ConversionBannerSection } from '../components/sections/ConversionBanner
 interface ServicesPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
 }
-
-type CategoryFilter = 'All' | DetailedServiceItem['category'];
-
-const CATEGORY_TABS: CategoryFilter[] = [
-  'All',
-  'Hair & Barber',
-  'Beauty & Nails',
-  'Wellness & Studio',
-];
 
 function ServiceMediaFrame({
   src,
@@ -68,7 +60,8 @@ function ServiceMediaFrame({
 }
 
 export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryFilter>('All');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const categories = ['All', ...new Set(DETAILED_SERVICE_CATALOG.map((item) => item.category))];
 
   const visibleServices =
     selectedCategory === 'All'
@@ -83,25 +76,23 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
         <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-12 text-center lg:px-8 lg:pt-20 lg:pb-16">
           <p className="text-[11px] font-medium tracking-[0.26em] text-[#D4AA56] uppercase">
-            AFROPINAS House Menu
+            {t('services.eyebrow')}
           </p>
 
           <h1 className="mt-3 font-display text-4xl font-medium uppercase tracking-[0.06em] leading-[1.06] sm:text-5xl lg:text-[58px]">
-            <span className="text-champagne-gradient">Our Services</span>
+            <span className="text-champagne-gradient">{t('services.title')}</span>
           </h1>
 
           <div className="mx-auto mt-5 flex max-w-md items-center gap-2.5 sm:gap-3">
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             <span className="text-[10px] font-medium tracking-[0.12em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
-              Salon · Barber · Wellness · Studio
+              {t('services.subtitle')}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
           </div>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">
-            AFROPINAS unites African hair heritage and modern Filipino salon artistry across eight
-            dedicated disciplines. Every appointment is tailored to your texture, style, and
-            personal rhythm across our Pasig and Taguig studios.
+            {t('services.text')}
           </p>
         </div>
 
@@ -113,7 +104,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               aria-label="Filter service categories"
               className="flex flex-wrap items-center justify-center gap-2"
             >
-              {CATEGORY_TABS.map((category) => {
+              {categories.map((category) => {
                 const active = selectedCategory === category;
                 return (
                   <button
@@ -135,7 +126,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
             </div>
 
             <span className="text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums">
-              {visibleServices.length} of 8 Disciplines
+              {visibleServices.length} of {DETAILED_SERVICE_CATALOG.length} Disciplines
             </span>
           </div>
         </div>
@@ -146,12 +137,6 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         <div className="mx-auto max-w-6xl space-y-8 px-6 lg:px-8">
           {visibleServices.map((service, index) => {
             const reverseDesktop = index % 2 === 1;
-            const defaultBranch = service.id === 'haircuts-hairstyling' ? 'taguig' : 'pasig';
-            const isPortrait =
-              service.id === 'haircuts-hairstyling' ||
-              service.id === 'african-hairstyles' ||
-              service.id === 'hair-color-treatments' ||
-              service.id === 'makeup-beauty';
 
             return (
               <article
@@ -164,7 +149,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                     src={service.imageSrc}
                     alt={service.imageAlt}
                     title={service.title}
-                    isPortrait={isPortrait}
+                    isPortrait={service.isPortrait}
                     reverseDesktop={reverseDesktop}
                   />
 
@@ -177,7 +162,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                       <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#D4AA56]/20 pb-4">
                         <div className="flex items-baseline gap-3">
                           <span className="font-display text-2xl font-medium text-[#D4AA56] tabular-nums">
-                            {service.number}.
+                            {getServiceNumber(service.id)}.
                           </span>
                           <span className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
                             {service.eyebrow}
@@ -218,7 +203,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                       <LuxuryButton
                         variant="primary"
                         size="md"
-                        onClick={() => onOpenBooking(defaultBranch, service.title)}
+                        onClick={() => onOpenBooking(service.branchId, service.title)}
                       >
                         <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                         Book {service.title}
@@ -232,7 +217,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         </div>
       </section>
 
-      <ConversionBannerSection onOpenBooking={() => onOpenBooking('pasig')} />
+      <ConversionBannerSection onOpenBooking={() => onOpenBooking()} />
     </div>
   );
 }

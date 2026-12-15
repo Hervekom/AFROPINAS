@@ -1,6 +1,7 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { MouseEvent } from 'react';
-import { BRANCH_LOCATIONS, BRAND_IDENTITY } from '../../data/brand';
+import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../../data/brand';
+import { CONTACT, t } from '../../data/siteTexts';
 import { BrandLogo } from '../brand/BrandLogo';
 import type { AppPage } from './Navbar';
 
@@ -26,14 +27,14 @@ export function Footer({ onNavigate }: FooterProps) {
             <BrandLogo variant="footer" onClick={() => onNavigate('home')} />
             <div className="mt-4 flex items-center gap-2.5">
               <a
-                href={BRAND_IDENTITY.contact.phoneHref}
+                href={CONTACT.phoneHref}
                 aria-label="Call AFROPINAS"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AA56]/55 text-[#D4AA56] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10"
               >
                 <Phone className="h-3.5 w-3.5" />
               </a>
               <a
-                href={BRAND_IDENTITY.contact.whatsappHref}
+                href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp AFROPINAS"
@@ -42,7 +43,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 <MessageCircle className="h-3.5 w-3.5" />
               </a>
               <a
-                href={BRAND_IDENTITY.contact.emailHref}
+                href={CONTACT.emailHref}
                 aria-label="Email AFROPINAS"
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AA56]/55 text-[#D4AA56] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10"
               >
@@ -70,7 +71,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={(e) => handleNav(e, 'home')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >
-                  Home
+                  {t('nav.home')}
                 </a>
               </li>
               <li>
@@ -79,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={(e) => handleNav(e, 'about')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >
-                  About Us
+                  {t('nav.about')}
                 </a>
               </li>
               <li>
@@ -88,7 +89,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={(e) => handleNav(e, 'services')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >
-                  Services
+                  {t('nav.services')}
                 </a>
               </li>
               <li>
@@ -97,7 +98,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={(e) => handleNav(e, 'products')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >
-                  Products
+                  {t('nav.products')}
                 </a>
               </li>
               <li>
@@ -106,7 +107,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={(e) => handleNav(e, 'gallery')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >
-                  Gallery
+                  {t('nav.gallery')}
                 </a>
               </li>
               <li>
@@ -115,7 +116,7 @@ export function Footer({ onNavigate }: FooterProps) {
                   onClick={(e) => handleNav(e, 'contact')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >
-                  Contact Us
+                  {t('nav.contact')}
                 </a>
               </li>
             </ul>
@@ -126,42 +127,17 @@ export function Footer({ onNavigate }: FooterProps) {
               Services
             </h3>
             <ul className="mt-3.5 space-y-2 text-xs">
-              <li>
-                <a
-                  href="/services#haircuts-hairstyling"
-                  onClick={(e) => handleNav(e, 'services', 'haircuts-hairstyling')}
-                  className="transition-colors hover:text-[#FFFFFF]"
-                >
-                  Hair &amp; Barber
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services#african-hairstyles"
-                  onClick={(e) => handleNav(e, 'services', 'african-hairstyles')}
-                  className="transition-colors hover:text-[#FFFFFF]"
-                >
-                  African Hairstyles
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services#nails"
-                  onClick={(e) => handleNav(e, 'services', 'nails')}
-                  className="transition-colors hover:text-[#FFFFFF]"
-                >
-                  Nails &amp; Makeup
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/services#photography-studio"
-                  onClick={(e) => handleNav(e, 'services', 'photography-studio')}
-                  className="transition-colors hover:text-[#FFFFFF]"
-                >
-                  Spa &amp; Photo Studio
-                </a>
-              </li>
+              {DETAILED_SERVICE_CATALOG.slice(0, 6).map((service) => (
+                <li key={service.id}>
+                  <a
+                    href={`/services#${service.id}`}
+                    onClick={(e) => handleNav(e, 'services', service.id)}
+                    className="transition-colors hover:text-[#FFFFFF]"
+                  >
+                    {service.title}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -170,36 +146,28 @@ export function Footer({ onNavigate }: FooterProps) {
               Contact Info
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-xs">
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                <a
-                  href="/about#locations"
-                  onClick={(e) => handleNav(e, 'about', 'locations')}
-                  className="transition-colors hover:text-[#FFFFFF]"
-                >
-                  {BRANCH_LOCATIONS[0].address}
-                </a>
-              </li>
-              <li className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                <a
-                  href="/about#locations"
-                  onClick={(e) => handleNav(e, 'about', 'locations')}
-                  className="transition-colors hover:text-[#FFFFFF]"
-                >
-                  {BRANCH_LOCATIONS[1].address}
-                </a>
-              </li>
+              {BRANCH_LOCATIONS.map((branch) => (
+                <li key={branch.id} className="flex items-start gap-2">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                  <a
+                    href="/about#locations"
+                    onClick={(e) => handleNav(e, 'about', 'locations')}
+                    className="transition-colors hover:text-[#FFFFFF]"
+                  >
+                    {branch.address}
+                  </a>
+                </li>
+              ))}
               <li className="flex items-center gap-2 tabular-nums">
                 <Phone className="h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                <a href={BRAND_IDENTITY.contact.phoneHref} className="hover:text-[#FFFFFF]">
-                  {BRAND_IDENTITY.contact.phone}
+                <a href={CONTACT.phoneHref} className="hover:text-[#FFFFFF]">
+                  {CONTACT.phone}
                 </a>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                <a href={BRAND_IDENTITY.contact.emailHref} className="hover:text-[#FFFFFF]">
-                  {BRAND_IDENTITY.contact.email}
+                <a href={CONTACT.emailHref} className="hover:text-[#FFFFFF]">
+                  {CONTACT.email}
                 </a>
               </li>
             </ul>
@@ -213,21 +181,21 @@ export function Footer({ onNavigate }: FooterProps) {
               <li>
                 <span className="block text-[#9A9082]">Call</span>
                 <a
-                  href={BRAND_IDENTITY.contact.phoneHref}
+                  href={CONTACT.phoneHref}
                   className="tabular-nums text-[#FAF6EE] hover:text-[#E8C97E]"
                 >
-                  {BRAND_IDENTITY.contact.phone}
+                  {CONTACT.phone}
                 </a>
               </li>
               <li>
                 <span className="block text-[#9A9082]">WhatsApp</span>
                 <a
-                  href={BRAND_IDENTITY.contact.whatsappHref}
+                  href={CONTACT.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="tabular-nums text-[#FAF6EE] hover:text-[#E8C97E]"
                 >
-                  {BRAND_IDENTITY.contact.whatsapp}
+                  {CONTACT.whatsapp}
                 </a>
               </li>
             </ul>
@@ -235,8 +203,8 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-[#FAF6EE]/10 pt-6 text-[11px] text-[#9A9082] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} AFROPINAS. All rights reserved.</p>
-          <p>Pasig City · Taguig City · Philippines</p>
+          <p>© {new Date().getFullYear()} {t('footer.copyright')}</p>
+          <p>{t('footer.places')}</p>
         </div>
       </div>
     </footer>

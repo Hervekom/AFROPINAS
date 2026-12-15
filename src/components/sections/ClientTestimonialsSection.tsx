@@ -1,6 +1,7 @@
 import { Star } from 'lucide-react';
 import { useState } from 'react';
 import { CLIENT_TESTIMONIALS } from '../../data/brand';
+import { t } from '../../data/siteTexts';
 import { SectionHeading } from '../brand/SectionHeading';
 
 export function ClientTestimonialsSection() {
@@ -12,12 +13,14 @@ export function ClientTestimonialsSection() {
     pageIndex * pageSize + pageSize,
   );
 
+  if (CLIENT_TESTIMONIALS.length === 0) return null;
+
   return (
     <section id="reviews" className="bg-[#050403] py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Client Love"
-          title="What Our Clients Say"
+          eyebrow={t('home.reviews.eyebrow')}
+          title={t('home.reviews.title')}
           align="center"
         />
 
@@ -34,12 +37,21 @@ export function ClientTestimonialsSection() {
               key={review.id}
               className="flex items-start gap-3.5 rounded-[2px] border border-[#D4AA56]/32 bg-[#0A0806] p-5 sm:gap-4 sm:p-6"
             >
-              <img
-                src={review.avatarSrc}
-                alt={review.author}
-                referrerPolicy="no-referrer"
-                className="h-12 w-12 shrink-0 rounded-full border border-[#D4AA56]/70 object-cover object-top sm:h-15 sm:w-15"
-              />
+              {review.avatarSrc ? (
+                <img
+                  src={review.avatarSrc}
+                  alt={review.author}
+                  referrerPolicy="no-referrer"
+                  className="h-12 w-12 shrink-0 rounded-full border border-[#D4AA56]/70 object-cover object-top sm:h-15 sm:w-15"
+                />
+              ) : (
+                <span
+                  aria-hidden="true"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4AA56]/70 font-display text-xl text-[#E8C97E] sm:h-15 sm:w-15"
+                >
+                  {review.author.charAt(0)}
+                </span>
+              )}
 
               <div className="min-w-0">
                 <span
@@ -62,7 +74,9 @@ export function ClientTestimonialsSection() {
 
                 <p className="mt-2 text-xs font-medium text-[#E8C97E]">
                   — {review.author}{' '}
-                  <span className="font-normal text-[#9A9082]">· {review.service}</span>
+                  {review.service ? (
+                    <span className="font-normal text-[#9A9082]">· {review.service}</span>
+                  ) : null}
                 </p>
               </div>
             </article>
@@ -70,7 +84,7 @@ export function ClientTestimonialsSection() {
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-1 sm:mt-7">
-          {Array.from({ length: totalPages }).map((_, idx) => {
+          {Array.from({ length: totalPages > 1 ? totalPages : 0 }).map((_, idx) => {
             const active = idx === pageIndex;
             return (
               <button

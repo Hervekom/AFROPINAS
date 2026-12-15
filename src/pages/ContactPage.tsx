@@ -1,7 +1,8 @@
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
-import { BRANCH_LOCATIONS, BRAND_IDENTITY, SERVICE_PILLARS } from '../data/brand';
+import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../data/brand';
+import { CONTACT, t } from '../data/siteTexts';
 import { saveContactMessage } from '../lib/supabase';
 
 interface ContactPageProps {
@@ -9,11 +10,11 @@ interface ContactPageProps {
 }
 
 export function ContactPage({ onOpenBooking }: ContactPageProps) {
-  const [branchId, setBranchId] = useState<'pasig' | 'taguig'>('pasig');
+  const [branchId, setBranchId] = useState(BRANCH_LOCATIONS[0].id);
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [topic, setTopic] = useState(SERVICE_PILLARS[0].title);
+  const [topic, setTopic] = useState(DETAILED_SERVICE_CATALOG[0].title);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
@@ -77,24 +78,23 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
 
         <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-12 text-center lg:px-8 lg:pt-20 lg:pb-16">
           <p className="text-[11px] font-medium tracking-[0.26em] text-[#D4AA56] uppercase">
-            Concierge &amp; Studios
+            {t('contactPage.eyebrow')}
           </p>
 
           <h1 className="mt-3 font-display text-4xl font-medium uppercase tracking-[0.06em] leading-[1.06] sm:text-5xl lg:text-[58px]">
-            <span className="text-champagne-gradient">Contact Us</span>
+            <span className="text-champagne-gradient">{t('contactPage.title')}</span>
           </h1>
 
           <div className="mx-auto mt-5 flex max-w-md items-center gap-2.5 sm:gap-3">
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             <span className="text-[10px] font-medium tracking-[0.12em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
-              Pasig · Taguig · Philippines
+              {t('contactPage.subtitle')}
             </span>
             <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
           </div>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">
-            Reach our concierge team directly by phone, WhatsApp, or email, or send an inquiry
-            for either our Pasig Flagship Lounge or Taguig Barbershop.
+            {t('contactPage.text')}
           </p>
         </div>
 
@@ -103,20 +103,20 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
           <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 divide-y divide-[#D4AA56]/20 md:grid-cols-3 md:divide-x md:divide-y-0">
               <a
-                href={BRAND_IDENTITY.contact.phoneHref}
+                href={CONTACT.phoneHref}
                 className="flex items-center justify-start gap-3.5 px-2 py-4 transition-colors hover:text-[#E8C97E] md:justify-center md:px-4 md:py-5"
               >
                 <Phone className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
                 <div>
                   <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">Call Us</p>
                   <p className="font-display text-xl text-[#FFFFFF] tabular-nums">
-                    {BRAND_IDENTITY.contact.phone}
+                    {CONTACT.phone}
                   </p>
                 </div>
               </a>
 
               <a
-                href={BRAND_IDENTITY.contact.whatsappHref}
+                href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-start gap-3.5 px-2 py-4 transition-colors hover:text-[#E8C97E] md:justify-center md:px-4 md:py-5"
@@ -125,20 +125,20 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                 <div>
                   <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">WhatsApp</p>
                   <p className="font-display text-xl text-[#FFFFFF] tabular-nums">
-                    {BRAND_IDENTITY.contact.whatsapp}
+                    {CONTACT.whatsapp}
                   </p>
                 </div>
               </a>
 
               <a
-                href={BRAND_IDENTITY.contact.emailHref}
+                href={CONTACT.emailHref}
                 className="flex items-center justify-start gap-3.5 px-2 py-4 transition-colors hover:text-[#E8C97E] md:justify-center md:px-4 md:py-5"
               >
                 <Mail className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
                 <div>
                   <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">Email</p>
                   <p className="font-display text-xl text-[#FFFFFF]">
-                    {BRAND_IDENTITY.contact.email}
+                    {CONTACT.email}
                   </p>
                 </div>
               </a>
@@ -155,10 +155,10 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
             <div className="space-y-5 lg:col-span-5">
               <div>
                 <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
-                  Select a Branch
+                  {t('contactPage.branches.eyebrow')}
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF]">
-                  Two Metro Studios
+                  {t('contactPage.branches.title')}
                 </h2>
               </div>
 
@@ -179,7 +179,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                       </span>
                       <button
                         type="button"
-                        onClick={() => setBranchId(branch.id as 'pasig' | 'taguig')}
+                        onClick={() => setBranchId(branch.id)}
                         className={`text-[11px] font-medium tracking-[0.12em] uppercase cursor-pointer ${
                           active ? 'text-[#E8C97E]' : 'text-[#9A9082] hover:text-[#FFFFFF]'
                         }`}
@@ -214,10 +214,10 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
             {/* Validated Contact Form */}
             <div className="rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806] p-7 sm:p-9 lg:col-span-7">
               <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
-                Send a Message
+                {t('contactPage.form.eyebrow')}
               </p>
               <h2 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF]">
-                Direct Studio Inquiry
+                {t('contactPage.form.title')}
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
                 Addressing your inquiry to{' '}
@@ -241,7 +241,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                     <LuxuryButton
                       variant="primary"
                       size="md"
-                      href={`${BRAND_IDENTITY.contact.whatsappHref}?text=${encodeURIComponent(
+                      href={`${CONTACT.whatsappHref}?text=${encodeURIComponent(
                         whatsappMessage,
                       )}`}
                       target="_blank"
@@ -253,7 +253,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                     <LuxuryButton
                       variant="secondary"
                       size="md"
-                      href={`mailto:${BRAND_IDENTITY.contact.email}?subject=${encodeURIComponent(
+                      href={`mailto:${CONTACT.email}?subject=${encodeURIComponent(
                         mailtoSubject,
                       )}&body=${encodeURIComponent(mailtoBody)}`}
                     >
@@ -341,8 +341,8 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         onChange={(e) => setTopic(e.target.value)}
                         className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
                       >
-                        {SERVICE_PILLARS.map((item) => (
-                          <option key={item.number} value={item.title}>
+                        {DETAILED_SERVICE_CATALOG.map((item) => (
+                          <option key={item.id} value={item.title}>
                             {item.title}
                           </option>
                         ))}

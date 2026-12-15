@@ -1,12 +1,8 @@
 import { CheckCircle2, X } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
-import {
-  BEAUTY_PRODUCTS,
-  BRANCH_LOCATIONS,
-  BRAND_IDENTITY,
-  SERVICE_PILLARS,
-} from '../../data/brand';
+import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../../data/brand';
+import { CONTACT, t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
 
 export type InquiryMode = 'appointment' | 'product';
@@ -20,8 +16,6 @@ interface BookingDrawerModalProps {
   onClose: () => void;
 }
 
-const TIME_WINDOWS = ['Morning', 'Afternoon', 'Evening'] as const;
-
 function getTodayIso(): string {
   const now = new Date();
   const offsetMs = now.getTimezoneOffset() * 60000;
@@ -31,19 +25,22 @@ function getTodayIso(): string {
 export function BookingDrawerModal({
   open,
   mode = 'appointment',
-  initialBranchId = 'pasig',
-  initialServiceTitle = SERVICE_PILLARS[0].title,
-  initialProductName = BEAUTY_PRODUCTS[0].name,
+  initialBranchId = BRANCH_LOCATIONS[0].id,
+  initialServiceTitle = DETAILED_SERVICE_CATALOG[0].title,
+  initialProductName = BEAUTY_PRODUCTS[0]?.name ?? '',
   onClose,
 }: BookingDrawerModalProps) {
   const { currentUser, recordReservation } = useClientStore();
   const todayIso = getTodayIso();
+  const timeWindows = tLines('booking.times');
 
   const [branchId, setBranchId] = useState(initialBranchId);
   const [service, setService] = useState(initialServiceTitle);
   const [productName, setProductName] = useState(initialProductName);
   const [preferredDate, setPreferredDate] = useState(todayIso);
-  const [timeWindow, setTimeWindow] = useState<(typeof TIME_WINDOWS)[number]>('Afternoon');
+  const [timeWindow, setTimeWindow] = useState(
+    () => timeWindows[Math.floor(timeWindows.length / 2)] ?? '',
+  );
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
@@ -132,12 +129,12 @@ export function BookingDrawerModal({
       branchName: selectedBranch.name,
       summary: isProductMode
         ? productName
-        : `${service} · ${preferredDate} (${timeWindow})`,
+        : `${service} · ${preferredDate}${timeWindow ? ` (${timeWindow})` : ''}`,
       customerName: cleanName,
       phone: cleanPhone,
       notes: notes.trim(),
       preferredDate: isProductMode ? undefined : preferredDate,
-      timeWindow: isProductMode ? undefined : timeWindow,
+      timeWindow: isProductMode ? undefined : timeWindow || undefined,
     }).catch(() => false);
 
     setSubmitting(false);
@@ -169,12 +166,10 @@ export function BookingDrawerModal({
         <div className="flex items-start justify-between gap-4 border-b border-[#FAF6EE]/10 pb-4">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
-              {isProductMode ? 'Beauty Product Reservation' : 'Concierge Inquiry'}
+              {t(isProductMode ? 'booking.product.eyebrow' : 'booking.eyebrow')}
             </p>
             <h2 id="booking-modal-title" className="mt-1 font-display text-2xl text-[#FFFFFF]">
-              {isProductMode
-                ? 'Reserve AFROPINAS Beauty Products'
-                : 'Book Your AFROPINAS Appointment'}
+              {t(isProductMode ? 'booking.product.title' : 'booking.title')}
             </h2>
           </div>
 
@@ -215,7 +210,7 @@ export function BookingDrawerModal({
               <LuxuryButton
                 variant="primary"
                 size="md"
-                href={`${BRAND_IDENTITY.contact.whatsappHref}?text=${encodeURIComponent(
+                href={`${CONTACT.whatsappHref}?text=${encodeURIComponent(
                   whatsappSummary,
                 )}`}
                 target="_blank"
@@ -236,7 +231,7 @@ export function BookingDrawerModal({
               </label>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {BRANCH_LOCATIONS.map((branch) => {
-                  const active = branch.id === branchId;
+                  const active = branch.id === selectedBranch.id;
                   return (
                     <button
                       key={branch.id}
@@ -294,9 +289,9 @@ export function BookingDrawerModal({
                     onChange={(e) => setService(e.target.value)}
                     className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
                   >
-                    {SERVICE_PILLARS.map((item) => (
-                      <option key={item.number} value={item.title}>
-                        {item.number}. {item.title}
+                    {DETAILED_SERVICE_CATALOG.map((item, index) => (
+                      <option key={item.id} value={item.title}>
+                        {String(index + 1).padStart(2, '0')}. {item.title}
                       </option>
                     ))}
                   </select>
@@ -330,12 +325,10 @@ export function BookingDrawerModal({
                     <select
                       id="concierge-time"
                       value={timeWindow}
-                      onChange={(e) =>
-                        setTimeWindow(e.target.value as (typeof TIME_WINDOWS)[number])
-                      }
+                      onChange={(e) => setTimeWindow(e.target.value)}
                       className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
                     >
-                      {TIME_WINDOWS.map((slot) => (
+                      {timeWindows.map((slot) => (
                         <option key={slot} value={slot}>
                           {slot}
                         </option>
