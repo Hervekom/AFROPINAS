@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { SITE_TEXT_GROUPS, type SiteTextField, type SiteTextGroup } from '../data/siteTexts';
 import { errorText, listTexts, saveTexts } from './api';
-import { Button, ImageField, Loading, Notice, PanelHeader, SelectField, TextField } from './ui';
+import { Button, ImageField, Loading, Notice, PanelHeader, SaveBar, SelectField, TextField } from './ui';
 
 const GROUPS: readonly SiteTextGroup[] = SITE_TEXT_GROUPS;
 
@@ -96,7 +96,7 @@ export function TextsPanel({ onDirtyChange }: { onDirtyChange: (dirty: boolean) 
         intro="Les textes, les grandes photos et les coordonnées de chaque page."
       />
 
-      <div className="mb-7 border-b border-[#FAF6EE]/12 pb-6">
+      <div className="mb-7 border-b border-[#C9962E]/35 pb-6">
         <SelectField
           label="Partie du site"
           value={group.id}
@@ -139,7 +139,7 @@ export function TextsPanel({ onDirtyChange }: { onDirtyChange: (dirty: boolean) 
               <button
                 type="button"
                 onClick={() => update(field, field.value)}
-                className="mt-1 cursor-pointer text-xs text-[#E8C97E] underline underline-offset-2 hover:text-[#FFFFFF]"
+                className="min-h-10 cursor-pointer text-sm text-[#8A5A00] underline underline-offset-2 hover:text-[#2B1D06]"
               >
                 Remettre la version d’origine
               </button>
@@ -148,11 +148,11 @@ export function TextsPanel({ onDirtyChange }: { onDirtyChange: (dirty: boolean) 
         ))}
       </div>
 
-      <div className="sticky bottom-0 mt-6 space-y-3 border-t border-[#FAF6EE]/12 bg-[#050403] py-4">
+      <SaveBar>
         {error ? <Notice tone="error">{error}</Notice> : null}
         {success ? <Notice tone="success">{success}</Notice> : null}
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" tone="primary" disabled={!dirty || busy || uploads > 0}>
+          <Button type="submit" tone="primary" className="flex-1 sm:flex-none" disabled={!dirty || busy || uploads > 0}>
             {busy ? 'Enregistrement…' : 'Enregistrer'}
           </Button>
           {dirty ? (
@@ -167,7 +167,7 @@ export function TextsPanel({ onDirtyChange }: { onDirtyChange: (dirty: boolean) 
             </Button>
           ) : null}
         </div>
-      </div>
+      </SaveBar>
     </form>
   );
 }

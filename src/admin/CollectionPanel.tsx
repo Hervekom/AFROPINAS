@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowLeft, ArrowUp, Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, Eye, EyeOff, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { SiteIcon } from '../components/brand/SiteIcon';
 import type { SiteIconKey } from '../data/brand';
@@ -12,10 +12,17 @@ import {
   type ItemData,
 } from './api';
 import { ICON_LABELS, type CollectionConfig, type FieldConfig } from './collections';
-import { Button, FieldShell, ImageField, Loading, Notice, PanelHeader, SelectField, TextField } from './ui';
+import {
+  Button,
+  FieldShell,
+  ImageField,
+  INPUT_CLASS,
+  Loading, Notice, PanelHeader, SaveBar, SelectField, TextField } from './ui';
 
 interface PanelProps {
   config: CollectionConfig;
+  /** Opens an empty form at once, for the shortcuts of the home page. */
+  startWithNew: boolean;
   onDirtyChange: (dirty: boolean) => void;
 }
 
@@ -44,13 +51,24 @@ function createId(title: string, taken: string[]): string {
   return id;
 }
 
-export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
+function createRow(collection: ContentRow['collection'], rows: ContentRow[]): ContentRow {
+  return {
+    collection,
+    id: '',
+    position: Math.max(0, ...rows.map((row) => row.position)) + 1,
+    visible: true,
+    data: { ...BLANK_ITEMS[collection] },
+  };
+}
+
+export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelProps) {
   const [rows, setRows] = useState<ContentRow[] | null>(null);
   const [choices, setChoices] = useState<Choices>({ branch: [], service: [] });
   const [editing, setEditing] = useState<ContentRow | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [search, setSearch] = useState('');
 
   const reload = useCallback(async () => {
     setRows(await listItems(config.name));
@@ -67,6 +85,7 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
       .then(([items, branches, services]) => {
         if (cancelled) return;
         setRows(items);
+        if (startWithNew) setEditing(createRow(config.name, items));
         setChoices({
           branch: branches.map((row) => ({
             value: row.id,
@@ -81,7 +100,7 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
     return () => {
       cancelled = true;
     };
-  }, [config]);
+  }, [config, startWithNew]);
 
   const run = async (action: () => Promise<void>, message: string): Promise<boolean> => {
     setBusy(true);
@@ -138,6 +157,23 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
     );
   }
 
+  const openForm = (row: ContentRow) => {
+    setError('');
+    setSuccess('');
+    setEditing(row);
+    // The back button of the phone then closes the form instead of the admin area.
+    window.history.pushState({}, '', window.location.hash);
+  };
+
+  const wanted = search.trim().toLowerCase();
+  const shown = wanted
+    ? rows.filter((row) =>
+        `${text(row.data, config.titleField)} ${text(row.data, config.subtitleField)}`
+          .toLowerCase()
+          .includes(wanted),
+      )
+    : rows;
+
   const move = (index: number, step: -1 | 1) => {
     const next = [...rows];
     [next[index], next[index + step]] = [next[index + step], next[index]];
@@ -155,17 +191,8 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
         action={
           <Button
             tone="primary"
-            onClick={() => {
-              setError('');
-              setSuccess('');
-              setEditing({
-                collection: config.name,
-                id: '',
-                position: Math.max(0, ...rows.map((row) => row.position)) + 1,
-                visible: true,
-                data: { ...BLANK_ITEMS[config.name] },
-              });
-            }}
+            className="w-full sm:w-auto"
+            onClick={() => openForm(createRow(config.name, rows))}
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             {config.addLabel}
@@ -177,54 +204,79 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
         {error ? <Notice tone="error">{error}</Notice> : null}
         {success ? <Notice tone="success">{success}</Notice> : null}
         {rows.length === 0 ? (
-          <p className="rounded-[3px] border border-dashed border-[#FAF6EE]/25 px-5 py-10 text-center text-sm text-[#D0C8BC]">
+          <p className="rounded-xl border border-dashed border-[#C9962E]/60 px-5 py-10 text-center text-sm text-[#5E4A22]">
             Cette liste est vide. Le premier élément ajouté apparaîtra ici et sur le site.
           </p>
         ) : null}
 
-        <ul className="divide-y divide-[#FAF6EE]/10 rounded-[3px] border border-[#FAF6EE]/12 bg-[#0B0907]">
-          {rows.map((row, index) => {
+        {rows.length > 5 ? (
+          <label className="relative block">
+            <span className="sr-only">Rechercher dans la liste</span>
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-[#A06C0A]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={search}
+              placeholder="Rechercher…"
+              onChange={(event) => setSearch(event.target.value)}
+              className={`${INPUT_CLASS} pl-11`}
+            />
+          </label>
+        ) : null}
+        {rows.length > 0 && shown.length === 0 ? (
+          <p className="py-8 text-center text-sm text-[#5E4A22]">Aucun résultat pour « {search} ».</p>
+        ) : null}
+
+        <ul className="space-y-3">
+          {shown.map((row) => {
+            const index = rows.indexOf(row);
             const title = text(row.data, config.titleField) || row.id;
             const image = text(row.data, config.imageField);
             return (
-              <li key={row.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 p-3 sm:p-4">
-                {config.imageField && image ? (
-                  <img
-                    src={image}
-                    alt=""
-                    loading="lazy"
-                    className={`h-14 w-16 shrink-0 rounded-[3px] object-cover ${row.visible ? '' : 'opacity-40'}`}
-                  />
-                ) : row.data.iconKey ? (
-                  <SiteIcon
-                    iconKey={row.data.iconKey as SiteIconKey}
-                    className="h-7 w-7 shrink-0 text-[#D4AA56] stroke-[1.3]"
-                  />
-                ) : null}
-                <div className="min-w-40 flex-1">
-                  <p className={`text-sm font-medium ${row.visible ? 'text-[#FFFFFF]' : 'text-[#9A9082]'}`}>
-                    {title}
-                  </p>
-                  <p className="text-xs text-[#9A9082]">
-                    {[text(row.data, 'price'), text(row.data, config.subtitleField)]
-                      .filter(Boolean)
-                      .join(' · ')}
-                    {row.visible ? null : <span className="text-[#E8C97E]"> · Masqué sur le site</span>}
-                  </p>
-                </div>
-                <div className="flex items-center gap-1">
-                  <IconButton label={`Monter ${title}`} disabled={busy || index === 0} onClick={() => move(index, -1)}>
-                    <ArrowUp className="h-4 w-4" />
-                  </IconButton>
-                  <IconButton
-                    label={`Descendre ${title}`}
-                    disabled={busy || index === rows.length - 1}
-                    onClick={() => move(index, 1)}
-                  >
-                    <ArrowDown className="h-4 w-4" />
-                  </IconButton>
-                  <IconButton
-                    label={row.visible ? `Masquer ${title}` : `Afficher ${title}`}
+              <li
+                key={row.id}
+                className={`overflow-hidden rounded-2xl border shadow-[0_2px_8px_rgba(138,90,0,0.08)] sm:flex sm:items-center ${
+                  row.visible
+                    ? 'border-[#C9962E]/45 bg-[#FFFFFF]'
+                    : 'border-dashed border-[#C9962E]/60 bg-[#FFF8E6]'
+                }`}
+              >
+                <button
+                  type="button"
+                  disabled={busy}
+                  aria-label={`Modifier ${title}`}
+                  onClick={() => openForm(row)}
+                  className="flex w-full min-w-0 flex-1 cursor-pointer items-center gap-4 p-3 text-left transition-colors hover:bg-[#FFF8E6] sm:p-4"
+                >
+                  {config.imageField && image ? (
+                    <img
+                      src={image}
+                      alt=""
+                      loading="lazy"
+                      className={`h-16 w-16 shrink-0 rounded-xl border border-[#C9962E]/45 object-cover ${row.visible ? '' : 'opacity-50'}`}
+                    />
+                  ) : row.data.iconKey ? (
+                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#F7DF9C] text-[#6B4500]">
+                      <SiteIcon iconKey={row.data.iconKey as SiteIconKey} className="h-6 w-6 stroke-[1.5]" />
+                    </span>
+                  ) : null}
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-base leading-snug font-semibold text-[#2B1D06]">{title}</span>
+                    <span className="mt-0.5 block text-sm text-[#7A6332]">
+                      {[text(row.data, 'price'), text(row.data, config.subtitleField)]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  </span>
+                  <Pencil className="h-5 w-5 shrink-0 text-[#A06C0A]" aria-hidden="true" />
+                </button>
+                <div className="flex items-center gap-1 border-t border-[#C9962E]/25 bg-[#FFF8E6] px-2 py-1 sm:border-t-0 sm:bg-transparent sm:pr-3">
+                  <button
+                    type="button"
+                    aria-label={row.visible ? `Masquer ${title}` : `Afficher ${title}`}
+                    title={row.visible ? 'Masquer sur le site' : 'Afficher sur le site'}
                     disabled={busy}
                     onClick={() => {
                       if (isLastRequired(row)) {
@@ -239,9 +291,31 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
                           : `« ${title} » est de nouveau affiché sur le site.`,
                       );
                     }}
+                    className={`mr-auto inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium disabled:opacity-40 ${
+                      row.visible ? 'text-[#22571D] hover:bg-[#EAF6E6]' : 'text-[#8A5A00] hover:bg-[#FBEFCF]'
+                    }`}
                   >
-                    {row.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-                  </IconButton>
+                    {row.visible ? (
+                      <Eye className="h-5 w-5" aria-hidden="true" />
+                    ) : (
+                      <EyeOff className="h-5 w-5" aria-hidden="true" />
+                    )}
+                    {row.visible ? 'Visible' : 'Masqué'}
+                  </button>
+                  {search ? null : (
+                    <>
+                      <IconButton label={`Monter ${title}`} disabled={busy || index === 0} onClick={() => move(index, -1)}>
+                        <ArrowUp className="h-5 w-5" />
+                      </IconButton>
+                      <IconButton
+                        label={`Descendre ${title}`}
+                        disabled={busy || index === rows.length - 1}
+                        onClick={() => move(index, 1)}
+                      >
+                        <ArrowDown className="h-5 w-5" />
+                      </IconButton>
+                    </>
+                  )}
                   <IconButton
                     label={`Supprimer ${title}`}
                     disabled={busy}
@@ -255,21 +329,8 @@ export function CollectionPanel({ config, onDirtyChange }: PanelProps) {
                       void run(() => deleteItem(row.collection, row.id), `« ${title} » est supprimé.`);
                     }}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <Trash2 className="h-5 w-5" />
                   </IconButton>
-                  <Button
-                    className="ml-1"
-                    disabled={busy}
-                    aria-label={`Modifier ${title}`}
-                    onClick={() => {
-                      setError('');
-                      setSuccess('');
-                      setEditing(row);
-                    }}
-                  >
-                    <Pencil className="h-4 w-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">Modifier</span>
-                  </Button>
                 </div>
               </li>
             );
@@ -298,7 +359,7 @@ function IconButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex h-10 w-9 cursor-pointer items-center justify-center rounded-[3px] text-[#D0C8BC] transition-colors hover:bg-[#FAF6EE]/8 hover:text-[#E8C97E] disabled:cursor-not-allowed disabled:opacity-30"
+      className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl text-[#5E4A22] transition-colors hover:bg-[#FBEFCF] hover:text-[#8A5A00] disabled:cursor-not-allowed disabled:opacity-30"
     >
       {children}
     </button>
@@ -385,16 +446,16 @@ function ItemForm({
       case 'toggle':
         return (
           <div>
-            <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#FAF6EE]">
+            <label className="flex cursor-pointer items-center gap-3 text-sm font-medium text-[#2B1D06]">
               <input
                 type="checkbox"
                 checked={value === true}
                 onChange={(event) => onChange(event.target.checked)}
-                className="h-5 w-5 accent-[#D4AA56]"
+                className="h-5 w-5 accent-[#B07C16]"
               />
               {field.label}
             </label>
-            {field.hint ? <p className="mt-1 text-xs text-[#9A9082]">{field.hint}</p> : null}
+            {field.hint ? <p className="mt-1 text-xs text-[#7A6332]">{field.hint}</p> : null}
           </div>
         );
       case 'lines':
@@ -420,10 +481,10 @@ function ItemForm({
                   aria-label={ICON_LABELS[icon]}
                   title={ICON_LABELS[icon]}
                   onClick={() => onChange(icon)}
-                  className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[3px] border transition-colors ${
+                  className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
                     value === icon
-                      ? 'border-[#E8C97E] bg-[#D4AA56]/20 text-[#E8C97E]'
-                      : 'border-[#FAF6EE]/15 text-[#D0C8BC] hover:border-[#D4AA56]'
+                      ? 'border-[#B07C16] bg-[#F7DF9C] text-[#8A5A00]'
+                      : 'border-[#C9962E]/45 text-[#5E4A22] hover:border-[#B07C16]'
                   }`}
                 >
                   <SiteIcon iconKey={icon} className="h-5 w-5 stroke-[1.5]" />
@@ -471,7 +532,7 @@ function ItemForm({
       <button
         type="button"
         onClick={cancel}
-        className="mb-4 inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm text-[#D0C8BC] hover:text-[#E8C97E]"
+        className="mb-4 inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm text-[#5E4A22] hover:text-[#8A5A00]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         {config.label}
@@ -484,17 +545,17 @@ function ItemForm({
         ))}
       </div>
 
-      <div className="sticky bottom-0 mt-6 space-y-3 border-t border-[#FAF6EE]/12 bg-[#050403] py-4">
+      <SaveBar>
         {missing || error ? <Notice tone="error">{missing || error}</Notice> : null}
         <div className="flex flex-wrap gap-3">
-          <Button type="submit" tone="primary" disabled={saving || uploads > 0}>
+          <Button type="submit" tone="primary" className="flex-1 sm:flex-none" disabled={saving || uploads > 0}>
             {saving ? 'Enregistrement…' : 'Enregistrer'}
           </Button>
           <Button onClick={cancel} disabled={saving}>
             Annuler
           </Button>
         </div>
-      </div>
+      </SaveBar>
     </form>
   );
 }

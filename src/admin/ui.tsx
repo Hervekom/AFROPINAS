@@ -3,14 +3,14 @@ import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from 'reac
 import { errorText, uploadImage } from './api';
 
 export const INPUT_CLASS =
-  'w-full rounded-[3px] border border-[#FAF6EE]/20 bg-[#050403] px-3 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none sm:text-sm';
+  'w-full rounded-xl border border-[#C9962E]/55 bg-[#FFFFFF] min-h-12 px-3.5 py-2.5 text-base text-[#2B1D06] placeholder:text-[#7A6332] focus:border-[#B07C16] focus:ring-2 focus:ring-[#E5C57B] focus:outline-none sm:text-sm';
 
 type ButtonTone = 'primary' | 'secondary' | 'danger';
 
 const TONES: Record<ButtonTone, string> = {
-  primary: 'btn-gold-metallic font-semibold',
-  secondary: 'border border-[#D4AA56]/45 text-[#FAF6EE] hover:border-[#E8C97E] hover:text-[#E8C97E]',
-  danger: 'border border-[#E58B7B]/50 text-[#F0A89B] hover:border-[#F0A89B] hover:bg-[#F0A89B]/10',
+  primary: 'btn-gold-metallic font-semibold shadow-[0_3px_10px_rgba(176,124,22,0.35)]',
+  secondary: 'border bg-[#FFFFFF] border-[#C9962E]/70 text-[#2B1D06] hover:border-[#8A5A00] hover:text-[#8A5A00]',
+  danger: 'border border-[#C0392B]/45 text-[#B3261E] hover:border-[#B3261E] hover:bg-[#FDECE8]',
 };
 
 export function Button({
@@ -21,7 +21,7 @@ export function Button({
   return (
     <button
       type="button"
-      className={`inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${TONES[tone]} ${className}`}
+      className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${TONES[tone]} ${className}`}
       {...props}
     />
   );
@@ -31,10 +31,10 @@ export function Notice({ tone, children }: { tone: 'error' | 'success'; children
   return (
     <p
       role={tone === 'error' ? 'alert' : 'status'}
-      className={`rounded-[3px] border px-4 py-3 text-sm ${
+      className={`rounded-xl border px-4 py-3 text-sm ${
         tone === 'error'
-          ? 'border-[#E58B7B]/50 bg-[#2A100B] text-[#F6C4BA]'
-          : 'border-[#8FBF8A]/45 bg-[#0E1C0D] text-[#C5E3C1]'
+          ? 'border-[#C0392B]/45 bg-[#FDECE8] text-[#8C1D13]'
+          : 'border-[#4F9A48]/50 bg-[#EAF6E6] text-[#22571D]'
       }`}
     >
       {children}
@@ -52,10 +52,10 @@ export function PanelHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
       <div className="max-w-2xl">
-        <h1 className="font-display text-3xl font-medium text-[#FFFFFF]">{title}</h1>
-        {intro ? <p className="mt-1 text-sm text-[#D0C8BC]">{intro}</p> : null}
+        <h1 className="font-display text-3xl font-semibold text-[#2B1D06]">{title}</h1>
+        {intro ? <p className="mt-1 text-sm text-[#5E4A22]">{intro}</p> : null}
       </div>
       {action}
     </div>
@@ -64,7 +64,7 @@ export function PanelHeader({
 
 export function Loading() {
   return (
-    <p role="status" className="flex items-center gap-2 py-10 text-sm text-[#D0C8BC]">
+    <p role="status" className="flex items-center gap-2 py-10 text-sm text-[#5E4A22]">
       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
       Chargement…
     </p>
@@ -86,12 +86,12 @@ export function FieldShell({
 }) {
   return (
     <div>
-      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-[#FAF6EE]">
+      <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-[#2B1D06]">
         {label}
-        {required ? <span className="text-[#E8C97E]"> *</span> : null}
+        {required ? <span className="text-[#8A5A00]"> *</span> : null}
       </label>
       {children}
-      {hint ? <p className="mt-1 text-xs text-[#9A9082]">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-[#7A6332]">{hint}</p> : null}
     </div>
   );
 }
@@ -232,17 +232,17 @@ export function ImageField({
           <img
             src={value}
             alt=""
-            className="h-28 w-36 rounded-[3px] border border-[#FAF6EE]/15 bg-[#120E0A] object-cover"
+            className="h-28 w-36 rounded-xl border border-[#C9962E]/45 bg-[#FBEFCF] object-cover"
           />
         ) : (
-          <div className="flex h-28 w-36 items-center justify-center rounded-[3px] border border-dashed border-[#FAF6EE]/25 text-xs text-[#9A9082]">
+          <div className="flex h-28 w-36 items-center justify-center rounded-xl border border-dashed border-[#C9962E]/60 text-xs text-[#7A6332]">
             Aucune photo
           </div>
         )}
         <div className="flex flex-wrap gap-2">
           <label
             htmlFor={id}
-            className={`inline-flex min-h-10 items-center gap-2 rounded-[3px] border border-[#D4AA56]/45 px-4 py-2 text-sm text-[#FAF6EE] transition-colors focus-within:outline-2 focus-within:outline-[#E8C97E] hover:border-[#E8C97E] hover:text-[#E8C97E] ${
+            className={`inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C9962E]/70 px-4 py-2 text-sm text-[#2B1D06] transition-colors focus-within:outline-2 focus-within:outline-[#8A5A00] hover:border-[#8A5A00] hover:text-[#8A5A00] ${
               busy ? 'pointer-events-none opacity-60' : 'cursor-pointer'
             }`}
           >
@@ -268,10 +268,30 @@ export function ImageField({
         </div>
       </div>
       {error ? (
-        <p role="alert" className="mt-2 text-sm text-[#F0A89B]">
+        <p role="alert" className="mt-2 text-sm text-[#B3261E]">
           {error}
         </p>
       ) : null}
     </FieldShell>
+  );
+}
+
+/** Save bar that stays in reach, above the phone menu. */
+export function SaveBar({ children }: { children: ReactNode }) {
+  return (
+    <div className="sticky bottom-17 z-10 -mx-4 mt-6 space-y-3 border-t border-[#C9962E]/40 bg-[#FFF8E6] px-4 py-3 sm:mx-0 sm:px-0 lg:bottom-0">
+      {children}
+    </div>
+  );
+}
+
+/** Number of requests that nobody has handled yet. */
+export function Badge({ count }: { count: number | undefined }) {
+  if (!count) return null;
+  return (
+    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B3261E] px-1.5 text-[11px] font-bold tabular-nums text-[#FFFFFF]">
+      {count}
+      <span className="sr-only"> à traiter</span>
+    </span>
   );
 }

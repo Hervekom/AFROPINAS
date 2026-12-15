@@ -88,7 +88,13 @@ function whatsappNumber(phone: string): string {
   return digits.startsWith('0') ? `63${digits.slice(1)}` : digits;
 }
 
-export function InboxPanel({ table }: { table: InboxTable }) {
+export function InboxPanel({
+  table,
+  onNewCount,
+}: {
+  table: InboxTable;
+  onNewCount: (count: number) => void;
+}) {
   const [entries, setEntries] = useState<Entry[] | null>(null);
   const [branches, setBranches] = useState<Map<string, string>>(new Map());
   const [filter, setFilter] = useState('all');
@@ -119,6 +125,10 @@ export function InboxPanel({ table }: { table: InboxTable }) {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    if (entries) onNewCount(entries.filter((entry) => entry.status === 'new').length);
+  }, [entries, onNewCount]);
 
   const change = async (action: () => Promise<void>, apply: (list: Entry[]) => Entry[]) => {
     setBusy(true);
@@ -154,7 +164,7 @@ export function InboxPanel({ table }: { table: InboxTable }) {
         }
       />
 
-      <div className="mb-5 flex flex-wrap gap-2">
+      <div className="-mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
         {[['all', 'Tout'], ...Object.entries(labels)].map(([status, label]) => {
           const count =
             status === 'all'
@@ -166,10 +176,10 @@ export function InboxPanel({ table }: { table: InboxTable }) {
               type="button"
               aria-pressed={filter === status}
               onClick={() => setFilter(status)}
-              className={`min-h-10 cursor-pointer rounded-[3px] border px-3 py-1.5 text-sm transition-colors ${
+              className={`min-h-11 shrink-0 cursor-pointer rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                 filter === status
-                  ? 'border-[#E8C97E] bg-[#D4AA56]/15 text-[#E8C97E]'
-                  : 'border-[#FAF6EE]/15 text-[#D0C8BC] hover:border-[#D4AA56]'
+                  ? 'border-[#B07C16] bg-[#F7DF9C] text-[#5C3B00]'
+                  : 'border-[#C9962E]/45 bg-[#FFFFFF] text-[#5E4A22] hover:border-[#B07C16]'
               }`}
             >
               {label} <span className="tabular-nums">({count})</span>
@@ -185,7 +195,7 @@ export function InboxPanel({ table }: { table: InboxTable }) {
       ) : null}
 
       {shown.length === 0 ? (
-        <p className="rounded-[3px] border border-dashed border-[#FAF6EE]/25 px-5 py-10 text-center text-sm text-[#D0C8BC]">
+        <p className="rounded-xl border border-dashed border-[#C9962E]/60 px-5 py-10 text-center text-sm text-[#5E4A22]">
           {isReservations ? 'Aucune réservation ici pour le moment.' : 'Aucun message ici pour le moment.'}
         </p>
       ) : (
@@ -193,14 +203,14 @@ export function InboxPanel({ table }: { table: InboxTable }) {
           {shown.map((entry) => (
             <li
               key={entry.id}
-              className={`rounded-[3px] border bg-[#0B0907] p-4 sm:p-5 ${
-                entry.status === 'new' ? 'border-[#D4AA56]/60' : 'border-[#FAF6EE]/12'
+              className={`rounded-2xl border bg-[#FFFFFF] p-4 shadow-[0_2px_8px_rgba(138,90,0,0.08)] sm:p-5 ${
+                entry.status === 'new' ? 'border-2 border-[#C9962E]' : 'border-[#C9962E]/35'
               }`}
             >
-              <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="items-start justify-between gap-3 sm:flex">
                 <div>
-                  <p className="text-base font-medium text-[#FFFFFF]">{entry.name}</p>
-                  <p className="text-xs text-[#9A9082]">
+                  <p className="text-lg font-semibold text-[#2B1D06]">{entry.name}</p>
+                  <p className="text-xs text-[#7A6332]">
                     {entry.heading} · {branches.get(entry.branchId) ?? entry.branchId} · reçu le{' '}
                     {new Date(entry.createdAt).toLocaleString('fr-FR', {
                       dateStyle: 'long',
@@ -208,7 +218,7 @@ export function InboxPanel({ table }: { table: InboxTable }) {
                     })}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="mt-3 flex items-center gap-2 sm:mt-0">
                   <select
                     aria-label={`Statut de la demande de ${entry.name}`}
                     value={entry.status}
@@ -240,33 +250,33 @@ export function InboxPanel({ table }: { table: InboxTable }) {
                         (list) => list.filter((item) => item.id !== entry.id),
                       );
                     }}
-                    className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[3px] text-[#D0C8BC] hover:bg-[#FAF6EE]/8 hover:text-[#F0A89B] disabled:opacity-40"
+                    className="inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-xl text-[#5E4A22] hover:bg-[#FBEFCF] hover:text-[#B3261E] disabled:opacity-40"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
 
-              <p className="mt-3 text-sm break-words whitespace-pre-wrap text-[#FAF6EE]">{entry.body}</p>
+              <p className="mt-3 text-sm break-words whitespace-pre-wrap text-[#2B1D06]">{entry.body}</p>
               {entry.details.map((detail) => (
-                <p key={detail} className="mt-1 text-sm break-words text-[#D0C8BC]">
+                <p key={detail} className="mt-1 text-sm break-words text-[#5E4A22]">
                   {detail}
                 </p>
               ))}
 
-              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#E8C97E]">
+              <div className="mt-4 flex flex-wrap gap-2 text-sm font-medium">
                 <a
                   href={`tel:${entry.phone.replace(/[^\d+]/g, '')}`}
-                  className="inline-flex min-h-8 items-center gap-1.5 hover:text-[#FFFFFF]"
+                  className="inline-flex min-h-12 grow items-center justify-center gap-2 rounded-xl sm:grow-0 border border-[#C9962E]/70 px-3 text-[#6B4500] hover:bg-[#FBEFCF]"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span className="tabular-nums">{entry.phone}</span>
+                  <span className="whitespace-nowrap tabular-nums">{entry.phone}</span>
                 </a>
                 <a
                   href={`https://wa.me/${whatsappNumber(entry.phone)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-8 items-center gap-1.5 hover:text-[#FFFFFF]"
+                  className="inline-flex min-h-12 grow items-center justify-center gap-2 rounded-xl sm:grow-0 bg-[#1B7A43] px-3 text-[#FFFFFF] hover:bg-[#145F34]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   WhatsApp
@@ -274,7 +284,7 @@ export function InboxPanel({ table }: { table: InboxTable }) {
                 {entry.email ? (
                   <a
                     href={`mailto:${encodeURIComponent(entry.email)}`}
-                    className="inline-flex min-h-8 items-center gap-1.5 break-all hover:text-[#FFFFFF]"
+                    className="inline-flex min-h-12 grow items-center justify-center gap-2 rounded-xl sm:grow-0 border border-[#C9962E]/70 px-3 text-[#6B4500] hover:bg-[#FBEFCF] break-all"
                   >
                     <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {entry.email}

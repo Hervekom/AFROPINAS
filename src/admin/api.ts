@@ -116,17 +116,29 @@ export async function saveTexts(
   }
 }
 
-export async function listInbox<T>(table: 'reservations' | 'contact_messages'): Promise<T[]> {
+export async function listInbox<T>(
+  table: 'reservations' | 'contact_messages',
+  limit = 300,
+): Promise<T[]> {
   const { data, error } = await db()
     .from(table)
     .select('*')
     .order('created_at', { ascending: false })
-    .limit(300);
+    .limit(limit);
   if (error) {
     console.error('Could not load the list:', error.message);
     throw new Error('Le chargement a échoué. Vérifiez votre connexion, puis réessayez.');
   }
   return data as T[];
+}
+
+export async function countNew(table: 'reservations' | 'contact_messages'): Promise<number> {
+  const { data, error } = await db().from(table).select('id').eq('status', 'new').limit(300);
+  if (error) {
+    console.error('Could not count the new requests:', error.message);
+    return 0;
+  }
+  return data.length;
 }
 
 export async function setInboxStatus(

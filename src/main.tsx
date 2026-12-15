@@ -11,6 +11,9 @@ const root = createRoot(document.getElementById('root')!);
 
 if (/^\/admin(\/|$)/.test(window.location.pathname)) {
   document.title = 'AFROPINAS · Administration';
+  // The admin area is light, unlike the website.
+  document.documentElement.style.colorScheme = 'light';
+  document.body.style.backgroundColor = '#FFF8E6';
   root.render(
     <Suspense fallback={null}>
       <AdminApp />
