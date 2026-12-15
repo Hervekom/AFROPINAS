@@ -1,0 +1,6 @@
+{
+  "name": "AFROPINAS",
+  "description": "AFROPINAS — Luxury beauty salon, barbershop, wellness sanctuary, and photography studio in the Philippines, uniting African beauty heritage with modern Filipino craftsmanship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

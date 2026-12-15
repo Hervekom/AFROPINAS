@@ -1,0 +1,411 @@
+import { CheckCircle2, X } from 'lucide-react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useClientStore } from '../../context/ClientStoreContext';
+import {
+  BEAUTY_PRODUCTS,
+  BRANCH_LOCATIONS,
+  BRAND_IDENTITY,
+  SERVICE_PILLARS,
+} from '../../data/brand';
+import { LuxuryButton } from '../brand/LuxuryButton';
+
+export type InquiryMode = 'appointment' | 'product';
+
+interface BookingDrawerModalProps {
+  open: boolean;
+  mode?: InquiryMode;
+  initialBranchId?: string;
+  initialServiceTitle?: string;
+  initialProductName?: string;
+  onClose: () => void;
+}
+
+const TIME_WINDOWS = ['Morning', 'Afternoon', 'Evening'] as const;
+
+function getTodayIso(): string {
+  const now = new Date();
+  const offsetMs = now.getTimezoneOffset() * 60000;
+  return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
+}
+
+export function BookingDrawerModal({
+  open,
+  mode = 'appointment',
+  initialBranchId = 'pasig',
+  initialServiceTitle = SERVICE_PILLARS[0].title,
+  initialProductName = BEAUTY_PRODUCTS[0].name,
+  onClose,
+}: BookingDrawerModalProps) {
+  const { currentUser, recordReservation } = useClientStore();
+  const todayIso = getTodayIso();
+
+  const [branchId, setBranchId] = useState(initialBranchId);
+  const [service, setService] = useState(initialServiceTitle);
+  const [productName, setProductName] = useState(initialProductName);
+  const [preferredDate, setPreferredDate] = useState(todayIso);
+  const [timeWindow, setTimeWindow] = useState<(typeof TIME_WINDOWS)[number]>('Afternoon');
+  const [guestName, setGuestName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [notes, setNotes] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const resetAndClose = useCallback(() => {
+    setSubmitted(false);
+    setError('');
+    onClose();
+  }, [onClose]);
+
+  useEffect(() => {
+    if (open) {
+      setBranchId(initialBranchId);
+      setService(initialServiceTitle);
+      setProductName(initialProductName);
+      if (currentUser) {
+        setGuestName((prev) => prev || currentUser.fullName);
+        setPhone((prev) => prev || currentUser.phone);
+      }
+      setSubmitted(false);
+      setError('');
+    }
+  }, [open, initialBranchId, initialServiceTitle, initialProductName, currentUser]);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        resetAndClose();
+      }
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, resetAndClose]);
+
+  if (!open) return null;
+
+  const selectedBranch =
+    BRANCH_LOCATIONS.find((branch) => branch.id === branchId) ?? BRANCH_LOCATIONS[0];
+  const isProductMode = mode === 'product';
+  const subjectLabel = isProductMode ? productName : service;
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const cleanName = guestName.trim();
+    const cleanPhone = phone.trim();
+    const digitsOnly = cleanPhone.replace(/\D/g, '');
+
+    if (cleanName.length < 2) {
+      setError('Please enter your full name (at least 2 characters).');
+      return;
+    }
+    if (digitsOnly.length < 10 || digitsOnly.length > 15) {
+      setError('Please enter a valid mobile or WhatsApp number (10–15 digits, e.g. +63 9XX XXX XXXX).');
+      return;
+    }
+    if (!isProductMode) {
+      if (!preferredDate) {
+        setError('Please select a preferred appointment date.');
+        return;
+      }
+      if (preferredDate < todayIso) {
+        setError('Preferred appointment date cannot be in the past.');
+        return;
+      }
+    }
+
+    recordReservation({
+      type: isProductMode ? 'product' : 'appointment',
+      branchId: selectedBranch.id,
+      branchName: selectedBranch.name,
+      summary: isProductMode
+        ? productName
+        : `${service} · ${preferredDate} (${timeWindow})`,
+    });
+
+    setError('');
+    setSubmitted(true);
+  };
+
+  const whatsappSummary = isProductMode
+    ? `Hello AFROPINAS, I would like to reserve "${productName}" for pickup at ${selectedBranch.name}. Name: ${guestName.trim()}, Contact: ${phone.trim()}${
+        notes.trim() ? `, Notes: ${notes.trim()}` : ''
+      }`
+    : `Hello AFROPINAS, I would like to book ${service} at ${selectedBranch.name} on ${preferredDate} (${timeWindow}). Name: ${guestName.trim()}, Contact: ${phone.trim()}${
+        notes.trim() ? `, Notes: ${notes.trim()}` : ''
+      }`;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="booking-modal-title"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          resetAndClose();
+        }
+      }}
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/85 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
+    >
+      <div className="relative my-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-[2px] border border-[#D4AA56]/40 bg-[#0A0806] p-5 sm:p-8">
+        <div className="flex items-start justify-between gap-4 border-b border-[#FAF6EE]/10 pb-4">
+          <div>
+            <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
+              {isProductMode ? 'Beauty Product Reservation' : 'Concierge Inquiry'}
+            </p>
+            <h2 id="booking-modal-title" className="mt-1 font-display text-2xl text-[#FFFFFF]">
+              {isProductMode
+                ? 'Reserve AFROPINAS Beauty Products'
+                : 'Book Your AFROPINAS Appointment'}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            aria-label="Close concierge dialog"
+            onClick={resetAndClose}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {submitted ? (
+          <div className="py-7 text-center">
+            <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
+            <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
+              {isProductMode
+                ? `Reservation Request Ready for ${selectedBranch.city}`
+                : `Appointment Request Ready for ${selectedBranch.city}`}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-[#D0C8BC]">
+              Thank you, {guestName.trim()}. To complete your request for{' '}
+              <span className="text-[#FFFFFF]">{subjectLabel}</span> at{' '}
+              <span className="text-[#FFFFFF]">{selectedBranch.name}</span>
+              {!isProductMode ? (
+                <>
+                  {' '}
+                  on <span className="tabular-nums text-[#FFFFFF]">{preferredDate}</span> ({timeWindow})
+                </>
+              ) : null}
+              , send your details directly to our concierge via WhatsApp.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <LuxuryButton
+                variant="primary"
+                size="md"
+                href={`${BRAND_IDENTITY.contact.whatsappHref}?text=${encodeURIComponent(
+                  whatsappSummary,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Send via WhatsApp
+              </LuxuryButton>
+              <LuxuryButton variant="secondary" size="md" onClick={resetAndClose}>
+                Done
+              </LuxuryButton>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+            <div>
+              <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
+                {isProductMode ? 'Pickup Branch' : 'Preferred Studio'}
+              </label>
+              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {BRANCH_LOCATIONS.map((branch) => {
+                  const active = branch.id === branchId;
+                  return (
+                    <button
+                      key={branch.id}
+                      type="button"
+                      onClick={() => setBranchId(branch.id)}
+                      className={`rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                        active
+                          ? 'border-[#D4AA56] bg-[#14100B] text-[#FFFFFF]'
+                          : 'border-[#FAF6EE]/15 bg-[#050403] text-[#D0C8BC] hover:border-[#D4AA56]/45'
+                      }`}
+                    >
+                      <p className="text-xs font-semibold tracking-[0.08em] uppercase">
+                        {branch.city}
+                      </p>
+                      <p className="mt-0.5 text-[11px] opacity-80 truncate">{branch.name}</p>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {isProductMode ? (
+              <div>
+                <label
+                  htmlFor="concierge-product"
+                  className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                >
+                  Beauty Product
+                </label>
+                <select
+                  id="concierge-product"
+                  value={productName}
+                  onChange={(e) => setProductName(e.target.value)}
+                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                >
+                  {BEAUTY_PRODUCTS.map((item) => (
+                    <option key={item.id} value={item.name}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            ) : (
+              <>
+                <div>
+                  <label
+                    htmlFor="concierge-service"
+                    className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                  >
+                    Service Discipline
+                  </label>
+                  <select
+                    id="concierge-service"
+                    value={service}
+                    onChange={(e) => setService(e.target.value)}
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                  >
+                    {SERVICE_PILLARS.map((item) => (
+                      <option key={item.number} value={item.title}>
+                        {item.number}. {item.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="concierge-date"
+                      className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                    >
+                      Preferred Date
+                    </label>
+                    <input
+                      id="concierge-date"
+                      type="date"
+                      min={todayIso}
+                      value={preferredDate}
+                      onChange={(e) => setPreferredDate(e.target.value)}
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm tabular-nums focus:border-[#D4AA56] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="concierge-time"
+                      className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                    >
+                      Time Preference
+                    </label>
+                    <select
+                      id="concierge-time"
+                      value={timeWindow}
+                      onChange={(e) =>
+                        setTimeWindow(e.target.value as (typeof TIME_WINDOWS)[number])
+                      }
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    >
+                      {TIME_WINDOWS.map((slot) => (
+                        <option key={slot} value={slot}>
+                          {slot}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+              </>
+            )}
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="concierge-name"
+                  className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                >
+                  Full Name
+                </label>
+                <input
+                  id="concierge-name"
+                  type="text"
+                  value={guestName}
+                  onChange={(e) => setGuestName(e.target.value)}
+                  placeholder="Your full name"
+                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="concierge-phone"
+                  className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                >
+                  Phone / WhatsApp
+                </label>
+                <input
+                  id="concierge-phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="+63 9XX XXX XXXX"
+                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="concierge-notes"
+                className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+              >
+                Notes (Optional)
+              </label>
+              <input
+                id="concierge-notes"
+                type="text"
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                placeholder={
+                  isProductMode
+                    ? 'Any pickup note or question'
+                    : 'Preferred style, length, or request'
+                }
+                className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+              />
+            </div>
+
+            {error ? (
+              <p role="alert" className="text-xs text-[#E8C97E]">
+                {error}
+              </p>
+            ) : null}
+
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
+                Cancel
+              </LuxuryButton>
+              <LuxuryButton type="submit" variant="primary" size="md">
+                {isProductMode ? 'Confirm Reservation' : 'Confirm Inquiry'}
+              </LuxuryButton>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

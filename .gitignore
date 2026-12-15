@@ -1,0 +1,14 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+.aistudio/
+.vercel/
+
+# Third-party design mockup used as a reference, not used by the site
+public/assets/aistudio/a4d88edd3fe1148e32fcf952dc0df505_996c9be5.jpg

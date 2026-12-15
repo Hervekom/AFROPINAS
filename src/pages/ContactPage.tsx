@@ -1,0 +1,375 @@
+import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { useState, type FormEvent } from 'react';
+import { LuxuryButton } from '../components/brand/LuxuryButton';
+import { BRANCH_LOCATIONS, BRAND_IDENTITY, SERVICE_PILLARS } from '../data/brand';
+
+interface ContactPageProps {
+  onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
+}
+
+export function ContactPage({ onOpenBooking }: ContactPageProps) {
+  const [branchId, setBranchId] = useState<'pasig' | 'taguig'>('pasig');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [topic, setTopic] = useState(SERVICE_PILLARS[0].title);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  const selectedBranch =
+    BRANCH_LOCATIONS.find((branch) => branch.id === branchId) ?? BRANCH_LOCATIONS[0];
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const cleanName = fullName.trim();
+    const cleanEmail = email.trim();
+    const cleanPhone = phone.trim();
+    const cleanMessage = message.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneDigits = cleanPhone.replace(/\D/g, '');
+
+    if (cleanName.length < 2) {
+      setError('Please enter your full name.');
+      return;
+    }
+    if (!emailPattern.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+      setError('Please enter a valid 10–15 digit phone or WhatsApp number.');
+      return;
+    }
+    if (cleanMessage.length < 10) {
+      setError('Please enter a brief message (at least 10 characters).');
+      return;
+    }
+
+    setError('');
+    setSubmitted(true);
+  };
+
+  const whatsappMessage = `Hello AFROPINAS (${selectedBranch.name}), I am ${fullName.trim()}. Topic: ${topic}. Email: ${email.trim()}, Phone: ${phone.trim()}. Message: ${message.trim()}`;
+  const mailtoSubject = `AFROPINAS Inquiry - ${topic} (${selectedBranch.city})`;
+  const mailtoBody = `Name: ${fullName.trim()}\nEmail: ${email.trim()}\nPhone: ${phone.trim()}\nBranch: ${selectedBranch.name}\nTopic: ${topic}\n\nMessage:\n${message.trim()}`;
+
+  return (
+    <div className="bg-[#050403] text-[#FAF6EE]">
+      {/* Page Hero */}
+      <section className="relative overflow-hidden bg-[#050403]">
+        <div className="hero-ambient-glow pointer-events-none absolute inset-0" aria-hidden="true" />
+
+        <div className="relative mx-auto max-w-6xl px-6 pt-14 pb-12 text-center lg:px-8 lg:pt-20 lg:pb-16">
+          <p className="text-[11px] font-medium tracking-[0.26em] text-[#D4AA56] uppercase">
+            Concierge &amp; Studios
+          </p>
+
+          <h1 className="mt-3 font-display text-4xl font-medium uppercase tracking-[0.06em] leading-[1.06] sm:text-5xl lg:text-[58px]">
+            <span className="text-champagne-gradient">Contact Us</span>
+          </h1>
+
+          <div className="mx-auto mt-5 flex max-w-md items-center gap-2.5 sm:gap-3">
+            <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
+            <span className="text-[10px] font-medium tracking-[0.12em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
+              Pasig · Taguig · Philippines
+            </span>
+            <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
+          </div>
+
+          <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">
+            Reach our concierge team directly by phone, WhatsApp, or email, or send an inquiry
+            for either our Pasig Flagship Lounge or Taguig Barbershop.
+          </p>
+        </div>
+
+        {/* Direct Channels Strip */}
+        <div className="luxury-veined-band border-y border-[#D4AA56]/30">
+          <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 divide-y divide-[#D4AA56]/20 md:grid-cols-3 md:divide-x md:divide-y-0">
+              <a
+                href={BRAND_IDENTITY.contact.phoneHref}
+                className="flex items-center justify-start gap-3.5 px-2 py-4 transition-colors hover:text-[#E8C97E] md:justify-center md:px-4 md:py-5"
+              >
+                <Phone className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                <div>
+                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">Call Us</p>
+                  <p className="font-display text-xl text-[#FFFFFF] tabular-nums">
+                    {BRAND_IDENTITY.contact.phone}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={BRAND_IDENTITY.contact.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-start gap-3.5 px-2 py-4 transition-colors hover:text-[#E8C97E] md:justify-center md:px-4 md:py-5"
+              >
+                <MessageCircle className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                <div>
+                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">WhatsApp</p>
+                  <p className="font-display text-xl text-[#FFFFFF] tabular-nums">
+                    {BRAND_IDENTITY.contact.whatsapp}
+                  </p>
+                </div>
+              </a>
+
+              <a
+                href={BRAND_IDENTITY.contact.emailHref}
+                className="flex items-center justify-start gap-3.5 px-2 py-4 transition-colors hover:text-[#E8C97E] md:justify-center md:px-4 md:py-5"
+              >
+                <Mail className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                <div>
+                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">Email</p>
+                  <p className="font-display text-xl text-[#FFFFFF]">
+                    {BRAND_IDENTITY.contact.email}
+                  </p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Split: Pasig & Taguig Branches + Validated Contact Form */}
+      <section className="bg-[#050403] py-14 lg:py-20">
+        <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {/* Branch Selection Cards */}
+            <div className="space-y-5 lg:col-span-5">
+              <div>
+                <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
+                  Select a Branch
+                </p>
+                <h2 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF]">
+                  Two Metro Studios
+                </h2>
+              </div>
+
+              {BRANCH_LOCATIONS.map((branch) => {
+                const active = branch.id === branchId;
+                return (
+                  <div
+                    key={branch.id}
+                    className={`rounded-[2px] border p-6 transition-colors ${
+                      active
+                        ? 'border-[#D4AA56] bg-[#120E0A]'
+                        : 'border-[#D4AA56]/30 bg-[#0A0806]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-medium tracking-[0.18em] text-[#D4AA56] uppercase">
+                        {branch.city}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setBranchId(branch.id as 'pasig' | 'taguig')}
+                        className={`text-[11px] font-medium tracking-[0.12em] uppercase cursor-pointer ${
+                          active ? 'text-[#E8C97E]' : 'text-[#9A9082] hover:text-[#FFFFFF]'
+                        }`}
+                      >
+                        {active ? 'Selected for Form' : 'Select Branch'}
+                      </button>
+                    </div>
+
+                    <h3 className="mt-2 font-display text-2xl text-[#FFFFFF]">{branch.name}</h3>
+                    <p className="mt-2 flex items-start gap-2 text-xs text-[#FAF6EE]">
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                      <span>{branch.address}</span>
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
+                      {branch.specialty}
+                    </p>
+
+                    <div className="mt-4 pt-4 border-t border-[#FAF6EE]/10">
+                      <LuxuryButton
+                        variant="secondary"
+                        size="md"
+                        onClick={() => onOpenBooking(branch.id)}
+                      >
+                        Book Appointment in {branch.city.replace(' City', '')}
+                      </LuxuryButton>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Validated Contact Form */}
+            <div className="rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806] p-7 sm:p-9 lg:col-span-7">
+              <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
+                Send a Message
+              </p>
+              <h2 className="mt-2 font-display text-3xl font-medium text-[#FFFFFF]">
+                Direct Studio Inquiry
+              </h2>
+              <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
+                Addressing your inquiry to{' '}
+                <span className="text-[#E8C97E]">{selectedBranch.name}</span>.
+              </p>
+
+              {submitted ? (
+                <div className="mt-8 rounded-[2px] border border-[#D4AA56]/30 bg-[#050403] p-7 text-center">
+                  <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
+                  <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
+                    Your Inquiry Is Ready to Send
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
+                    Thank you, {fullName.trim()}. Choose your preferred channel below to send your
+                    validated message directly to our {selectedBranch.city} team.
+                  </p>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <LuxuryButton
+                      variant="primary"
+                      size="md"
+                      href={`${BRAND_IDENTITY.contact.whatsappHref}?text=${encodeURIComponent(
+                        whatsappMessage,
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                      Send via WhatsApp
+                    </LuxuryButton>
+                    <LuxuryButton
+                      variant="secondary"
+                      size="md"
+                      href={`mailto:${BRAND_IDENTITY.contact.email}?subject=${encodeURIComponent(
+                        mailtoSubject,
+                      )}&body=${encodeURIComponent(mailtoBody)}`}
+                    >
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                      Send via Email
+                    </LuxuryButton>
+                    <LuxuryButton
+                      variant="ghost"
+                      size="md"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setMessage('');
+                      }}
+                    >
+                      Edit Message
+                    </LuxuryButton>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                      >
+                        Full Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={fullName}
+                        onChange={(e) => setFullName(e.target.value)}
+                        placeholder="Your full name"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                      >
+                        Email Address
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-phone"
+                        className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                      >
+                        Phone / WhatsApp
+                      </label>
+                      <input
+                        id="contact-phone"
+                        type="tel"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+63 9XX XXX XXXX"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:outline-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-topic"
+                        className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                      >
+                        Inquiry Topic
+                      </label>
+                      <select
+                        id="contact-topic"
+                        value={topic}
+                        onChange={(e) => setTopic(e.target.value)}
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                      >
+                        {SERVICE_PILLARS.map((item) => (
+                          <option key={item.number} value={item.title}>
+                            {item.title}
+                          </option>
+                        ))}
+                        <option value="Beauty Products">Beauty Products</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Share your styling, beauty product, or appointment question..."
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                    />
+                  </div>
+
+                  {error ? (
+                    <p role="alert" className="text-xs text-[#E8C97E]">
+                      {error}
+                    </p>
+                  ) : null}
+
+                  <div className="pt-2">
+                    <LuxuryButton type="submit" variant="primary" size="lg">
+                      <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                      Send Message
+                    </LuxuryButton>
+                  </div>
+                </form>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

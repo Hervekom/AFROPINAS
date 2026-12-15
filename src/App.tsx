@@ -1,0 +1,189 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Footer } from './components/layout/Footer';
+import { Navbar, type AppPage } from './components/layout/Navbar';
+import { AboutBranchesSplitSection } from './components/sections/AboutBranchesSplitSection';
+import { AccountDrawerModal } from './components/sections/AccountDrawerModal';
+import { BookingDrawerModal, type InquiryMode } from './components/sections/BookingDrawerModal';
+import { CartDrawerModal } from './components/sections/CartDrawerModal';
+import { ClientTestimonialsSection } from './components/sections/ClientTestimonialsSection';
+import { ConversionBannerSection } from './components/sections/ConversionBannerSection';
+import { HeroSection } from './components/sections/HeroSection';
+import { MetricsStripSection } from './components/sections/MetricsStripSection';
+import { ServicesShowcaseSection } from './components/sections/ServicesShowcaseSection';
+import { BEAUTY_PRODUCTS, SERVICE_PILLARS } from './data/brand';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { GalleryPage } from './pages/GalleryPage';
+import { ProductsPage } from './pages/ProductsPage';
+import { ServicesPage } from './pages/ServicesPage';
+
+function getPageFromLocation(): AppPage {
+  if (typeof window === 'undefined') return 'home';
+  const path = window.location.pathname;
+  if (path.startsWith('/about') || path.startsWith('/locations')) return 'about';
+  if (path.startsWith('/services')) return 'services';
+  if (path.startsWith('/products')) return 'products';
+  if (path.startsWith('/gallery')) return 'gallery';
+  if (path.startsWith('/contact')) return 'contact';
+  return 'home';
+}
+
+const ROUTE_PATHS: Record<AppPage, string> = {
+  home: '/',
+  about: '/about',
+  services: '/services',
+  products: '/products',
+  gallery: '/gallery',
+  contact: '/contact',
+};
+
+export default function App() {
+  const [currentPage, setCurrentPage] = useState<AppPage>(getPageFromLocation);
+  const [bookingOpen, setBookingOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [inquiryMode, setInquiryMode] = useState<InquiryMode>('appointment');
+  const [selectedBranchId, setSelectedBranchId] = useState('pasig');
+  const [selectedServiceTitle, setSelectedServiceTitle] = useState(SERVICE_PILLARS[0].title);
+  const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0].name);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPage(getPageFromLocation());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    const hashId = window.location.hash.replace(/^#/, '');
+    const initialSection =
+      hashId || (window.location.pathname.startsWith('/locations') ? 'locations' : '');
+    if (!initialSection) return;
+
+    const timer = window.setTimeout(() => {
+      const el = document.getElementById(initialSection);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 60);
+
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const handleNavigate = useCallback((page: AppPage, sectionId?: string) => {
+    const targetPath = ROUTE_PATHS[page] ?? '/';
+    const targetUrl = sectionId ? `${targetPath}#${sectionId}` : targetPath;
+
+    if (window.location.pathname + window.location.hash !== targetUrl) {
+      window.history.pushState({}, '', targetUrl);
+    }
+
+    setCurrentPage(page);
+
+    window.requestAnimationFrame(() => {
+      if (sectionId) {
+        window.setTimeout(() => {
+          const el = document.getElementById(sectionId);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 40);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  }, []);
+
+  const handleOpenBooking = (branchId = 'pasig', serviceTitle = SERVICE_PILLARS[0].title) => {
+    setInquiryMode('appointment');
+    setSelectedBranchId(branchId);
+    setSelectedServiceTitle(serviceTitle);
+    setBookingOpen(true);
+  };
+
+  const handleInquireProduct = (productName: string, branchId = 'pasig') => {
+    setInquiryMode('product');
+    setSelectedBranchId(branchId);
+    setSelectedProductName(productName);
+    setBookingOpen(true);
+  };
+
+  return (
+    <div id="top" className="min-h-screen bg-[#050403] text-[#FAF6EE]">
+      <Navbar
+        currentPage={currentPage}
+        onNavigate={handleNavigate}
+        onOpenBooking={() => handleOpenBooking('pasig')}
+        onOpenCart={() => setCartOpen(true)}
+        onOpenAccount={() => setAccountOpen(true)}
+      />
+
+      <main>
+        {currentPage === 'about' ? (
+          <AboutPage
+            onOpenBooking={handleOpenBooking}
+            onExploreServices={() => handleNavigate('services')}
+          />
+        ) : currentPage === 'services' ? (
+          <ServicesPage onOpenBooking={handleOpenBooking} />
+        ) : currentPage === 'products' ? (
+          <ProductsPage
+            onInquireProduct={handleInquireProduct}
+            onOpenBooking={() => handleOpenBooking('pasig')}
+            onOpenCart={() => setCartOpen(true)}
+          />
+        ) : currentPage === 'gallery' ? (
+          <GalleryPage onOpenBooking={handleOpenBooking} />
+        ) : currentPage === 'contact' ? (
+          <ContactPage onOpenBooking={handleOpenBooking} />
+        ) : (
+          <>
+            <HeroSection
+              onOpenBooking={() => handleOpenBooking('pasig')}
+              onExploreServices={() => handleNavigate('services')}
+            />
+            <ServicesShowcaseSection
+              onSelectServiceForBooking={(serviceTitle) => handleOpenBooking('pasig', serviceTitle)}
+              onViewAllServices={() => handleNavigate('services')}
+            />
+            <AboutBranchesSplitSection
+              onOpenBooking={(branchId) => handleOpenBooking(branchId)}
+              onExploreServices={() => handleNavigate('services')}
+              onExploreAbout={() => handleNavigate('about')}
+            />
+            <MetricsStripSection />
+            <ClientTestimonialsSection />
+            <ConversionBannerSection onOpenBooking={() => handleOpenBooking('pasig')} />
+          </>
+        )}
+      </main>
+
+      <Footer onNavigate={handleNavigate} />
+
+      <BookingDrawerModal
+        open={bookingOpen}
+        mode={inquiryMode}
+        initialBranchId={selectedBranchId}
+        initialServiceTitle={selectedServiceTitle}
+        initialProductName={selectedProductName}
+        onClose={() => setBookingOpen(false)}
+      />
+
+      <CartDrawerModal
+        open={cartOpen}
+        onClose={() => setCartOpen(false)}
+        onBrowseProducts={() => handleNavigate('products')}
+        onOpenAccount={() => setAccountOpen(true)}
+      />
+
+      <AccountDrawerModal
+        open={accountOpen}
+        onClose={() => setAccountOpen(false)}
+        onOpenCart={() => setCartOpen(true)}
+      />
+    </div>
+  );
+}

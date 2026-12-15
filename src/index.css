@@ -1,0 +1,156 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Exact Reference Palette: Deep Obsidian Black, Dark Espresso & Brushed Champagne Gold */
+  --color-obsidian: #050403;
+  --color-espresso: #0B0907;
+  --color-bronze-card: #120E0A;
+  --color-champagne: #D4AA56;
+  --color-champagne-light: #E8C97E;
+  --color-gold-deep: #B58836;
+  --color-ivory: #FAF6EE;
+  --color-sand: #D0C8BC;
+  --color-taupe: #9A9082;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --afro-bg: #050403;
+  --afro-surface: #0B0907;
+  --afro-card: #120E0A;
+  --afro-gold: #D4AA56;
+  --afro-gold-light: #E8C97E;
+  --afro-ivory: #FAF6EE;
+  --afro-sand: #D0C8BC;
+}
+
+@layer base {
+  html {
+    background-color: var(--afro-bg);
+    color: var(--afro-ivory);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--afro-bg);
+    color: var(--afro-ivory);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: #FFFFFF;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--afro-gold-light);
+    outline-offset: 3px;
+  }
+}
+
+/* Brushed metallic champagne-gold serif gradient matching CONFIDENCE. in reference */
+.text-champagne-gradient {
+  background: linear-gradient(180deg, #F6E3B4 0%, #DFB968 48%, #B68A38 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Metallic gold button fill matching BOOK APPOINTMENT / VIEW ALL SERVICES in reference */
+.btn-gold-metallic {
+  background: linear-gradient(180deg, #E5C57B 0%, #C79942 100%);
+  color: #090705;
+  border: 1px solid #DFBD72;
+}
+
+.btn-gold-metallic:hover {
+  background: linear-gradient(180deg, #EED290 0%, #D4A750 100%);
+}
+
+/* Dark veined gold marble band matching trust & stats strips in reference */
+.luxury-veined-band {
+  background-color: #080705;
+  background-image:
+    radial-gradient(ellipse 46% 120% at 12% 50%, rgba(212, 170, 86, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 40% 110% at 50% 25%, rgba(181, 136, 54, 0.12) 0%, transparent 58%),
+    radial-gradient(ellipse 46% 120% at 88% 60%, rgba(212, 170, 86, 0.15) 0%, transparent 60%),
+    repeating-linear-gradient(
+      116deg,
+      rgba(212, 170, 86, 0) 0px,
+      rgba(212, 170, 86, 0) 42px,
+      rgba(212, 170, 86, 0.1) 43px,
+      rgba(212, 170, 86, 0) 46px
+    ),
+    repeating-linear-gradient(
+      70deg,
+      rgba(232, 201, 126, 0) 0px,
+      rgba(232, 201, 126, 0) 60px,
+      rgba(232, 201, 126, 0.06) 61px,
+      rgba(232, 201, 126, 0) 64px
+    );
+}
+
+/* Warm ambient gold bokeh glow behind the hero */
+.hero-ambient-glow {
+  background:
+    radial-gradient(
+      circle at 74% 44%,
+      rgba(212, 170, 86, 0.18) 0%,
+      rgba(181, 136, 54, 0.07) 32%,
+      rgba(5, 4, 3, 0) 62%
+    ),
+    radial-gradient(
+      circle at 25% 32%,
+      rgba(212, 170, 86, 0.06) 0%,
+      rgba(5, 4, 3, 0) 52%
+    );
+}
+
+/* Measured center & vertical scrim over the logo mosaic backdrop for crisp hero legibility */
+.page-hero-logo-scrim {
+  background:
+    linear-gradient(180deg, rgba(5, 4, 3, 0.68) 0%, rgba(5, 4, 3, 0.42) 50%, #050403 100%),
+    radial-gradient(
+      ellipse 48% 72% at 50% 50%,
+      rgba(5, 4, 3, 0.9) 0%,
+      rgba(5, 4, 3, 0.48) 68%,
+      rgba(5, 4, 3, 0.84) 100%
+    );
+}
+
+/* Soft edge feather mask for the preserved official AFROPINAS logo banner */
+.logo-edge-feather {
+  mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 58%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 76% 78% at 50% 50%, #000 58%, transparent 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
