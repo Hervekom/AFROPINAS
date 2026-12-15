@@ -12,6 +12,7 @@ interface CartDrawerModalProps {
 }
 
 interface SubmittedBagState {
+  saved: boolean;
   branchCity: string;
   branchName: string;
   guestName: string;
@@ -42,6 +43,7 @@ export function CartDrawerModal({
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [submittedBag, setSubmittedBag] = useState<SubmittedBagState | null>(null);
 
   const resetAndClose = useCallback(() => {
@@ -85,8 +87,9 @@ export function CartDrawerModal({
   const selectedBranch =
     BRANCH_LOCATIONS.find((branch) => branch.id === branchId) ?? BRANCH_LOCATIONS[0];
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
 
     if (cartItems.length === 0) {
       setError('Your beauty bag is currently empty.');
@@ -129,7 +132,9 @@ export function CartDrawerModal({
     const emailSubject = `AFROPINAS Beauty Bag Reservation (${selectedBranch.city}) - ${cleanName}`;
     const emailBody = whatsappText;
 
-    recordReservation({
+    setError('');
+    setSubmitting(true);
+    const saved = await recordReservation({
       type: 'bag',
       branchId: selectedBranch.id,
       branchName: selectedBranch.name,
@@ -139,13 +144,18 @@ export function CartDrawerModal({
         name: item.name,
         quantity: item.quantity,
       })),
-    });
+      customerName: cleanName,
+      phone: cleanPhone,
+      notes: notes.trim(),
+    }).catch(() => false);
+    setSubmitting(false);
 
     const totalUnits = cartCount;
     clearCart();
     setNotes('');
     setError('');
     setSubmittedBag({
+      saved,
       branchCity: selectedBranch.city,
       branchName: selectedBranch.name,
       guestName: cleanName,
@@ -198,14 +208,18 @@ export function CartDrawerModal({
           <div className="py-7 text-center">
             <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
             <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
-              Bag Reservation Ready for {submittedBag.branchCity}
+              Bag Reservation {submittedBag.saved ? 'Received' : 'Ready'} for{' '}
+              {submittedBag.branchCity}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#D0C8BC]">
               Thank you, {submittedBag.guestName}. Your selection of{' '}
               <span className="tabular-nums text-[#FFFFFF]">{submittedBag.totalUnits}</span>{' '}
-              {submittedBag.totalUnits === 1 ? 'item' : 'items'} has been saved for{' '}
-              <span className="text-[#FFFFFF]">{submittedBag.branchName}</span>. Send your bag
-              list to our concierge to confirm availability and studio pricing.
+              {submittedBag.totalUnits === 1 ? 'item' : 'items'}{' '}
+              {submittedBag.saved ? 'has been sent to' : 'is ready to send to'}{' '}
+              <span className="text-[#FFFFFF]">{submittedBag.branchName}</span>.{' '}
+              {submittedBag.saved
+                ? 'Our team will contact you to confirm availability and studio pricing. You can also message us directly.'
+                : 'Send your bag list to our concierge to confirm availability and studio pricing.'}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -476,9 +490,9 @@ export function CartDrawerModal({
               <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
                 Continue Browsing
               </LuxuryButton>
-              <LuxuryButton type="submit" variant="primary" size="md">
+              <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
                 <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                Reserve Bag ({cartCount})
+                {submitting ? 'Sending...' : `Reserve Bag (${cartCount})`}
               </LuxuryButton>
             </div>
           </form>

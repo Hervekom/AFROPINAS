@@ -2,6 +2,7 @@ import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-r
 import { useState, type FormEvent } from 'react';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { BRANCH_LOCATIONS, BRAND_IDENTITY, SERVICE_PILLARS } from '../data/brand';
+import { saveContactMessage } from '../lib/supabase';
 
 interface ContactPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
@@ -16,12 +17,15 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const selectedBranch =
     BRANCH_LOCATIONS.find((branch) => branch.id === branchId) ?? BRANCH_LOCATIONS[0];
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
     const cleanName = fullName.trim();
     const cleanEmail = email.trim();
     const cleanPhone = phone.trim();
@@ -47,6 +51,17 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
     }
 
     setError('');
+    setSubmitting(true);
+    const stored = await saveContactMessage({
+      branchId,
+      fullName: cleanName,
+      email: cleanEmail,
+      phone: cleanPhone,
+      topic,
+      message: cleanMessage,
+    }).catch(() => false);
+    setSubmitting(false);
+    setSaved(stored);
     setSubmitted(true);
   };
 
@@ -213,11 +228,13 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                 <div className="mt-8 rounded-[2px] border border-[#D4AA56]/30 bg-[#050403] p-7 text-center">
                   <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
-                    Your Inquiry Is Ready to Send
+                    {saved ? 'Your Message Has Been Sent' : 'Your Inquiry Is Ready to Send'}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
-                    Thank you, {fullName.trim()}. Choose your preferred channel below to send your
-                    validated message directly to our {selectedBranch.city} team.
+                    Thank you, {fullName.trim()}.{' '}
+                    {saved
+                      ? `Our ${selectedBranch.city} team has received your message and will reply by phone or email. You can also reach us directly below.`
+                      : `Choose your preferred channel below to send your validated message directly to our ${selectedBranch.city} team.`}
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -248,10 +265,10 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                       size="md"
                       onClick={() => {
                         setSubmitted(false);
-                        setMessage('');
+                        if (saved) setMessage('');
                       }}
                     >
-                      Edit Message
+                      {saved ? 'New Message' : 'Edit Message'}
                     </LuxuryButton>
                   </div>
                 </div>
@@ -359,9 +376,9 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                   ) : null}
 
                   <div className="pt-2">
-                    <LuxuryButton type="submit" variant="primary" size="lg">
+                    <LuxuryButton type="submit" variant="primary" size="lg" disabled={submitting}>
                       <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                      Send Message
+                      {submitting ? 'Sending...' : 'Send Message'}
                     </LuxuryButton>
                   </div>
                 </form>

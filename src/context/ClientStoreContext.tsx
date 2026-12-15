@@ -4,10 +4,12 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import { BEAUTY_PRODUCTS, type ProductItem } from '../data/brand';
+import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, type ProductItem } from '../data/brand';
+import { supabase } from '../lib/supabase';
 
 export interface CartItem {
   productId: string;
@@ -29,6 +31,14 @@ export interface ClientReservationRecord {
   items?: Array<{ productId: string; name: string; quantity: number }>;
 }
 
+export interface ReservationInput extends Omit<ClientReservationRecord, 'id' | 'createdAt'> {
+  customerName: string;
+  phone: string;
+  notes?: string;
+  preferredDate?: string;
+  timeWindow?: string;
+}
+
 export interface ClientProfile {
   id: string;
   fullName: string;
@@ -36,10 +46,6 @@ export interface ClientProfile {
   phone: string;
   preferredBranchId: 'pasig' | 'taguig';
   createdAt: string;
-}
-
-interface StoredAccountRecord extends ClientProfile {
-  passwordHash: string;
 }
 
 interface RegisterInput {
@@ -61,6 +67,9 @@ interface UpdateProfileInput {
   preferredBranchId: 'pasig' | 'taguig';
 }
 
+type ActionResult = { ok: true } | { ok: false; error: string };
+type RegisterResult = { ok: true; needsEmailConfirmation: boolean } | { ok: false; error: string };
+
 interface ClientStoreContextValue {
   cartItems: CartItem[];
   cartCount: number;
@@ -70,19 +79,19 @@ interface ClientStoreContextValue {
   clearCart: () => void;
   currentUser: ClientProfile | null;
   reservations: ClientReservationRecord[];
-  registerAccount: (input: RegisterInput) => Promise<{ ok: true } | { ok: false; error: string }>;
-  loginAccount: (input: LoginInput) => Promise<{ ok: true } | { ok: false; error: string }>;
-  logoutAccount: () => void;
-  updateProfile: (input: UpdateProfileInput) => { ok: true } | { ok: false; error: string };
-  recordReservation: (
-    entry: Omit<ClientReservationRecord, 'id' | 'createdAt'>,
-  ) => void;
+  registerAccount: (input: RegisterInput) => Promise<RegisterResult>;
+  loginAccount: (input: LoginInput) => Promise<ActionResult>;
+  logoutAccount: () => Promise<void>;
+  updateProfile: (input: UpdateProfileInput) => Promise<ActionResult>;
+  /** Resolves to true when the reservation was stored in the database. */
+  recordReservation: (entry: ReservationInput) => Promise<boolean>;
 }
 
-const ACCOUNTS_KEY = 'afropinas_accounts_v1';
-const SESSION_KEY = 'afropinas_session_email_v1';
 const GUEST_CART_KEY = 'afropinas_cart_guest_v1';
 const GUEST_RESERVATIONS_KEY = 'afropinas_reservations_guest_v1';
+const ACCOUNTS_UNAVAILABLE =
+  'Client accounts are temporarily unavailable. You can still book as a guest.';
+const GENERIC_ERROR = 'Something went wrong. Please check your connection and try again.';
 
 const ClientStoreContext = createContext<ClientStoreContextValue | null>(null);
 
@@ -104,25 +113,6 @@ function safeWriteJson<T>(key: string, value: T): void {
   } catch {
     // Ignore storage quota or private browsing errors gracefully
   }
-}
-
-async function hashPassword(password: string): Promise<string> {
-  if (typeof window !== 'undefined' && window.crypto?.subtle) {
-    const encoded = new TextEncoder().encode(`afropinas::${password}`);
-    const digest = await window.crypto.subtle.digest('SHA-256', encoded);
-    return Array.from(new Uint8Array(digest))
-      .map((byte) => byte.toString(16).padStart(2, '0'))
-      .join('');
-  }
-  return `fallback_${btoa(unescape(encodeURIComponent(password)))}`;
-}
-
-function getCartStorageKey(email: string | null): string {
-  return email ? `afropinas_cart_${email.toLowerCase()}` : GUEST_CART_KEY;
-}
-
-function getReservationsStorageKey(email: string | null): string {
-  return email ? `afropinas_reservations_${email.toLowerCase()}` : GUEST_RESERVATIONS_KEY;
 }
 
 function sanitizeCartItems(raw: unknown): CartItem[] {
@@ -171,48 +161,171 @@ function mergeCartLists(base: CartItem[], incoming: CartItem[]): CartItem[] {
   return Array.from(map.values());
 }
 
-function toPublicProfile(account: StoredAccountRecord): ClientProfile {
-  return {
-    id: account.id,
-    fullName: account.fullName,
-    email: account.email,
-    phone: account.phone,
-    preferredBranchId: account.preferredBranchId,
-    createdAt: account.createdAt,
-  };
+function toBranchId(value: unknown): ClientProfile['preferredBranchId'] {
+  return value === 'taguig' ? 'taguig' : 'pasig';
+}
+
+function getBranchName(branchId: string): string {
+  return BRANCH_LOCATIONS.find((branch) => branch.id === branchId)?.name ?? branchId;
+}
+
+function readGuestCart(): CartItem[] {
+  return sanitizeCartItems(safeReadJson(GUEST_CART_KEY, []));
+}
+
+function readGuestReservations(): ClientReservationRecord[] {
+  return safeReadJson<ClientReservationRecord[]>(GUEST_RESERVATIONS_KEY, []);
+}
+
+async function saveRemoteCart(userId: string, items: CartItem[]): Promise<void> {
+  if (!supabase) return;
+  if (items.length > 0) {
+    const { error } = await supabase.from('cart_items').upsert(
+      items.map((item) => ({
+        user_id: userId,
+        product_id: item.productId,
+        quantity: item.quantity,
+      })),
+    );
+    if (error) {
+      console.error('Could not save the beauty bag:', error.message);
+      return;
+    }
+  }
+  let removal = supabase.from('cart_items').delete().eq('user_id', userId);
+  if (items.length > 0) {
+    removal = removal.not('product_id', 'in', `(${items.map((i) => i.productId).join(',')})`);
+  }
+  const { error } = await removal;
+  if (error) console.error('Could not update the beauty bag:', error.message);
+}
+
+interface CartState {
+  // Null while the bag belongs to a guest and is kept in this browser.
+  ownerId: string | null;
+  items: CartItem[];
+}
+
+interface AuthUser {
+  id: string;
+  email: string;
+  createdAt: string;
+  metadata: Record<string, unknown>;
 }
 
 export function ClientStoreProvider({ children }: { children: ReactNode }) {
-  const [currentUser, setCurrentUser] = useState<ClientProfile | null>(() => {
-    const sessionEmail = safeReadJson<string | null>(SESSION_KEY, null);
-    if (!sessionEmail) return null;
-    const accounts = safeReadJson<StoredAccountRecord[]>(ACCOUNTS_KEY, []);
-    const matched = accounts.find(
-      (acc) => acc.email.toLowerCase() === sessionEmail.toLowerCase(),
-    );
-    return matched ? toPublicProfile(matched) : null;
-  });
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [currentUser, setCurrentUser] = useState<ClientProfile | null>(null);
+  const [cart, setCart] = useState<CartState>(() => ({ ownerId: null, items: readGuestCart() }));
+  const [reservations, setReservations] =
+    useState<ClientReservationRecord[]>(readGuestReservations);
+  const cartItems = cart.items;
+  const cartSaveQueue = useRef<Promise<void>>(Promise.resolve());
 
-  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
-    const sessionEmail = safeReadJson<string | null>(SESSION_KEY, null);
-    return sanitizeCartItems(safeReadJson(getCartStorageKey(sessionEmail), []));
-  });
-
-  const [reservations, setReservations] = useState<ClientReservationRecord[]>(() => {
-    const sessionEmail = safeReadJson<string | null>(SESSION_KEY, null);
-    return safeReadJson<ClientReservationRecord[]>(
-      getReservationsStorageKey(sessionEmail),
-      [],
-    );
-  });
+  const setCartItems = useCallback((update: (prev: CartItem[]) => CartItem[]) => {
+    setCart((prev) => ({ ...prev, items: update(prev.items) }));
+  }, []);
 
   useEffect(() => {
-    safeWriteJson(getCartStorageKey(currentUser?.email ?? null), cartItems);
-  }, [cartItems, currentUser?.email]);
+    if (!supabase) return;
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const user = session?.user;
+      // Keep the same object for the same user, so token refreshes do not reload data.
+      setAuthUser((prev) => {
+        if (!user) return null;
+        if (prev?.id === user.id) return prev;
+        return {
+          id: user.id,
+          email: user.email ?? '',
+          createdAt: user.created_at,
+          metadata: user.user_metadata,
+        };
+      });
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
-    safeWriteJson(getReservationsStorageKey(currentUser?.email ?? null), reservations);
-  }, [reservations, currentUser?.email]);
+    if (!supabase || !authUser) {
+      setCurrentUser(null);
+      setCart((prev) => (prev.ownerId ? { ownerId: null, items: readGuestCart() } : prev));
+      setReservations(readGuestReservations());
+      return;
+    }
+
+    let cancelled = false;
+    const client = supabase;
+
+    const load = async () => {
+      const [profile, bag, history] = await Promise.all([
+        client
+          .from('profiles')
+          .select('full_name, phone, preferred_branch_id')
+          .eq('id', authUser.id)
+          .maybeSingle(),
+        client.from('cart_items').select('product_id, quantity').eq('user_id', authUser.id),
+        client
+          .from('reservations')
+          .select('id, created_at, type, branch_id, summary, items')
+          .eq('user_id', authUser.id)
+          .order('created_at', { ascending: false })
+          .limit(20),
+      ]);
+      if (cancelled) return;
+
+      setCurrentUser({
+        id: authUser.id,
+        email: authUser.email,
+        createdAt: authUser.createdAt,
+        fullName: profile.data?.full_name ?? String(authUser.metadata.full_name ?? ''),
+        phone: profile.data?.phone ?? String(authUser.metadata.phone ?? ''),
+        preferredBranchId: toBranchId(
+          profile.data?.preferred_branch_id ?? authUser.metadata.preferred_branch_id,
+        ),
+      });
+
+      if (bag.data) {
+        const saved = sanitizeCartItems(
+          bag.data.map((row) => ({ productId: row.product_id, quantity: row.quantity })),
+        );
+        // Keep the items that were added before signing in.
+        setCart((prev) => ({
+          ownerId: authUser.id,
+          items: prev.ownerId ? saved : mergeCartLists(saved, prev.items),
+        }));
+      }
+
+      setReservations(
+        (history.data ?? []).map((row) => ({
+          id: row.id,
+          createdAt: row.created_at,
+          type: row.type,
+          branchId: row.branch_id,
+          branchName: getBranchName(row.branch_id),
+          summary: row.summary,
+          items: row.items ?? undefined,
+        })),
+      );
+    };
+
+    load().catch((error: unknown) => console.error('Could not load the account:', error));
+    return () => {
+      cancelled = true;
+    };
+  }, [authUser]);
+
+  useEffect(() => {
+    const { ownerId, items } = cart;
+    if (!ownerId) {
+      safeWriteJson(GUEST_CART_KEY, items);
+      return;
+    }
+    safeWriteJson(GUEST_CART_KEY, []);
+    // Save one change at a time, so an older bag never overwrites a newer one.
+    cartSaveQueue.current = cartSaveQueue.current
+      .then(() => saveRemoteCart(ownerId, items))
+      .catch((error: unknown) => console.error('Could not save the beauty bag:', error));
+  }, [cart]);
 
   const addToCart = useCallback((product: ProductItem, quantity = 1) => {
     const safeQty = Math.max(1, Math.min(10, Math.round(quantity)));
@@ -238,7 +351,7 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
           : item,
       );
     });
-  }, []);
+  }, [setCartItems]);
 
   const updateCartQuantity = useCallback((productId: string, quantity: number) => {
     if (quantity <= 0) {
@@ -251,18 +364,18 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
         item.productId === productId ? { ...item, quantity: clamped } : item,
       ),
     );
-  }, []);
+  }, [setCartItems]);
 
   const removeFromCart = useCallback((productId: string) => {
     setCartItems((prev) => prev.filter((item) => item.productId !== productId));
-  }, []);
+  }, [setCartItems]);
 
   const clearCart = useCallback(() => {
-    setCartItems([]);
-  }, []);
+    setCartItems(() => []);
+  }, [setCartItems]);
 
   const registerAccount = useCallback(
-    async (input: RegisterInput): Promise<{ ok: true } | { ok: false; error: string }> => {
+    async (input: RegisterInput): Promise<RegisterResult> => {
       const cleanName = input.fullName.trim();
       const cleanEmail = input.email.trim().toLowerCase();
       const cleanPhone = input.phone.trim();
@@ -285,96 +398,73 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
         return { ok: false, error: 'Password must be at least 6 characters.' };
       }
 
-      const accounts = safeReadJson<StoredAccountRecord[]>(ACCOUNTS_KEY, []);
-      if (accounts.some((acc) => acc.email.toLowerCase() === cleanEmail)) {
-        return {
-          ok: false,
-          error: 'An account with this email already exists. Please sign in instead.',
-        };
-      }
+      if (!supabase) return { ok: false, error: ACCOUNTS_UNAVAILABLE };
 
-      const passwordHash = await hashPassword(input.password);
-      const newRecord: StoredAccountRecord = {
-        id: `client_${Date.now()}`,
-        fullName: cleanName,
+      const { data, error } = await supabase.auth.signUp({
         email: cleanEmail,
-        phone: cleanPhone,
-        preferredBranchId: input.preferredBranchId,
-        createdAt: new Date().toISOString(),
-        passwordHash,
-      };
-
-      safeWriteJson(ACCOUNTS_KEY, [...accounts, newRecord]);
-      safeWriteJson(SESSION_KEY, cleanEmail);
-
-      // Carry over current guest cart items into the newly created client account
-      const guestCart = sanitizeCartItems(safeReadJson(GUEST_CART_KEY, []));
-      if (guestCart.length > 0) {
-        safeWriteJson(getCartStorageKey(cleanEmail), guestCart);
-        safeWriteJson(GUEST_CART_KEY, []);
+        password: input.password,
+        options: {
+          emailRedirectTo: window.location.origin,
+          data: {
+            full_name: cleanName,
+            phone: cleanPhone,
+            preferred_branch_id: input.preferredBranchId,
+          },
+        },
+      });
+      if (error) {
+        if (error.code === 'user_already_exists') {
+          return {
+            ok: false,
+            error: 'An account with this email already exists. Please sign in instead.',
+          };
+        }
+        if (error.code === 'weak_password') {
+          return { ok: false, error: 'Please choose a stronger password.' };
+        }
+        console.error('Sign-up failed:', error.message);
+        return { ok: false, error: GENERIC_ERROR };
       }
-
-      setCurrentUser(toPublicProfile(newRecord));
-      setCartItems(guestCart);
-      setReservations([]);
-      return { ok: true };
+      return { ok: true, needsEmailConfirmation: !data.session };
     },
     [],
   );
 
   const loginAccount = useCallback(
-    async (input: LoginInput): Promise<{ ok: true } | { ok: false; error: string }> => {
+    async (input: LoginInput): Promise<ActionResult> => {
       const cleanEmail = input.email.trim().toLowerCase();
       if (!cleanEmail || !input.password) {
         return { ok: false, error: 'Please enter both your email and password.' };
       }
 
-      const accounts = safeReadJson<StoredAccountRecord[]>(ACCOUNTS_KEY, []);
-      const found = accounts.find((acc) => acc.email.toLowerCase() === cleanEmail);
-      if (!found) {
+      if (!supabase) return { ok: false, error: ACCOUNTS_UNAVAILABLE };
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email: cleanEmail,
+        password: input.password,
+      });
+      if (!error) return { ok: true };
+      if (error.code === 'invalid_credentials') {
         return { ok: false, error: 'Invalid email or password.' };
       }
-
-      const candidateHash = await hashPassword(input.password);
-      if (found.passwordHash !== candidateHash) {
-        return { ok: false, error: 'Invalid email or password.' };
+      if (error.code === 'email_not_confirmed') {
+        return { ok: false, error: 'Please confirm your email address first, then sign in.' };
       }
-
-      safeWriteJson(SESSION_KEY, cleanEmail);
-
-      // Merge any items added as guest before signing in
-      const savedUserCart = sanitizeCartItems(safeReadJson(getCartStorageKey(cleanEmail), []));
-      const guestCart = sanitizeCartItems(safeReadJson(GUEST_CART_KEY, []));
-      const mergedCart = mergeCartLists(savedUserCart, guestCart);
-      if (guestCart.length > 0) {
-        safeWriteJson(GUEST_CART_KEY, []);
-      }
-
-      const savedReservations = safeReadJson<ClientReservationRecord[]>(
-        getReservationsStorageKey(cleanEmail),
-        [],
-      );
-
-      setCurrentUser(toPublicProfile(found));
-      setCartItems(mergedCart);
-      setReservations(savedReservations);
-      return { ok: true };
+      console.error('Sign-in failed:', error.message);
+      return { ok: false, error: GENERIC_ERROR };
     },
     [],
   );
 
-  const logoutAccount = useCallback(() => {
-    safeWriteJson(SESSION_KEY, null);
-    const guestCart = sanitizeCartItems(safeReadJson(GUEST_CART_KEY, []));
-    const guestHistory = safeReadJson<ClientReservationRecord[]>(GUEST_RESERVATIONS_KEY, []);
-    setCurrentUser(null);
-    setCartItems(guestCart);
-    setReservations(guestHistory);
+  const logoutAccount = useCallback(async () => {
+    // Let pending bag changes finish while the session is still valid.
+    await cartSaveQueue.current;
+    await supabase?.auth.signOut({ scope: 'local' });
   }, []);
 
   const updateProfile = useCallback(
-    (input: UpdateProfileInput): { ok: true } | { ok: false; error: string } => {
-      if (!currentUser) {
+    async (input: UpdateProfileInput): Promise<ActionResult> => {
+      if (!supabase || !currentUser) {
         return { ok: false, error: 'You must be signed in to update your profile.' };
       }
       const cleanName = input.fullName.trim();
@@ -391,18 +481,18 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
         };
       }
 
-      const accounts = safeReadJson<StoredAccountRecord[]>(ACCOUNTS_KEY, []);
-      const updatedAccounts = accounts.map((acc) =>
-        acc.email.toLowerCase() === currentUser.email.toLowerCase()
-          ? {
-              ...acc,
-              fullName: cleanName,
-              phone: cleanPhone,
-              preferredBranchId: input.preferredBranchId,
-            }
-          : acc,
-      );
-      safeWriteJson(ACCOUNTS_KEY, updatedAccounts);
+      const { error } = await supabase
+        .from('profiles')
+        .update({
+          full_name: cleanName,
+          phone: cleanPhone,
+          preferred_branch_id: input.preferredBranchId,
+        })
+        .eq('id', currentUser.id);
+      if (error) {
+        console.error('Could not save the profile:', error.message);
+        return { ok: false, error: GENERIC_ERROR };
+      }
 
       setCurrentUser((prev) =>
         prev
@@ -420,15 +510,43 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
   );
 
   const recordReservation = useCallback(
-    (entry: Omit<ClientReservationRecord, 'id' | 'createdAt'>) => {
+    async (entry: ReservationInput): Promise<boolean> => {
+      const id = crypto.randomUUID();
+      let saved = false;
+      if (supabase) {
+        const { error } = await supabase.from('reservations').insert({
+          id,
+          user_id: authUser?.id ?? null,
+          type: entry.type,
+          branch_id: entry.branchId,
+          customer_name: entry.customerName,
+          phone: entry.phone,
+          summary: entry.summary,
+          preferred_date: entry.preferredDate ?? null,
+          time_window: entry.timeWindow ?? null,
+          items: entry.items ?? null,
+          notes: entry.notes || null,
+        });
+        if (error) console.error('Could not save the reservation:', error.message);
+        saved = !error;
+      }
+
       const record: ClientReservationRecord = {
-        ...entry,
-        id: `res_${Date.now()}`,
+        id,
         createdAt: new Date().toISOString(),
+        type: entry.type,
+        branchId: entry.branchId,
+        branchName: entry.branchName,
+        summary: entry.summary,
+        items: entry.items,
       };
       setReservations((prev) => [record, ...prev].slice(0, 20));
+      if (!authUser) {
+        safeWriteJson(GUEST_RESERVATIONS_KEY, [record, ...readGuestReservations()].slice(0, 20));
+      }
+      return saved;
     },
-    [],
+    [authUser],
   );
 
   const cartCount = useMemo(

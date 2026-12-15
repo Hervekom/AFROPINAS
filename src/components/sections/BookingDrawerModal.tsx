@@ -49,6 +49,8 @@ export function BookingDrawerModal({
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const resetAndClose = useCallback(() => {
     setSubmitted(false);
@@ -96,8 +98,9 @@ export function BookingDrawerModal({
   const isProductMode = mode === 'product';
   const subjectLabel = isProductMode ? productName : service;
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (submitting) return;
     const cleanName = guestName.trim();
     const cleanPhone = phone.trim();
     const digitsOnly = cleanPhone.replace(/\D/g, '');
@@ -121,16 +124,24 @@ export function BookingDrawerModal({
       }
     }
 
-    recordReservation({
+    setError('');
+    setSubmitting(true);
+    const stored = await recordReservation({
       type: isProductMode ? 'product' : 'appointment',
       branchId: selectedBranch.id,
       branchName: selectedBranch.name,
       summary: isProductMode
         ? productName
         : `${service} · ${preferredDate} (${timeWindow})`,
-    });
+      customerName: cleanName,
+      phone: cleanPhone,
+      notes: notes.trim(),
+      preferredDate: isProductMode ? undefined : preferredDate,
+      timeWindow: isProductMode ? undefined : timeWindow,
+    }).catch(() => false);
 
-    setError('');
+    setSubmitting(false);
+    setSaved(stored);
     setSubmitted(true);
   };
 
@@ -182,11 +193,12 @@ export function BookingDrawerModal({
             <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
             <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
               {isProductMode
-                ? `Reservation Request Ready for ${selectedBranch.city}`
-                : `Appointment Request Ready for ${selectedBranch.city}`}
+                ? `Reservation Request ${saved ? 'Received' : 'Ready'} for ${selectedBranch.city}`
+                : `Appointment Request ${saved ? 'Received' : 'Ready'} for ${selectedBranch.city}`}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#D0C8BC]">
-              Thank you, {guestName.trim()}. To complete your request for{' '}
+              Thank you, {guestName.trim()}.{' '}
+              {saved ? 'We have received your request for' : 'To complete your request for'}{' '}
               <span className="text-[#FFFFFF]">{subjectLabel}</span> at{' '}
               <span className="text-[#FFFFFF]">{selectedBranch.name}</span>
               {!isProductMode ? (
@@ -195,7 +207,9 @@ export function BookingDrawerModal({
                   on <span className="tabular-nums text-[#FFFFFF]">{preferredDate}</span> ({timeWindow})
                 </>
               ) : null}
-              , send your details directly to our concierge via WhatsApp.
+              {saved
+                ? '. Our team will contact you to confirm it. You can also message us on WhatsApp.'
+                : ', send your details directly to our concierge via WhatsApp.'}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <LuxuryButton
@@ -399,8 +413,12 @@ export function BookingDrawerModal({
               <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
                 Cancel
               </LuxuryButton>
-              <LuxuryButton type="submit" variant="primary" size="md">
-                {isProductMode ? 'Confirm Reservation' : 'Confirm Inquiry'}
+              <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
+                {submitting
+                  ? 'Sending...'
+                  : isProductMode
+                    ? 'Confirm Reservation'
+                    : 'Confirm Inquiry'}
               </LuxuryButton>
             </div>
           </form>

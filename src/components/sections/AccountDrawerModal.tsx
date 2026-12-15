@@ -55,9 +55,11 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
 
   const resetAndClose = useCallback(() => {
     setError('');
+    setNotice('');
     setProfileSaved(false);
     setPassword('');
     setConfirmPassword('');
@@ -67,7 +69,6 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
   useEffect(() => {
     if (!open) return;
     setError('');
-    setProfileSaved(false);
     if (currentUser) {
       setEditName(currentUser.fullName);
       setEditPhone(currentUser.phone);
@@ -121,6 +122,10 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
       setPassword('');
       setConfirmPassword('');
       setMemberTab('profile');
+      if (result.needsEmailConfirmation) {
+        setNotice(`Check ${email.trim()} for a confirmation link, then sign in here.`);
+        setAuthTab('signin');
+      }
     } finally {
       setSubmitting(false);
     }
@@ -137,26 +142,32 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
         return;
       }
       setPassword('');
+      setNotice('');
       setMemberTab('profile');
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleProfileSave = (event: FormEvent) => {
+  const handleProfileSave = async (event: FormEvent) => {
     event.preventDefault();
     setError('');
     setProfileSaved(false);
-    const result = updateProfile({
-      fullName: editName,
-      phone: editPhone,
-      preferredBranchId: editBranchId,
-    });
-    if (!result.ok) {
-      setError(result.error);
-      return;
+    setSubmitting(true);
+    try {
+      const result = await updateProfile({
+        fullName: editName,
+        phone: editPhone,
+        preferredBranchId: editBranchId,
+      });
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+      setProfileSaved(true);
+    } finally {
+      setSubmitting(false);
     }
-    setProfileSaved(true);
   };
 
   return (
@@ -217,7 +228,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 </button>
                 <button
                   type="button"
-                  onClick={logoutAccount}
+                  onClick={() => void logoutAccount()}
                   className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-[#FAF6EE]/15 px-3 text-[11px] font-medium tracking-[0.12em] text-[#D0C8BC] uppercase transition-colors hover:border-[#E8C97E] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
@@ -348,8 +359,8 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 ) : null}
 
                 <div className="flex justify-end pt-2">
-                  <LuxuryButton type="submit" variant="primary" size="md">
-                    Save Changes
+                  <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
+                    {submitting ? 'Saving...' : 'Save Changes'}
                   </LuxuryButton>
                 </div>
               </form>
@@ -568,6 +579,12 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
               </form>
             ) : (
               <form onSubmit={handleLoginSubmit} className="space-y-4" noValidate>
+                {notice ? (
+                  <p role="status" className="text-xs text-[#E8C97E]">
+                    {notice}
+                  </p>
+                ) : null}
+
                 <div>
                   <label
                     htmlFor="signin-email"
@@ -620,7 +637,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
             )}
 
             <p className="border-t border-[#FAF6EE]/10 pt-3 text-center text-[11px] text-[#9A9082]">
-              Your profile, beauty bag, and reservation log are saved locally on this device.
+              Sign in on any device to find your profile, beauty bag, and reservation history.
             </p>
           </div>
         )}
