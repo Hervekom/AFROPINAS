@@ -1,9 +1,9 @@
-import { ImagePlus, Loader2 } from 'lucide-react';
+import { Camera, ImagePlus, Loader2, type LucideIcon } from 'lucide-react';
 import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { errorText, uploadImage } from './api';
 
 export const INPUT_CLASS =
-  'w-full rounded-xl border border-[#C9962E]/55 bg-[#FFFFFF] min-h-12 px-3.5 py-2.5 text-base text-[#2B1D06] placeholder:text-[#7A6332] focus:border-[#B07C16] focus:ring-2 focus:ring-[#E5C57B] focus:outline-none sm:text-sm';
+  'w-full rounded-xl border border-[#C9962E]/55 bg-[#FFFFFF] min-h-12 px-3.5 py-2.5 text-base text-[#2B1D06] placeholder:text-[#7A6332] focus:border-[#B07C16] focus:ring-2 focus:ring-[#E5C57B] focus:outline-none';
 
 type ButtonTone = 'primary' | 'secondary' | 'danger';
 
@@ -191,6 +191,54 @@ export function SelectField({
   );
 }
 
+/**
+ * Opens the photos of the device, or its camera. The exact file types matter:
+ * with "image/*" alone, some phones only offer the camera.
+ */
+function PhotoButton({
+  id,
+  icon: Icon,
+  busy,
+  fromCamera = false,
+  onFile,
+  children,
+}: {
+  id: string;
+  icon: LucideIcon;
+  busy: boolean;
+  fromCamera?: boolean;
+  onFile: (file: File | undefined) => Promise<void>;
+  children: ReactNode;
+}) {
+  return (
+    <label
+      htmlFor={id}
+      className={`inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C9962E]/70 bg-[#FFFFFF] px-4 py-2 text-sm text-[#2B1D06] transition-colors focus-within:outline-2 focus-within:outline-[#8A5A00] hover:border-[#8A5A00] hover:text-[#8A5A00] ${
+        busy ? 'pointer-events-none opacity-60' : 'cursor-pointer'
+      }`}
+    >
+      {busy ? (
+        <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+      ) : (
+        <Icon className="h-5 w-5" aria-hidden="true" />
+      )}
+      {busy ? 'Envoi…' : children}
+      <input
+        id={id}
+        type="file"
+        accept={fromCamera ? 'image/*' : 'image/jpeg,image/png,image/webp'}
+        capture={fromCamera ? 'environment' : undefined}
+        disabled={busy}
+        className="sr-only"
+        onChange={(event) => {
+          void onFile(event.target.files?.[0]);
+          event.target.value = '';
+        }}
+      />
+    </label>
+  );
+}
+
 export function ImageField({
   label,
   hint,
@@ -240,30 +288,15 @@ export function ImageField({
           </div>
         )}
         <div className="flex flex-wrap gap-2">
-          <label
-            htmlFor={id}
-            className={`inline-flex min-h-12 items-center gap-2 rounded-xl border border-[#C9962E]/70 px-4 py-2 text-sm text-[#2B1D06] transition-colors focus-within:outline-2 focus-within:outline-[#8A5A00] hover:border-[#8A5A00] hover:text-[#8A5A00] ${
-              busy ? 'pointer-events-none opacity-60' : 'cursor-pointer'
-            }`}
-          >
-            {busy ? (
-              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            ) : (
-              <ImagePlus className="h-4 w-4" aria-hidden="true" />
-            )}
-            {busy ? 'Envoi…' : value ? 'Changer la photo' : 'Choisir une photo'}
-            <input
-              id={id}
-              type="file"
-              accept="image/*"
-              disabled={busy}
-              className="sr-only"
-              onChange={(event) => {
-                void handleFile(event.target.files?.[0]);
-                event.target.value = '';
-              }}
-            />
-          </label>
+          <PhotoButton id={id} icon={ImagePlus} busy={busy} onFile={handleFile}>
+            <span className="pointer-coarse:hidden">{value ? 'Changer la photo' : 'Choisir une photo'}</span>
+            <span className="hidden pointer-coarse:inline">Choisir dans la galerie</span>
+          </PhotoButton>
+          <div className="hidden pointer-coarse:block">
+            <PhotoButton id={`${id}-camera`} icon={Camera} busy={busy} fromCamera onFile={handleFile}>
+              Prendre une photo
+            </PhotoButton>
+          </div>
           {value && !required ? <Button onClick={() => onChange('')}>Retirer</Button> : null}
         </div>
       </div>

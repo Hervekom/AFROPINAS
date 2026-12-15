@@ -1,3 +1,4 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { supabase } from '../lib/supabase';
 import {
   BEAUTY_PRODUCTS,
@@ -135,32 +136,56 @@ function applySiteContent(content: SiteContent): void {
   applySiteTexts(content.texts);
 }
 
+async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
+  const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS);
+  const [items, texts] = await Promise.all([
+    client
+      .from('content_items')
+      .select('collection, id, data')
+      .eq('visible', true)
+      .order('position')
+      .order('id')
+      .abortSignal(signal),
+    client.from('site_texts').select('key, value').order('key').abortSignal(signal),
+  ]);
+  if (items.error) throw items.error;
+  if (texts.error) throw texts.error;
+  return { items: items.data, texts: texts.data };
+}
+
+/** Content on screen, to notice later changes. */
+let shown = '';
+
 /**
  * Loads what was saved in the admin area, before the first render. Without an
  * answer from the database, the last known content is used, then the defaults.
  */
 export async function loadSiteContent(): Promise<void> {
   if (!supabase) return;
-  const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS);
   try {
-    const [items, texts] = await Promise.all([
-      supabase
-        .from('content_items')
-        .select('collection, id, data')
-        .eq('visible', true)
-        .order('position')
-        .order('id')
-        .abortSignal(signal),
-      supabase.from('site_texts').select('key, value').abortSignal(signal),
-    ]);
-    if (items.error) throw items.error;
-    if (texts.error) throw texts.error;
-    const content: SiteContent = { items: items.data, texts: texts.data };
+    const content = await fetchSiteContent(supabase);
     applySiteContent(content);
     writeCache(content);
+    shown = JSON.stringify(content);
   } catch (error) {
     console.warn('Saved site content is unavailable:', error);
     const cached = readCache();
     if (cached) applySiteContent(cached);
+  }
+}
+
+/** Looks for changes made since the page was loaded. Returns true if any was applied. */
+export async function refreshSiteContent(canApply: () => boolean): Promise<boolean> {
+  if (!supabase) return false;
+  try {
+    const content = await fetchSiteContent(supabase);
+    const next = JSON.stringify(content);
+    if (next === shown || !canApply()) return false;
+    applySiteContent(content);
+    writeCache(content);
+    shown = next;
+    return true;
+  } catch {
+    return false;
   }
 }

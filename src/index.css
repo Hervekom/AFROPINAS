@@ -61,6 +61,39 @@
   }
 }
 
+/* Native parts of the fields (calendar, lists, text filled in by the browser) */
+.dark {
+  color-scheme: dark;
+}
+
+.dark input:-webkit-autofill,
+.dark input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFFFFF;
+  caret-color: #FFFFFF;
+  box-shadow: 0 0 0 100px #14100B inset;
+}
+
+/* Date fields are wider than their column on iPhones */
+input[type="date"] {
+  min-width: 0;
+  min-height: 3rem;
+}
+
+@supports (-webkit-touch-callout: none) {
+  input[type="date"] {
+    -webkit-appearance: none;
+  }
+}
+
+/* Dialogs stay above the phone keyboard (see lib/keyboard.ts) */
+.keyboard-safe {
+  padding-bottom: calc(0.75rem + var(--keyboard-height, 0px));
+}
+
+.keyboard-safe > div {
+  max-height: calc(92dvh - var(--keyboard-height, 0px));
+}
+
 /* Brushed metallic champagne-gold serif gradient matching CONFIDENCE. in reference */
 .text-champagne-gradient {
   background: linear-gradient(180deg, #F6E3B4 0%, #DFB968 48%, #B68A38 100%);

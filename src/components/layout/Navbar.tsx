@@ -137,21 +137,24 @@ export function Navbar({
             ) : null}
           </button>
 
-          <LuxuryButton
-            variant="primary"
-            size="md"
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenBooking();
-            }}
-            className="hidden md:inline-flex md:px-3 lg:px-4"
-          >
-            <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>
-              {bookFirstWord}
-              <span className="hidden lg:inline"> {bookOtherWords.join(' ')}</span>
-            </span>
-          </LuxuryButton>
+          {/* The narrowest phones have no room for it. It is also in their menu. */}
+          <div className="hidden min-[360px]:block">
+            <LuxuryButton
+              variant="primary"
+              size="md"
+              onClick={() => {
+                setMobileOpen(false);
+                onOpenBooking();
+              }}
+              className="max-sm:h-10 max-sm:max-w-20 max-sm:px-2.5! max-sm:tracking-[0.06em]! md:px-3 lg:px-4"
+            >
+              <Calendar className="h-3.5 w-3.5 max-sm:hidden" aria-hidden="true" />
+              <span className="truncate">
+                {bookFirstWord}
+                <span className="hidden lg:inline"> {bookOtherWords.join(' ')}</span>
+              </span>
+            </LuxuryButton>
+          </div>
 
           <button
             type="button"

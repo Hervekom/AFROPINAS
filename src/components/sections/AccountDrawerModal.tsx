@@ -180,7 +180,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
           resetAndClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/85 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
+      className="keyboard-safe fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/85 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
     >
       <div className="relative my-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-[2px] border border-[#D4AA56]/40 bg-[#0A0806] p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4 border-b border-[#FAF6EE]/10 pb-4">
@@ -292,7 +292,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       setEditName(e.target.value);
                       setProfileSaved(false);
                     }}
-                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
 
@@ -311,7 +311,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       setEditPhone(e.target.value);
                       setProfileSaved(false);
                     }}
-                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] tabular-nums sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
 
@@ -460,7 +460,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="Your full name"
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
 
@@ -477,7 +477,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+63 9XX XXX XXXX"
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -495,7 +495,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
 
@@ -541,7 +541,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Min. 6 characters"
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
 
@@ -558,7 +558,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Repeat password"
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -599,7 +599,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
 
@@ -616,7 +616,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] placeholder:text-[#9A9082] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
 

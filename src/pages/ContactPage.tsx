@@ -288,7 +288,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Your full name"
-                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       />
                     </div>
 
@@ -305,7 +305,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -324,7 +324,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+63 9XX XXX XXXX"
-                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:outline-none"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       />
                     </div>
 
@@ -339,7 +339,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         id="contact-topic"
                         value={topic}
                         onChange={(e) => setTopic(e.target.value)}
-                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                        className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       >
                         {DETAILED_SERVICE_CATALOG.map((item) => (
                           <option key={item.id} value={item.title}>
@@ -365,7 +365,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share your styling, beauty product, or appointment question..."
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
 

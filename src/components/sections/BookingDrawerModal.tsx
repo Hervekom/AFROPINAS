@@ -160,7 +160,7 @@ export function BookingDrawerModal({
           resetAndClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/85 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
+      className="keyboard-safe fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/85 px-3 py-3 backdrop-blur-sm sm:items-center sm:px-4 sm:py-6"
     >
       <div className="relative my-auto max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-[2px] border border-[#D4AA56]/40 bg-[#0A0806] p-5 sm:p-8">
         <div className="flex items-start justify-between gap-4 border-b border-[#FAF6EE]/10 pb-4">
@@ -265,7 +265,7 @@ export function BookingDrawerModal({
                   id="concierge-product"
                   value={productName}
                   onChange={(e) => setProductName(e.target.value)}
-                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 >
                   {BEAUTY_PRODUCTS.map((item) => (
                     <option key={item.id} value={item.name}>
@@ -287,7 +287,7 @@ export function BookingDrawerModal({
                     id="concierge-service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                    className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   >
                     {DETAILED_SERVICE_CATALOG.map((item, index) => (
                       <option key={item.id} value={item.title}>
@@ -311,7 +311,7 @@ export function BookingDrawerModal({
                       min={todayIso}
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm tabular-nums focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
 
@@ -326,7 +326,7 @@ export function BookingDrawerModal({
                       id="concierge-time"
                       value={timeWindow}
                       onChange={(e) => setTimeWindow(e.target.value)}
-                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm focus:border-[#D4AA56] focus:outline-none"
+                      className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     >
                       {timeWindows.map((slot) => (
                         <option key={slot} value={slot}>
@@ -353,7 +353,7 @@ export function BookingDrawerModal({
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
                   placeholder="Your full name"
-                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 />
               </div>
 
@@ -370,7 +370,7 @@ export function BookingDrawerModal({
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+63 9XX XXX XXXX"
-                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:outline-none"
+                  className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export function BookingDrawerModal({
                     ? 'Any pickup note or question'
                     : 'Preferred style, length, or request'
                 }
-                className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/15 bg-[#050403] px-3.5 py-2.5 text-base text-[#FFFFFF] sm:text-sm placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:outline-none"
+                className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
               />
             </div>
 

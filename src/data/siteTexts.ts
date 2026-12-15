@@ -213,6 +213,9 @@ export function tLines(key: SiteTextKey): string[] {
 }
 
 export function applySiteTexts(rows: Array<{ key: string; value: string }>): void {
+  for (const group of SITE_TEXT_GROUPS) {
+    for (const field of group.fields) texts.set(field.key, field.value);
+  }
   for (const row of rows) {
     if (texts.has(row.key)) texts.set(row.key, row.value);
   }
