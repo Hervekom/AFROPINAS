@@ -109,51 +109,6 @@ function CompactServiceCard({
   );
 }
 
-/** One card for a group of services: the client picks one, such as African or Filipino & Asian. */
-function GroupServiceCard({
-  services,
-  onBook,
-}: {
-  services: DetailedServiceItem[];
-  onBook: (service: DetailedServiceItem) => void;
-}) {
-  const [selectedId, setSelectedId] = useState(services[0].id);
-  const selected = services.find((item) => item.id === selectedId) ?? services[0];
-  const choices = (
-    <div
-      role="tablist"
-      aria-label={selected.group}
-      className="mt-2 inline-flex max-w-full rounded-full border border-[#D4AA56]/40 bg-[#050403] p-0.5"
-    >
-      {services.map((item) => {
-        const active = item.id === selected.id;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            aria-selected={active}
-            onClick={() => setSelectedId(item.id)}
-            className={`min-h-9 cursor-pointer rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-colors lg:px-3.5 lg:text-xs ${
-              active ? 'bg-[#E8C97E] text-[#1A1206]' : 'text-[#D0C8BC] hover:text-[#FFFFFF]'
-            }`}
-          >
-            {item.variantLabel || item.title}
-          </button>
-        );
-      })}
-    </div>
-  );
-  return (
-    <CompactServiceCard
-      service={selected}
-      heading={selected.group}
-      choices={choices}
-      onBook={() => onBook(selected)}
-    />
-  );
-}
-
 /** "Hair & Barber" becomes "hair-and-barber", for the address of its page. */
 function categorySlug(category: string): string {
   return category
@@ -166,8 +121,10 @@ function categorySlug(category: string): string {
 }
 
 function slugFromLocation(): string {
-  const match = window.location.pathname.match(/^\/services\/([^/]+)/);
-  return match ? decodeURIComponent(match[1]) : '';
+  // "/services/hair-and-barber/african-hairstyles" gives "hair-and-barber/african-hairstyles".
+  const match = window.location.pathname.match(/^\/services\/([^/]+)(?:\/([^/]+))?/);
+  if (!match) return '';
+  return match[2] ? `${decodeURIComponent(match[1])}/${decodeURIComponent(match[2])}` : decodeURIComponent(match[1]);
 }
 
 interface ServiceCategory {
@@ -259,7 +216,9 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   }, []);
 
   const categories = buildCategories();
-  const current = categories.find((category) => category.slug === slug);
+  const [categoryPart, servicePart = ''] = slug.split('/');
+  const current = categories.find((category) => category.slug === categoryPart);
+  const currentService = servicePart ? current?.services.find((service) => service.id === servicePart) : undefined;
 
   const openCategory = (nextSlug: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
@@ -274,7 +233,14 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
   return (
     <div className="bg-[#050403] text-[#FAF6EE]">
-      {current ? (
+      {current && currentService ? (
+        <StylesPage
+          category={current}
+          service={currentService}
+          openCategory={openCategory}
+          onBook={bookService}
+        />
+      ) : current ? (
         <CategoryPage
           category={current}
           categories={categories}
@@ -358,7 +324,16 @@ function CategoryPage({
   onBook: (service: DetailedServiceItem) => void;
 }) {
   const { services } = category;
-  const withStyles = services
+  // Services of a group, such as African and Filipino & Asian hairstyles, are
+  // shown as categories of their own: each one opens a page with its styles.
+  const groups: DetailedServiceItem[][] = [];
+  for (const service of services) {
+    const group = getServiceGroup(service).filter((item) => services.includes(item));
+    if (group.length > 1 && group[0] === service) groups.push(group);
+  }
+  const inGroup = new Set(groups.flat());
+  const singles = services.filter((service) => !inGroup.has(service));
+  const withStyles = singles
     .map((service) => ({ service, styles: STYLE_ITEMS.filter((style) => style.serviceId === service.id && style.imageSrc) }))
     .filter((entry) => entry.styles.length > 0);
 
@@ -436,25 +411,33 @@ function CategoryPage({
           </aside>
 
           <div>
+            {groups.map((group) => (
+              <section key={group[0].id} aria-label={group[0].group} className="mb-8 lg:mb-10">
+                <h2 className="font-display text-2xl text-[#FFFFFF] lg:text-3xl">{group[0].group}</h2>
+                <p className="mt-1 text-sm text-[#D0C8BC]">{tr('Choose a category to see the styles we do.')}</p>
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
+                  {group.map((service) => (
+                    <SubCategoryTile
+                      key={service.id}
+                      service={service}
+                      href={`/services/${category.slug}/${service.id}`}
+                      onClick={openCategory(`${category.slug}/${service.id}`)}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
+
             <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:gap-4">
-              {services.map((service) => {
-                // Services of a group share the card of the first one.
-                const group = getServiceGroup(service).filter((item) => services.includes(item));
-                if (group[0] !== service) return null;
-                return (
-                  <article
-                    key={service.id}
-                    id={service.id}
-                    className="scroll-mt-36 overflow-hidden rounded-[8px] border border-[#D4AA56]/38 bg-[#0A0806]"
-                  >
-                    {group.length > 1 ? (
-                      <GroupServiceCard services={group} onBook={onBook} />
-                    ) : (
-                      <CompactServiceCard service={service} onBook={() => onBook(service)} />
-                    )}
-                  </article>
-                );
-              })}
+              {singles.map((service) => (
+                <article
+                  key={service.id}
+                  id={service.id}
+                  className="scroll-mt-36 overflow-hidden rounded-[8px] border border-[#D4AA56]/38 bg-[#0A0806]"
+                >
+                  <CompactServiceCard service={service} onBook={() => onBook(service)} />
+                </article>
+              ))}
             </div>
 
             {/* Styles with their photos, under the service they belong to. */}
@@ -469,6 +452,161 @@ function CategoryPage({
                 </div>
               </section>
             ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function stylesOf(service: DetailedServiceItem): StyleItem[] {
+  return STYLE_ITEMS.filter((style) => style.serviceId === service.id && style.imageSrc);
+}
+
+function stylesCount(count: number): string {
+  return count === 1 ? tr('1 style') : tr('{0} styles').replace('{0}', String(count));
+}
+
+/** A service shown as a category of its own, such as African Hairstyles. */
+function SubCategoryTile({
+  service,
+  href,
+  onClick,
+}: {
+  service: DetailedServiceItem;
+  href: string;
+  onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const count = stylesOf(service).length;
+  return (
+    <a
+      href={href}
+      onClick={onClick}
+      className="group relative block aspect-[4/3] overflow-hidden rounded-[8px] border border-[#D4AA56]/35 bg-[#120E0A] transition-colors hover:border-[#E8C97E]"
+    >
+      <img
+        src={service.imageSrc}
+        alt={service.imageAlt || service.title}
+        loading="lazy"
+        decoding="async"
+        referrerPolicy="no-referrer"
+        className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+          service.isPortrait ? 'object-top' : 'object-center'
+        }`}
+      />
+      <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0.05)_30%,rgba(5,4,3,0.95)_100%)]" />
+      <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+        {service.eyebrow ? (
+          <span className="block text-[11px] font-medium tracking-[0.16em] text-[#D4AA56] uppercase">{service.eyebrow}</span>
+        ) : null}
+        <span className="mt-1 block font-display text-[26px] uppercase leading-tight text-[#FFFFFF] sm:text-[30px]">
+          {service.title}
+        </span>
+        <span className="mt-1.5 flex items-center justify-between gap-2 text-xs font-semibold text-[#E8C97E]">
+          {count > 0 ? stylesCount(count) : tr('See the styles')}
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </span>
+      </span>
+    </a>
+  );
+}
+
+/** The page of one service, such as African Hairstyles: its styles with their photos. */
+function StylesPage({
+  category,
+  service,
+  openCategory,
+  onBook,
+}: {
+  category: ServiceCategory;
+  service: DetailedServiceItem;
+  openCategory: (slug: string) => (event: MouseEvent<HTMLAnchorElement>) => void;
+  onBook: (service: DetailedServiceItem) => void;
+}) {
+  const styles = stylesOf(service);
+  const siblings = getServiceGroup(service).filter((item) => category.services.includes(item));
+
+  return (
+    <>
+      <section className="relative overflow-hidden border-b border-[#D4AA56]/25">
+        <img
+          src={service.imageSrc}
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 h-full w-full object-cover opacity-40 ${service.isPortrait ? 'object-top' : 'object-center'}`}
+        />
+        <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,4,3,0.96)_0%,rgba(5,4,3,0.8)_60%,rgba(5,4,3,0.55)_100%)]" />
+        <div className="relative mx-auto max-w-6xl px-5 pt-6 pb-8 sm:px-6 lg:px-8 lg:pt-10 lg:pb-12">
+          <a
+            href={`/services/${category.slug}`}
+            onClick={openCategory(category.slug)}
+            className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#E8C97E] hover:text-[#FFFFFF]"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {category.name}
+          </a>
+          {service.eyebrow ? (
+            <p className="mt-3 text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{service.eyebrow}</p>
+          ) : null}
+          <h1 className="mt-2 font-display text-4xl font-medium uppercase tracking-[0.04em] leading-[1.05] text-[#FFFFFF] sm:text-5xl lg:text-[56px]">
+            {service.title}
+          </h1>
+          {service.description ? (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">{service.description}</p>
+          ) : null}
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => onBook(service)}
+              className="btn-gold-metallic inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[6px] px-5 text-xs font-semibold tracking-[0.12em] uppercase"
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              {tr('Book')}
+            </button>
+            <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-sm" />
+          </div>
+          {siblings.length > 1 ? (
+            <nav aria-label={service.group} className="mt-6 flex flex-wrap gap-2">
+              {siblings.map((item) => {
+                const active = item.id === service.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={`/services/${category.slug}/${item.id}`}
+                    onClick={openCategory(`${category.slug}/${item.id}`)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`inline-flex min-h-10 items-center rounded-full border px-4 text-xs font-semibold transition-colors ${
+                      active
+                        ? 'border-[#E8C97E] bg-[#E8C97E] text-[#1A1206]'
+                        : 'border-[#D4AA56]/45 bg-[#050403]/60 text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    {item.title}
+                  </a>
+                );
+              })}
+            </nav>
+          ) : null}
+        </div>
+      </section>
+
+      <section aria-label={tr('Styles')} className="bg-[#050403] py-8 lg:py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{tr('Styles')}</p>
+          <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('What we can do for you')}</h2>
+          {styles.length > 0 ? (
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+              {styles.map((style) => (
+                <StyleCard key={style.id} style={style} onBook={() => onBook(service)} />
+              ))}
+            </div>
+          ) : (
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D0C8BC]">
+              {tr('Photos of our styles are coming soon. Message us on WhatsApp to see examples.')}
+            </p>
+          )}
+          <div className="mx-auto mt-10 max-w-md">
+            <WhatsAppHelp />
           </div>
         </div>
       </section>

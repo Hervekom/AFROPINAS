@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#1b1610"/>
+      <stop offset="1" stop-color="#050403"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8C97E"/>
+      <stop offset="1" stop-color="#C9962E"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect x="28" y="28" width="544" height="744" fill="none" stroke="#C9962E" stroke-opacity=".35" stroke-width="2"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(300 250) scale(.8)">
+    <!-- comb -->
+    <rect x="-150" y="-118" width="300" height="46" rx="12"/>
+    <path d="M-126 -72v70M-96 -72v70M-66 -72v70M-36 -72v70M-6 -72v70M24 -72v70M54 -72v70M84 -72v70M114 -72v70"/>
+    <!-- scissors -->
+    <circle cx="-52" cy="96" r="30"/>
+    <circle cx="52" cy="96" r="30"/>
+    <path d="M-30 76L70 -6M30 76L-70 -6"/>
+  </g>
+</svg>

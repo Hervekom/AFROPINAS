@@ -5,6 +5,24 @@
 type Translations = Record<string, Record<string, Record<string, string | string[]>>>;
 
 export const BRAND_FR: Translations = {
+  styles: {
+    'knotless-box-braids': { name: "Box braids sans nœud", description: "Des box braids légères commencées sans nœud à la racine, douces pour le cuir chevelu.", imageAlt: "Box braids sans nœud : photo à venir" },
+    'bohemian-braids': { name: "Tresses bohèmes", description: "Des box braids avec des mèches bouclées laissées libres pour un look bohème et doux.", imageAlt: "Tresses bohèmes : photo à venir" },
+    'goddess-braids': { name: "Goddess braids", description: "Des tresses épaisses et en relief aux pointes bouclées, coiffées hautes ou lâchées.", imageAlt: "Goddess braids : photo à venir" },
+    'cornrows-stitch-braids': { name: "Cornrows & stitch braids", description: "Des tresses nettes plaquées sur le cuir chevelu, en lignes droites ou en motifs sur mesure.", imageAlt: "Cornrows & stitch braids : photo à venir" },
+    'feed-in-braids': { name: "Feed-in braids", description: "Des tresses qui commencent fines et s’épaississent, pour un rendu naturel.", imageAlt: "Feed-in braids : photo à venir" },
+    'locs-retwist': { name: "Locks & retwist", description: "Création de locks, retwist et coiffage pour des locks saines et nettes.", imageAlt: "Locks & retwist : photo à venir" },
+    'twists': { name: "Twists", description: "Twists sénégalaises, passion ou Marley, dans toutes les longueurs.", imageAlt: "Twists : photo à venir" },
+    'weave-extensions': { name: "Tissage & extensions", description: "Tissages cousus et extensions pour plus de longueur et de volume.", imageAlt: "Tissage & extensions : photo à venir" },
+    'hair-rebond': { name: "Rebond (lissage)", description: "Un lissage qui rend les cheveux lisses et soyeux pendant des mois.", imageAlt: "Rebond (lissage) : photo à venir" },
+    'keratin-treatment': { name: "Soin à la kératine", description: "Discipline les frisottis et apporte de la brillance tout en gardant le mouvement naturel.", imageAlt: "Soin à la kératine : photo à venir" },
+    'brazilian-blowout': { name: "Brushing brésilien", description: "Un soin lissant pour des cheveux plus doux et plus faciles à coiffer.", imageAlt: "Brushing brésilien : photo à venir" },
+    'digital-perm': { name: "Permanente digitale", description: "Des boucles et ondulations souples et rebondies, au rendu naturel.", imageAlt: "Permanente digitale : photo à venir" },
+    'volume-perm': { name: "Permanente volume", description: "Redonne du volume aux cheveux plats dès la racine, pour longtemps.", imageAlt: "Permanente volume : photo à venir" },
+    'korean-layered-cut': { name: "Coupe dégradée coréenne", description: "Des dégradés doux qui encadrent le visage, à la coréenne.", imageAlt: "Coupe dégradée coréenne : photo à venir" },
+    'curtain-bangs': { name: "Frange rideau", description: "Une frange séparée au milieu qui encadre le visage.", imageAlt: "Frange rideau : photo à venir" },
+    'mens-two-block-cut': { name: "Coupe two-block homme", description: "Côtés courts et dessus plus long, la coupe K-style classique.", imageAlt: "Coupe two-block homme : photo à venir" },
+  },
   videos: {
     'gel-extensions': { title: 'Extensions en gel' },
     'chrome-finish': { title: 'Finition chrome amande' },

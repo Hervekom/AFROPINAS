@@ -962,5 +962,27 @@ export function getServiceGroup(service: DetailedServiceItem): DetailedServiceIt
   return DETAILED_SERVICE_CATALOG.filter((item) => item.group?.trim() === group);
 }
 
-// Styles of each service, with their photos. Added from Admin › Styles.
-export const STYLE_ITEMS: StyleItem[] = [];
+// Styles of each service, with their photos, managed in Admin › Styles.
+// The hairstyles below are a template: each one shows the same provisional
+// picture until the salon replaces it with a real photo in the admin area.
+// The SQL script 20261217090000_hairstyle_templates.sql copies them there.
+export const PLACEHOLDER_STYLE_IMAGE = '/styles/placeholder.svg';
+
+export const STYLE_ITEMS: StyleItem[] = [
+  { id: "knotless-box-braids", name: "Knotless Box Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Knotless Box Braids: photo coming soon", description: "Lightweight box braids started without a knot at the root, gentle on the scalp." },
+  { id: "bohemian-braids", name: "Bohemian Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Bohemian Braids: photo coming soon", description: "Box braids with loose curly strands left out for a soft, boho look." },
+  { id: "goddess-braids", name: "Goddess Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Goddess Braids: photo coming soon", description: "Thick, raised braids with curly ends, styled up or down." },
+  { id: "cornrows-stitch-braids", name: "Cornrows & Stitch Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Cornrows & Stitch Braids: photo coming soon", description: "Neat braids close to the scalp in straight lines or custom patterns." },
+  { id: "feed-in-braids", name: "Feed-in Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Feed-in Braids: photo coming soon", description: "Braids that start small and get fuller, for a natural look." },
+  { id: "locs-retwist", name: "Locs & Retwist", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Locs & Retwist: photo coming soon", description: "New locs, retwist and styling for healthy, neat locs." },
+  { id: "twists", name: "Twists", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Twists: photo coming soon", description: "Senegalese, passion or Marley twists in every length." },
+  { id: "weave-extensions", name: "Weave & Extensions", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Weave & Extensions: photo coming soon", description: "Sew-in weaves and extensions for length and volume." },
+  { id: "hair-rebond", name: "Hair Rebond", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Rebond: photo coming soon", description: "Straightening treatment for sleek, smooth hair that lasts for months." },
+  { id: "keratin-treatment", name: "Keratin Treatment", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Keratin Treatment: photo coming soon", description: "Smooths frizz and adds shine while keeping natural movement." },
+  { id: "brazilian-blowout", name: "Brazilian Blowout", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Brazilian Blowout: photo coming soon", description: "Smoothing treatment for softer, easier-to-style hair." },
+  { id: "digital-perm", name: "Digital Perm", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Digital Perm: photo coming soon", description: "Soft, bouncy curls and waves that look natural." },
+  { id: "volume-perm", name: "Volume Perm", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Volume Perm: photo coming soon", description: "Lifts flat hair at the root for lasting volume." },
+  { id: "korean-layered-cut", name: "Korean Layered Cut", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Korean Layered Cut: photo coming soon", description: "Soft layers that frame the face, in the Korean style." },
+  { id: "curtain-bangs", name: "Curtain Bangs", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Curtain Bangs: photo coming soon", description: "Bangs parted in the middle that frame the face." },
+  { id: "mens-two-block-cut", name: "Men’s Two-Block Cut", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Men’s Two-Block Cut: photo coming soon", description: "Short sides with longer hair on top, the classic K-style cut." },
+];
