@@ -8,7 +8,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'hero.title2': 'Confiance.',
   'hero.subtitle': 'AFROPINAS Salon & Studio',
   'hero.text':
-    'Coiffures africaines, barbier, beauté, bien-être et photographie en studio d’exception, à Pasig et Taguig.',
+    'Coiffures africaines, philippines et asiatiques, barbier, beauté, bien-être et photographie en studio d’exception, à Pasig et Taguig.',
   'hero.trust.before': 'Déjà',
   'hero.trust.after': 'clients ravis',
   'hero.crest.label': 'Studios',

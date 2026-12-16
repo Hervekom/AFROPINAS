@@ -220,6 +220,16 @@ export const SERVICE_SHOWCASE_CARDS: ServiceShowcaseCard[] = [
     serviceId: 'african-hairstyles',
   },
   {
+    id: 'filipino-asian',
+    shortTitleTop: 'FILIPINO &',
+    shortTitleBottom: 'ASIAN HAIRSTYLES',
+    iconKey: 'sparkles',
+    imageSrc: BRAND_IMAGES.heroPortrait,
+    imageAlt: 'Sleek, glossy long hair styled at AFROPINAS',
+    isPortrait: true,
+    serviceId: 'filipino-asian-hairstyles',
+  },
+  {
     id: 'makeup-beauty',
     shortTitleTop: 'MAKEUP',
     shortTitleBottom: '& BEAUTY',
@@ -377,6 +387,24 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.braids,
     imageAlt: 'Master stylist parting and braiding neat knotless braids at AFROPINAS',
+    isPortrait: true,
+  },
+  {
+    id: 'filipino-asian-hairstyles',
+    title: 'Filipino & Asian Hairstyles',
+    category: 'Hair & Barber',
+    eyebrow: 'Rebond, Keratin, Perms & Asian Cuts',
+    description:
+      'Smoothing, perming, and cutting techniques made for Filipino and Asian hair: sleek straight finishes, soft natural waves, and modern cuts that keep their shape and shine.',
+    craftFocus: [
+      'Hair rebonding, keratin, and Brazilian blowout smoothing',
+      'Digital perm, soft waves, and volume perm',
+      'Korean and Asian cuts, layers, bangs, and men’s two-block styles',
+    ],
+    branchNote: 'Pasig Lounge & Taguig Barbershop',
+    branchId: 'pasig',
+    imageSrc: BRAND_IMAGES.heroPortrait,
+    imageAlt: 'Sleek, glossy long hair styled at AFROPINAS',
     isPortrait: true,
   },
   {
