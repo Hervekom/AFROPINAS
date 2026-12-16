@@ -7,7 +7,7 @@ import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
 
 /** What Google Maps searches for: the exact place if one was given, else the address. */
-function placeOf(branch: BranchLocation): string {
+export function placeOf(branch: BranchLocation): string {
   return branch.mapPlace.trim() || [branch.address, branch.city, 'Philippines'].filter(Boolean).join(', ');
 }
 

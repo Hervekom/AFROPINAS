@@ -173,7 +173,8 @@ export default function App() {
             <ConversionBannerSection onOpenBooking={() => handleOpenBooking()} />
           </>
         )}
-        <StudioMapSection />
+        {/* The contact page shows the studios and the map together already. */}
+        {currentPage !== 'contact' ? <StudioMapSection /> : null}
       </main>
 
       <Footer onNavigate={handleNavigate} />

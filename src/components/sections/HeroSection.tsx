@@ -43,29 +43,74 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
       ) : null}
 
       {/* Main Hero Area */}
+      <div className="relative">
+      {/* Large screens: the photo runs to the right edge of the screen. */}
+      {!heroImgError ? (
+        <div className="absolute inset-y-0 right-0 hidden w-[56%] lg:block">
+          <img
+            src={t('image.hero')}
+            alt="AFROPINAS editorial beauty portrait"
+            fetchPriority="high"
+            decoding="async"
+            onError={() => setHeroImgError(true)}
+            className="h-full w-full object-cover object-[50%_20%]"
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,#050403_0%,rgba(5,4,3,0)_32%),linear-gradient(0deg,rgba(5,4,3,0.7)_0%,rgba(5,4,3,0)_25%)]" />
+          {/* Floating Gold Laurel Crest */}
+          <div className="pointer-events-none absolute right-[5%] top-1/2 z-20 -translate-y-1/2 text-center">
+            <div className="relative flex h-32 w-32 flex-col items-center justify-center">
+              <Crown className="mb-0.5 h-4 w-4 text-[#E8C97E]" aria-hidden="true" />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 120 110"
+                fill="none"
+                className="absolute inset-0 h-full w-full text-[#D4AA56]"
+              >
+                <path
+                  d="M32 92 C 14 72, 14 38, 36 22 M88 92 C 106 72, 106 38, 84 22"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M23 72 L16 66 M20 58 L13 54 M21 44 L15 41 M26 32 L21 29 M97 72 L104 66 M100 58 L107 54 M99 44 L105 41 M94 32 L99 29"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span className="font-display text-3xl font-semibold leading-none text-[#E8C97E] tabular-nums">
+                {t('hero.crest.number')}
+              </span>
+              <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase">
+                {t('hero.crest.label')}
+              </span>
+            </div>
+            <p className="-mt-1 text-[10px] font-medium tracking-[0.22em] text-[#E8C97E] uppercase">
+              {t('hero.crest.places')}
+            </p>
+          </div>
+        </div>
+      ) : null}
       <div className="relative mx-auto max-w-6xl px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center lg:grid-cols-12">
           {/* Left Column: Centered Typography, Hairline Subtitle, Dual CTAs & Client Proof */}
-          <div className="relative z-20 flex min-h-[calc(100svh-4.5rem)] flex-col items-start justify-end pt-10 pb-10 text-left sm:min-h-[640px] lg:min-h-0 lg:col-span-6 lg:items-center lg:justify-center lg:py-16 lg:text-center">
+          <div className="relative z-20 flex min-h-[calc(100svh-4.5rem)] flex-col items-start justify-end pt-10 pb-10 text-left sm:min-h-[640px] lg:min-h-[640px] lg:col-span-6 lg:justify-center lg:py-20">
             {BRANCH_LOCATIONS.some((branch) => branch.hours?.length) ? (
               <span className="mb-4 inline-flex rounded-full border border-[#D4AA56]/30 bg-[#050403]/70 px-3 py-1.5 lg:hidden">
                 <OpenNowBadge hours={BRANCH_LOCATIONS.find((branch) => branch.hours?.length)?.hours} />
               </span>
             ) : null}
-            <h1 className="font-display font-medium leading-[1.02] lg:uppercase lg:tracking-[0.04em]">
-              <span className="block text-[40px] text-[#FFFFFF] sm:text-5xl lg:text-[38px]">
+            <h1 className="font-display font-medium leading-[1.02]">
+              <span className="block text-[40px] text-[#FFFFFF] sm:text-5xl lg:text-[64px] xl:text-[76px]">
                 {t('hero.title1')}
               </span>
-              <span className="text-champagne-gradient mt-1 block text-[40px] sm:text-5xl lg:text-[62px]">
+              <span className="text-champagne-gradient mt-1 block text-[40px] sm:text-5xl lg:text-[64px] xl:text-[76px]">
                 {t('hero.title2')}
               </span>
             </h1>
 
-            <Star
-              className="mt-3 hidden h-3 w-3 fill-[#D4AA56] text-[#D4AA56] lg:block"
-              aria-hidden="true"
-            />
-            <div className="mt-2 hidden w-full max-w-md items-center gap-2.5 sm:gap-3 lg:flex">
+            <div className="mt-3 hidden w-full max-w-md items-center gap-2.5 sm:gap-3 lg:flex">
               <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
               <span className="text-[10px] font-medium tracking-[0.14em] text-[#D4AA56] uppercase whitespace-nowrap sm:text-[11px] sm:tracking-[0.2em]">
                 {t('hero.subtitle')}
@@ -73,11 +118,11 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
               <span aria-hidden="true" className="h-px flex-1 bg-[#D4AA56]/45" />
             </div>
 
-            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#E5DDD0] lg:text-sm">
+            <p className="mt-4 max-w-md text-[15px] leading-relaxed text-[#E5DDD0] lg:mt-6 lg:max-w-lg lg:text-lg">
               {t('hero.text')}
             </p>
 
-            <div className="mt-7 grid w-full grid-cols-2 gap-3 lg:flex lg:w-auto lg:flex-wrap lg:items-center lg:justify-center lg:gap-3.5">
+            <div className="mt-7 grid w-full grid-cols-2 gap-3 lg:flex lg:w-auto lg:flex-wrap lg:items-center lg:gap-3.5">
               <LuxuryButton variant="primary" size="lg" onClick={onOpenBooking} className="max-lg:min-h-12 max-lg:px-3!">
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="lg:hidden">{t('mobileBar.book')}</span>
@@ -105,7 +150,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
               )}
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-start gap-3.5 lg:mt-7 lg:justify-center">
+            <div className="mt-6 flex flex-wrap items-center justify-start gap-3.5 lg:mt-9">
               <div className="flex -space-x-2.5">
                 {TRUST_AVATARS.map((avatar, index) => {
                   const zClasses = ['z-40', 'z-30', 'z-20', 'z-10'];
@@ -141,101 +186,8 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
             </div>
           </div>
 
-          {/* Right Column: Curved-Arc Masked Luminous Portrait + Floating Laurel Crest */}
-          <div className="relative hidden lg:col-span-6 lg:block lg:h-[520px]">
-            {/* Curved Gold Clip-Path Definition + Bright Luminous Portrait */}
-            <div className="relative h-full w-full overflow-hidden">
-              {!heroImgError ? (
-                <svg
-                  viewBox="0 0 600 520"
-                  preserveAspectRatio="xMidYMid slice"
-                  className="h-full w-full"
-                  role="img"
-                  aria-label="AFROPINAS editorial beauty portrait"
-                >
-                  <defs>
-                    <clipPath id="heroCurvedPortraitClip">
-                      <path d="M110 0 C 20 155, 8 345, 42 520 L 600 520 L 600 0 Z" />
-                    </clipPath>
-                    <linearGradient id="heroCurveStroke" x1="0" y1="0" x2="0" y2="520" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stopColor="#D4AA56" stopOpacity="0.2" />
-                      <stop offset="45%" stopColor="#F0D48C" stopOpacity="0.95" />
-                      <stop offset="100%" stopColor="#D4AA56" stopOpacity="0.25" />
-                    </linearGradient>
-                    <linearGradient id="heroRightEdgeFade" x1="0.72" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#050403" stopOpacity="0" />
-                      <stop offset="100%" stopColor="#050403" stopOpacity="0.96" />
-                    </linearGradient>
-                    <linearGradient id="heroBottomEdgeFade" x1="0" y1="0.78" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#050403" stopOpacity="0" />
-                      <stop offset="100%" stopColor="#050403" stopOpacity="0.98" />
-                    </linearGradient>
-                  </defs>
-
-                  <g clipPath="url(#heroCurvedPortraitClip)">
-                    <image
-                      href={t('image.hero')}
-                      x="0"
-                      y="0"
-                      width="600"
-                      height="520"
-                      preserveAspectRatio="xMidYMin slice"
-                      onError={() => setHeroImgError(true)}
-                    />
-                    <rect x="0" y="0" width="600" height="520" fill="url(#heroRightEdgeFade)" />
-                    <rect x="0" y="0" width="600" height="520" fill="url(#heroBottomEdgeFade)" />
-                  </g>
-
-                  <path
-                    d="M110 0 C 20 155, 8 345, 42 520"
-                    fill="none"
-                    stroke="url(#heroCurveStroke)"
-                    strokeWidth="2"
-                  />
-                </svg>
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-[#0B0907]">
-                  <span className="font-display text-3xl text-[#E8C97E]">{BRAND_IDENTITY.name}</span>
-                </div>
-              )}
-            </div>
-
-            {/* Floating Gold Laurel Crest */}
-            <div className="pointer-events-none absolute right-1 top-1/2 z-20 -translate-y-1/2 scale-90 text-center sm:right-4 sm:scale-100">
-              <div className="relative flex h-32 w-32 flex-col items-center justify-center">
-                <Crown className="mb-0.5 h-4 w-4 text-[#E8C97E]" aria-hidden="true" />
-                <svg
-                  aria-hidden="true"
-                  viewBox="0 0 120 110"
-                  fill="none"
-                  className="absolute inset-0 h-full w-full text-[#D4AA56]"
-                >
-                  <path
-                    d="M32 92 C 14 72, 14 38, 36 22 M88 92 C 106 72, 106 38, 84 22"
-                    stroke="currentColor"
-                    strokeWidth="1.6"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M23 72 L16 66 M20 58 L13 54 M21 44 L15 41 M26 32 L21 29 M97 72 L104 66 M100 58 L107 54 M99 44 L105 41 M94 32 L99 29"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    strokeLinecap="round"
-                  />
-                </svg>
-                <span className="font-display text-3xl font-semibold leading-none text-[#E8C97E] tabular-nums">
-                  {t('hero.crest.number')}
-                </span>
-                <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-[#FFFFFF] uppercase">
-                  {t('hero.crest.label')}
-                </span>
-              </div>
-              <p className="-mt-1 text-[10px] font-medium tracking-[0.22em] text-[#E8C97E] uppercase">
-                {t('hero.crest.places')}
-              </p>
-            </div>
-          </div>
         </div>
+      </div>
       </div>
 
       {/* Veined Trust Bar */}

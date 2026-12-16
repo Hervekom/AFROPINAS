@@ -1,8 +1,10 @@
-import { Calendar, Menu, ShoppingBag, User, X } from 'lucide-react';
+import { Calendar, Menu, MessageCircle, Phone, ShoppingBag, User, X } from 'lucide-react';
 import { useEffect, useState, type MouseEvent } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
-import { t, type SiteTextKey } from '../../data/siteTexts';
+import { BRANCH_LOCATIONS } from '../../data/brand';
+import { CONTACT, t, type SiteTextKey } from '../../data/siteTexts';
 import { BrandLogo } from '../brand/BrandLogo';
+import { OpenNowBadge } from '../brand/BranchHours';
 import { LuxuryButton } from '../brand/LuxuryButton';
 
 export type AppPage = 'home' | 'about' | 'services' | 'products' | 'gallery' | 'contact';
@@ -65,7 +67,38 @@ export function Navbar({
   // Medium screens only have room for the first word of the button.
   const [bookFirstWord, ...bookOtherWords] = t('button.book').split(' ');
 
+  const branchesWithHours = BRANCH_LOCATIONS.filter((branch) => branch.hours?.length);
+
   return (
+    <>
+    {/* Large screens: opening status of each studio and direct contacts, above the menu. */}
+    <div className="hidden border-b border-[#D4AA56]/15 bg-[#0A0806] lg:block">
+      <div className="mx-auto flex h-9 max-w-6xl items-center justify-between gap-6 px-8 text-xs text-[#D0C8BC]">
+        <div className="flex items-center gap-6">
+          {branchesWithHours.map((branch) => (
+            <span key={branch.id} className="inline-flex items-center gap-2">
+              <span className="text-[#9A9082]">{branch.city.replace(/\s*City$/i, '')}</span>
+              <OpenNowBadge hours={branch.hours} className="text-xs! font-medium!" />
+            </span>
+          ))}
+        </div>
+        <div className="flex items-center gap-5">
+          <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 tabular-nums hover:text-[#E8C97E]">
+            <Phone className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
+            {CONTACT.phone}
+          </a>
+          <a
+            href={CONTACT.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-[#E8C97E] hover:text-[#FFFFFF]"
+          >
+            <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
     <header className="sticky top-0 z-40 border-b border-[#D4AA56]/20 bg-[#050403]/95 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-2 px-4 lg:gap-4 lg:px-8">
         <BrandLogo
@@ -231,5 +264,6 @@ export function Navbar({
         </div>
       ) : null}
     </header>
+    </>
   );
 }
