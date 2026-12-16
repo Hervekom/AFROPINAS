@@ -7,6 +7,7 @@ import { loadReviews, type ClientReview } from '../../lib/reviews';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
 import { ReviewForm } from './ReviewForm';
+import { tr } from '../../lib/i18n';
 
 // The summary appears once clients have sent enough reviews to mean something.
 const MIN_REVIEWS_FOR_SUMMARY = 3;
@@ -21,7 +22,7 @@ function RatingSummary({ reviews }: { reviews: ClientReview[] }) {
         <p className="font-display text-5xl leading-none text-[#E8C97E] tabular-nums">
           {rounded.toFixed(1)}
         </p>
-        <div className="mt-1.5 flex justify-center gap-0.5" role="img" aria-label={`Average ${rounded} out of 5 stars`}>
+        <div className="mt-1.5 flex justify-center gap-0.5" role="img" aria-label={tr('Average {0} out of 5 stars', rounded)}>
           {[1, 2, 3, 4, 5].map((star) => (
             <Star
               key={star}
@@ -31,7 +32,7 @@ function RatingSummary({ reviews }: { reviews: ClientReview[] }) {
           ))}
         </div>
         <p className="mt-1.5 text-xs text-[#9A9082]">
-          {count} client review{count > 1 ? 's' : ''}
+          {count > 1 ? tr('{0} client reviews', count) : tr('{0} client review', count)}
         </p>
       </div>
       <div className="space-y-1.5">
@@ -111,7 +112,7 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
           <>
             <RatingSummary reviews={clientReviews} />
             {branchWords.length > 1 ? (
-              <div role="tablist" aria-label="Filter reviews by studio" className="mt-5 flex flex-wrap justify-center gap-2">
+              <div role="tablist" aria-label={tr('Filter reviews by studio')} className="mt-5 flex flex-wrap justify-center gap-2">
                 {['', ...branchWords].map((word) => {
                   const active = branchFilter === word;
                   return (
@@ -130,7 +131,7 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
                           : 'border-[#D4AA56]/35 text-[#D0C8BC] hover:border-[#E8C97E]'
                       }`}
                     >
-                      {word || 'All'}
+                      {word || tr('All')}
                     </button>
                   );
                 })}
@@ -142,13 +143,13 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
           <div className="mt-6 text-center">
             {sent ? (
               <p role="status" className="text-sm text-[#E8C97E]">
-                Thank you! Your review will appear here once our team has approved it.
+                {tr('Thank you! Your review will appear here once our team has approved it.')}
               </p>
             ) : !currentUser ? (
               <>
-                <p className="mb-3 text-sm text-[#D0C8BC]">You need a client account to leave a review.</p>
+                <p className="mb-3 text-sm text-[#D0C8BC]">{tr('You need a client account to leave a review.')}</p>
                 <LuxuryButton variant="secondary" size="md" onClick={onOpenAccount}>
-                  Sign in to leave a review
+                  {tr('Sign in to leave a review')}
                 </LuxuryButton>
               </>
             ) : writing ? (
@@ -162,7 +163,7 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
               />
             ) : (
               <LuxuryButton variant="secondary" size="md" onClick={() => setWriting(true)}>
-                Leave a review
+                {tr('Leave a review')}
               </LuxuryButton>
             )}
           </div>
@@ -202,7 +203,7 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
                 </span>
                 <p className="-mt-1 text-sm leading-relaxed break-words text-[#EFE9DF] lg:text-base">{review.quote}</p>
 
-                <div className="mt-3 flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
+                <div className="mt-3 flex items-center gap-1" role="img" aria-label={tr('{0} out of 5 stars', review.rating)}>
                   {[0, 1, 2, 3, 4].map((star) => (
                     <Star
                       key={star}
@@ -230,7 +231,7 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
               <button
                 key={idx}
                 type="button"
-                aria-label={`View testimonials page ${idx + 1}`}
+                aria-label={tr('View testimonials page {0}', idx + 1)}
                 aria-pressed={active}
                 onClick={() => setPageIndex(idx)}
                 className="inline-flex h-9 items-center justify-center px-2 cursor-pointer"

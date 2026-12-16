@@ -1,5 +1,7 @@
+import { getLang } from '../lib/i18n';
 import { preferWebp } from '../lib/images';
 import { BRAND_IMAGES } from './brand';
+import { SITE_TEXTS_FR } from './siteTextsFr';
 
 // Every text and single image of the website that can be changed in the admin
 // area, with its default value. The database only stores what was changed.
@@ -234,13 +236,35 @@ export const SITE_TEXT_GROUPS = [
 
 export type SiteTextKey = (typeof SITE_TEXT_GROUPS)[number]['fields'][number]['key'];
 
-const texts = new Map<string, string>(
+/** Prefix of the stored French version of a text, as in "fr:hero.title1". */
+export const FR_PREFIX = 'fr:';
+
+const defaults = new Map<string, string>(
   SITE_TEXT_GROUPS.flatMap((group) => group.fields.map((field) => [field.key, field.value] as const)),
 );
+const texts = new Map<string, string>(defaults);
+const frenchTexts = new Map<string, string>();
 
-/** Current value of a site text or image. */
+/** Texts that read the same in every language: contact details and images. */
+export function isTranslatable(field: SiteTextField): boolean {
+  return field.kind !== 'image' && !field.key.startsWith('contact.');
+}
+
+/**
+ * French version of a text: the one typed in the admin area, else the built-in
+ * translation while the English text is still the original one, else the
+ * English text, so that a changed fact is never hidden behind an old translation.
+ */
+export function frenchText(key: string, english: string, typed?: string): string {
+  if (typed) return typed;
+  const builtIn = (SITE_TEXTS_FR as Record<string, string | undefined>)[key];
+  return builtIn && english === defaults.get(key) ? builtIn : english;
+}
+
+/** Current value of a site text or image, in the visitor's language. */
 export function t(key: SiteTextKey): string {
-  return texts.get(key) ?? '';
+  const english = texts.get(key) ?? '';
+  return getLang() === 'fr' ? frenchText(key, english, frenchTexts.get(key)) : english;
 }
 
 /** Non-empty lines of a text that holds a list. */
@@ -252,11 +276,15 @@ export function tLines(key: SiteTextKey): string[] {
 }
 
 export function applySiteTexts(rows: Array<{ key: string; value: string }>): void {
-  for (const group of SITE_TEXT_GROUPS) {
-    for (const field of group.fields) texts.set(field.key, field.value);
-  }
+  for (const [key, value] of defaults) texts.set(key, value);
+  frenchTexts.clear();
   for (const row of rows) {
-    if (texts.has(row.key)) texts.set(row.key, preferWebp(row.value));
+    if (row.key.startsWith(FR_PREFIX)) {
+      const key = row.key.slice(FR_PREFIX.length);
+      if (defaults.has(key) && row.value.trim()) frenchTexts.set(key, row.value);
+    } else if (texts.has(row.key)) {
+      texts.set(row.key, preferWebp(row.value));
+    }
   }
 }
 

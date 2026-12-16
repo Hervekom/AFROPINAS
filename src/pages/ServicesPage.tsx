@@ -5,6 +5,7 @@ import { CONTACT, t } from '../data/siteTexts';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
+import { tr } from '../lib/i18n';
 
 interface ServicesPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
@@ -27,7 +28,7 @@ export function ServicePriceLine({
     <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${className}`}>
       {price ? (
         <span className="font-semibold text-[#E8C97E]">
-          <span className="font-normal text-[#9A9082]">From </span>
+          <span className="font-normal text-[#9A9082]">{tr('From ')}</span>
           {price}
         </span>
       ) : null}
@@ -76,14 +77,14 @@ function CompactServiceCard({
               className="btn-gold-metallic ml-auto inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-semibold"
             >
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              Book
+              {tr('Book')}
             </button>
           </div>
         </div>
       </div>
       <details className="group border-t border-[#D4AA56]/20">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-xs font-medium text-[#D0C8BC] [&::-webkit-details-marker]:hidden">
-          Details
+          {tr('Details')}
           <ChevronDown className="h-4 w-4 text-[#D4AA56] transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <div className="px-4 pb-4">
@@ -146,7 +147,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3 sm:px-6 lg:px-8 lg:py-4">
             <div
               role="tablist"
-              aria-label="Filter service categories"
+              aria-label={tr('Filter service categories')}
               className="flex items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-0 lg:flex-wrap"
             >
               {categories.map((category) => {
@@ -164,7 +165,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                         : 'border-[#D4AA56]/35 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
                     }`}
                   >
-                    {category}
+                    {category === 'All' ? tr('All') : category}
                   </button>
                 );
               })}
@@ -177,12 +178,12 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
       </div>
 
       {/* 3. Eight Premium Visual Service Sections */}
-      <section aria-label="AFROPINAS service catalog" className="bg-[#050403] py-6 lg:py-14">
+      <section aria-label={tr('AFROPINAS service catalog')} className="bg-[#050403] py-6 lg:py-14">
         <div className="mx-auto max-w-6xl gap-10 px-4 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:px-8">
           {/* Large screens: filters and help stay beside the list. */}
           <aside className="hidden lg:block">
             <div className="sticky top-24 space-y-6">
-              <div role="tablist" aria-label="Filter service categories" className="flex flex-col gap-2">
+              <div role="tablist" aria-label={tr('Filter service categories')} className="flex flex-col gap-2">
                 {categories.map((category) => {
                   const active = selectedCategory === category;
                   const count =
@@ -202,15 +203,15 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                           : 'border-[#D4AA56]/30 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E]'
                       }`}
                     >
-                      <span>{category}</span>
+                      <span>{category === 'All' ? tr('All') : category}</span>
                       <span className="tabular-nums opacity-70">{count}</span>
                     </button>
                   );
                 })}
               </div>
               <div className="rounded-[8px] border border-[#D4AA56]/30 bg-[#0A0806] p-4">
-                <p className="text-sm font-semibold text-[#FFFFFF]">Need advice?</p>
-                <p className="mt-1 text-xs leading-relaxed text-[#D0C8BC]">Message our team on WhatsApp before booking.</p>
+                <p className="text-sm font-semibold text-[#FFFFFF]">{tr('Need advice?')}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#D0C8BC]">{tr('Message our team on WhatsApp before booking.')}</p>
                 <a
                   href={CONTACT.whatsappHref}
                   target="_blank"

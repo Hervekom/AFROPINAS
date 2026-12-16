@@ -4,6 +4,7 @@ import { useClientStore } from '../../context/ClientStoreContext';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS } from '../../data/brand';
 import { CONTACT } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
+import { tr } from '../../lib/i18n';
 
 interface CartDrawerModalProps {
   open: boolean;
@@ -93,7 +94,7 @@ export function CartDrawerModal({
     if (submitting) return;
 
     if (cartItems.length === 0) {
-      setError('Your beauty bag is currently empty.');
+      setError(tr('Your beauty bag is currently empty.'));
       return;
     }
 
@@ -102,12 +103,12 @@ export function CartDrawerModal({
     const digitsOnly = cleanPhone.replace(/\D/g, '');
 
     if (cleanName.length < 2) {
-      setError('Please enter your full name (at least 2 characters).');
+      setError(tr('Please enter your full name (at least 2 characters).'));
       return;
     }
     if (digitsOnly.length < 10 || digitsOnly.length > 15) {
       setError(
-        'Please enter a valid mobile or WhatsApp number (10–15 digits, e.g. +63 9XX XXX XXXX).',
+        tr('Please enter a valid mobile or WhatsApp number (10–15 digits, e.g. +63 9XX XXX XXXX).'),
       );
       return;
     }
@@ -120,17 +121,17 @@ export function CartDrawerModal({
       .join(', ');
 
     const whatsappText = [
-      `Hello AFROPINAS, I would like to reserve the following beauty products for pickup at ${selectedBranch.name}:`,
+      tr('Hello AFROPINAS, I would like to reserve the following beauty products for pickup at {0}:', selectedBranch.name),
       itemizedList,
-      `Name: ${cleanName}`,
-      `Contact: ${cleanPhone}`,
-      currentUser ? `Client Email: ${currentUser.email}` : null,
-      notes.trim() ? `Notes: ${notes.trim()}` : null,
+      tr('Name: {0}', cleanName),
+      tr('Contact: {0}', cleanPhone),
+      currentUser ? tr('Client Email: {0}', currentUser.email) : null,
+      notes.trim() ? tr('Notes: {0}', notes.trim()) : null,
     ]
       .filter(Boolean)
       .join('\n');
 
-    const emailSubject = `AFROPINAS Beauty Bag Reservation (${selectedBranch.city}) - ${cleanName}`;
+    const emailSubject = tr('AFROPINAS Beauty Bag Reservation ({0}) - {1}', selectedBranch.city, cleanName);
     const emailBody = whatsappText;
 
     setError('');
@@ -183,10 +184,10 @@ export function CartDrawerModal({
         <div className="flex items-start justify-between gap-4 border-b border-[#FAF6EE]/10 pb-4">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
-              Studio Pickup Selection
+              {tr('Studio Pickup Selection')}
             </p>
             <h2 id="cart-modal-title" className="mt-1 font-display text-2xl text-[#FFFFFF]">
-              AFROPINAS Beauty Bag
+              {tr('AFROPINAS Beauty Bag')}
               {cartCount > 0 ? (
                 <span className="ml-2 text-base font-sans font-normal text-[#E8C97E] tabular-nums">
                   ({cartCount})
@@ -197,7 +198,7 @@ export function CartDrawerModal({
 
           <button
             type="button"
-            aria-label="Close beauty bag dialog"
+            aria-label={tr('Close beauty bag dialog')}
             onClick={resetAndClose}
             className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
           >
@@ -209,18 +210,17 @@ export function CartDrawerModal({
           <div className="py-7 text-center">
             <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
             <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
-              Bag Reservation {submittedBag.saved ? 'Received' : 'Ready'} for{' '}
-              {submittedBag.branchCity}
+              {tr(submittedBag.saved ? 'Bag Reservation Received for {0}' : 'Bag Reservation Ready for {0}', submittedBag.branchCity)}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#D0C8BC]">
-              Thank you, {submittedBag.guestName}. Your selection of{' '}
+              {tr('Thank you, {0}. Your selection of', submittedBag.guestName)}{' '}
               <span className="tabular-nums text-[#FFFFFF]">{submittedBag.totalUnits}</span>{' '}
-              {submittedBag.totalUnits === 1 ? 'item' : 'items'}{' '}
-              {submittedBag.saved ? 'has been sent to' : 'is ready to send to'}{' '}
+              {submittedBag.totalUnits === 1 ? tr('item') : tr('items')}{' '}
+              {submittedBag.saved ? tr('has been sent to') : tr('is ready to send to')}{' '}
               <span className="text-[#FFFFFF]">{submittedBag.branchName}</span>.{' '}
               {submittedBag.saved
-                ? 'Our team will contact you to confirm availability and studio pricing. You can also message us directly.'
-                : 'Send your bag list to our concierge to confirm availability and studio pricing.'}
+                ? tr('Our team will contact you to confirm availability and studio pricing. You can also message us directly.')
+                : tr('Send your bag list to our concierge to confirm availability and studio pricing.')}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -233,7 +233,7 @@ export function CartDrawerModal({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Send via WhatsApp
+                {tr('Send via WhatsApp')}
               </LuxuryButton>
               <LuxuryButton
                 variant="secondary"
@@ -243,10 +243,10 @@ export function CartDrawerModal({
                 )}&body=${encodeURIComponent(submittedBag.emailBody)}`}
               >
                 <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                Send via Email
+                {tr('Send via Email')}
               </LuxuryButton>
               <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
-                Done
+                {tr('Done')}
               </LuxuryButton>
             </div>
           </div>
@@ -254,11 +254,10 @@ export function CartDrawerModal({
           <div className="py-10 text-center">
             <ShoppingBag className="mx-auto h-10 w-10 text-[#D4AA56]/80" aria-hidden="true" />
             <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
-              Your Beauty Bag Is Empty
+              {tr('Your Beauty Bag Is Empty')}
             </h3>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[#D0C8BC]">
-              Add salon-grade hair elixirs, braid care, beard essentials, or skin treatments to
-              reserve them together for studio pickup in Pasig or Taguig.
+              {tr('Add salon-grade hair elixirs, braid care, beard essentials, or skin treatments to reserve them together for studio pickup in Pasig or Taguig.')}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -271,7 +270,7 @@ export function CartDrawerModal({
                 }}
               >
                 <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                Browse Products
+                {tr('Browse Products')}
               </LuxuryButton>
 
               {!currentUser ? (
@@ -294,7 +293,7 @@ export function CartDrawerModal({
             {!currentUser ? (
               <div className="flex flex-col gap-2 rounded-[2px] border border-[#D4AA56]/25 bg-[#050403] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-[#D0C8BC]">
-                  Create a client account to save your bag and track studio reservations.
+                  {tr('Create a client account to save your bag and track studio reservations.')}
                 </p>
                 <button
                   type="button"
@@ -305,7 +304,7 @@ export function CartDrawerModal({
                   className="inline-flex shrink-0 items-center gap-1.5 text-[11px] font-semibold tracking-[0.14em] text-[#E8C97E] uppercase hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <User className="h-3.5 w-3.5" aria-hidden="true" />
-                  Client Account
+                  {tr('Client Account')}
                 </button>
               </div>
             ) : (
@@ -321,7 +320,7 @@ export function CartDrawerModal({
                   }}
                   className="text-[11px] font-medium tracking-[0.12em] text-[#D4AA56] uppercase hover:text-[#FFFFFF] cursor-pointer"
                 >
-                  Profile
+                  {tr('Profile')}
                 </button>
               </div>
             )}
@@ -336,12 +335,16 @@ export function CartDrawerModal({
                   onClick={clearCart}
                   className="text-[11px] tracking-[0.1em] text-[#9A9082] uppercase transition-colors hover:text-[#E8C97E] cursor-pointer"
                 >
-                  Clear All
+                  {tr('Clear All')}
                 </button>
               </div>
 
               <div className="max-h-60 space-y-2.5 overflow-y-auto pr-1">
-                {cartItems.map((item) => (
+                {cartItems.map((stored) => {
+                  // The current name, in the visitor's language, when the product still exists.
+                  const product = BEAUTY_PRODUCTS.find((entry) => entry.id === stored.productId);
+                  const item = { ...stored, name: product?.name ?? stored.name, category: product?.category ?? stored.category };
+                  return (
                   <div
                     key={item.productId}
                     className="flex items-center gap-3 rounded-[2px] border border-[#FAF6EE]/12 bg-[#050403] p-3"
@@ -363,16 +366,16 @@ export function CartDrawerModal({
                         {item.name}
                       </h3>
                       <p className="text-[11px] text-[#9A9082]">
-                        Studio Pickup ·{' '}
+                        {tr('Studio Pickup')} ·{' '}
                         {BEAUTY_PRODUCTS.find((product) => product.id === item.productId)?.price ||
-                          'Price Confirmed on Inquiry'}
+                          tr('Price Confirmed on Inquiry')}
                       </p>
                     </div>
 
                     <div className="flex shrink-0 items-center gap-1.5">
                       <button
                         type="button"
-                        aria-label={`Decrease quantity for ${item.name}`}
+                        aria-label={tr('Decrease quantity for {0}', item.name)}
                         onClick={() => updateCartQuantity(item.productId, item.quantity - 1)}
                         className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#D4AA56] hover:text-[#FFFFFF] cursor-pointer"
                       >
@@ -383,7 +386,7 @@ export function CartDrawerModal({
                       </span>
                       <button
                         type="button"
-                        aria-label={`Increase quantity for ${item.name}`}
+                        aria-label={tr('Increase quantity for {0}', item.name)}
                         onClick={() => updateCartQuantity(item.productId, item.quantity + 1)}
                         disabled={item.quantity >= 10}
                         className="inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#D4AA56] hover:text-[#FFFFFF] disabled:opacity-40 cursor-pointer"
@@ -392,7 +395,7 @@ export function CartDrawerModal({
                       </button>
                       <button
                         type="button"
-                        aria-label={`Remove ${item.name} from bag`}
+                        aria-label={tr('Remove {0} from bag', item.name)}
                         onClick={() => removeFromCart(item.productId)}
                         className="ml-0.5 inline-flex h-9 w-9 items-center justify-center rounded-[2px] border border-transparent text-[#9A9082] transition-colors hover:border-[#D4AA56]/40 hover:text-[#E8C97E] cursor-pointer"
                       >
@@ -400,13 +403,14 @@ export function CartDrawerModal({
                       </button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
             <div>
               <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
-                Pickup Branch
+                {tr('Pickup Branch')}
               </label>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {BRANCH_LOCATIONS.map((branch) => {
@@ -438,14 +442,14 @@ export function CartDrawerModal({
                   htmlFor="cart-guest-name"
                   className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                 >
-                  Full Name
+                  {tr('Full Name')}
                 </label>
                 <input
                   id="cart-guest-name"
                   type="text"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Your full name"
+                  placeholder={tr('Your full name')}
                   className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 />
               </div>
@@ -455,14 +459,14 @@ export function CartDrawerModal({
                   htmlFor="cart-guest-phone"
                   className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                 >
-                  Phone / WhatsApp
+                  {tr('Phone / WhatsApp')}
                 </label>
                 <input
                   id="cart-guest-phone"
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+63 9XX XXX XXXX"
+                  placeholder={tr('+63 9XX XXX XXXX')}
                   className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 />
               </div>
@@ -473,14 +477,14 @@ export function CartDrawerModal({
                 htmlFor="cart-guest-notes"
                 className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
               >
-                Pickup Notes (Optional)
+                {tr('Pickup Notes (Optional)')}
               </label>
               <input
                 id="cart-guest-notes"
                 type="text"
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                placeholder="Preferred pickup day or product question"
+                placeholder={tr('Preferred pickup day or product question')}
                 className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
               />
             </div>
@@ -493,11 +497,11 @@ export function CartDrawerModal({
 
             <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#FAF6EE]/10 pt-4">
               <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
-                Continue Browsing
+                {tr('Continue Browsing')}
               </LuxuryButton>
               <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
                 <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                {submitting ? 'Sending...' : `Reserve Bag (${cartCount})`}
+                {submitting ? tr('Sending...') : tr('Reserve Bag ({0})', cartCount)}
               </LuxuryButton>
             </div>
           </form>

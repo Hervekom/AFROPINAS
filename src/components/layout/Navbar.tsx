@@ -5,7 +5,9 @@ import { BRANCH_LOCATIONS } from '../../data/brand';
 import { CONTACT, t, type SiteTextKey } from '../../data/siteTexts';
 import { BrandLogo } from '../brand/BrandLogo';
 import { OpenNowBadge } from '../brand/BranchHours';
+import { LanguageSwitch } from '../brand/LanguageSwitch';
 import { LuxuryButton } from '../brand/LuxuryButton';
+import { tr } from '../../lib/i18n';
 
 export type AppPage = 'home' | 'about' | 'services' | 'products' | 'gallery' | 'contact';
 
@@ -83,6 +85,7 @@ export function Navbar({
           ))}
         </div>
         <div className="flex items-center gap-5">
+          <LanguageSwitch className="h-7!" />
           <a href={CONTACT.phoneHref} className="inline-flex items-center gap-1.5 tabular-nums hover:text-[#E8C97E]">
             <Phone className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
             {CONTACT.phone}
@@ -110,7 +113,7 @@ export function Navbar({
         />
 
         <nav
-          aria-label="Primary navigation"
+          aria-label={tr('Primary navigation')}
           className="hidden md:flex items-center gap-2.5 text-[10px] font-medium tracking-[0.06em] text-[#D0C8BC] uppercase lg:gap-4 lg:text-[11px] lg:tracking-[0.12em] xl:gap-6"
         >
           {NAV_LINKS.map((item) => {
@@ -134,9 +137,11 @@ export function Navbar({
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
+          {/* Large screens have it in the bar above, where there is room. */}
+          <LanguageSwitch compact className="lg:hidden" />
           <button
             type="button"
-            aria-label={currentUser ? `Client account (${currentUser.fullName})` : 'Sign in or create client account'}
+            aria-label={currentUser ? tr('Client account ({0})', currentUser.fullName) : tr('Sign in or create client account')}
             onClick={() => {
               setMobileOpen(false);
               onOpenAccount();
@@ -155,7 +160,7 @@ export function Navbar({
 
           <button
             type="button"
-            aria-label={`Open beauty bag${cartCount > 0 ? ` (${cartCount} items)` : ''}`}
+            aria-label={cartCount > 0 ? tr('Open beauty bag ({0} items)', cartCount) : tr('Open beauty bag')}
             onClick={() => {
               setMobileOpen(false);
               onOpenCart();
@@ -191,7 +196,7 @@ export function Navbar({
 
           <button
             type="button"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? tr('Close navigation menu') : tr('Open navigation menu')}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#D4AA56]/35 text-[#FAF6EE] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] md:hidden cursor-pointer"
@@ -203,7 +208,7 @@ export function Navbar({
 
       {mobileOpen ? (
         <div className="border-t border-[#D4AA56]/20 bg-[#050403] px-5 py-4 md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#FAF6EE]/8">
+          <nav aria-label={tr('Mobile navigation')} className="flex flex-col divide-y divide-[#FAF6EE]/8">
             {NAV_LINKS.map((item) => {
               const isActive = item.page === currentPage && !item.sectionId;
               return (
@@ -230,7 +235,7 @@ export function Navbar({
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#D4AA56]/35 bg-[#0A0806] px-3 text-[11px] font-medium tracking-[0.12em] text-[#FAF6EE] uppercase transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
               >
                 <User className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
-                {currentUser ? firstName : 'Account'}
+                {currentUser ? firstName : tr('Account')}
               </button>
 
               <button
@@ -242,7 +247,7 @@ export function Navbar({
                 className="flex min-h-[44px] items-center justify-center gap-2 rounded-[2px] border border-[#D4AA56]/35 bg-[#0A0806] px-3 text-[11px] font-medium tracking-[0.12em] text-[#FAF6EE] uppercase transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
               >
                 <ShoppingBag className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
-                Bag ({cartCount})
+                {tr('Bag ({0})', cartCount)}
               </button>
             </div>
 

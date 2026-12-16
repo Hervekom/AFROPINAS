@@ -2,8 +2,9 @@ import { lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import { ClientStoreProvider } from './context/ClientStoreContext.tsx';
-import { loadSiteContent, refreshSiteContent } from './data/siteContent.ts';
+import { loadSiteContent, localizeContent, refreshSiteContent } from './data/siteContent.ts';
 import { t } from './data/siteTexts.ts';
+import { getLang, onLangChange } from './lib/i18n.ts';
 import { watchKeyboard } from './lib/keyboard.ts';
 import './index.css';
 
@@ -16,13 +17,25 @@ if (/^\/admin(\/|$)/.test(window.location.pathname)) {
   document.documentElement.classList.remove('dark');
   document.documentElement.style.colorScheme = 'light';
   document.body.style.backgroundColor = '#FFF8E6';
-  root.render(
-    <Suspense fallback={null}>
-      <AdminApp />
-    </Suspense>,
-  );
+  // The admin area has its own language, chosen with its FR | EN buttons.
+  let adminVersion = 0;
+  const renderAdmin = () =>
+    root.render(
+      <Suspense fallback={null}>
+        <AdminApp key={adminVersion} />
+      </Suspense>,
+    );
+  renderAdmin();
+  void import('./admin/i18n.ts').then(({ getAdminLang, onAdminLangChange }) => {
+    document.documentElement.lang = getAdminLang();
+    onAdminLangChange(() => {
+      adminVersion += 1;
+      renderAdmin();
+    });
+  });
 } else {
   let version = 0;
+  document.documentElement.lang = getLang();
   const render = () => {
     document.title = t('seo.title');
     document
@@ -53,6 +66,14 @@ if (/^\/admin(\/|$)/.test(window.location.pathname)) {
     }
   };
   document.addEventListener('visibilitychange', () => void refresh());
+  // The whole page is drawn again in the chosen language, at the same place.
+  onLangChange(() => {
+    const scroll = window.scrollY;
+    localizeContent();
+    version += 1;
+    render();
+    window.requestAnimationFrame(() => window.scrollTo({ top: scroll }));
+  });
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) void refresh();
   });

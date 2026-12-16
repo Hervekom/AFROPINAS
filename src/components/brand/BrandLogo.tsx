@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BRAND_IDENTITY } from '../../data/brand';
 import { t } from '../../data/siteTexts';
+import { tr } from '../../lib/i18n';
 
 interface BrandLogoProps {
   variant?: 'header' | 'footer';
@@ -44,7 +45,7 @@ export function BrandLogo({ variant = 'header', onClick, className = '' }: Brand
             header ? 'hidden text-[8px] min-[400px]:block md:hidden 2xl:block' : 'text-[9px]'
           }`}
         >
-          Barbershop · Wellness · Studio
+          {tr('Barbershop · Wellness · Studio')}
         </span>
       </span>
     </div>
@@ -54,7 +55,7 @@ export function BrandLogo({ variant = 'header', onClick, className = '' }: Brand
     return (
       <a
         href="/"
-        aria-label="AFROPINAS Home"
+        aria-label={tr('AFROPINAS Home')}
         onClick={(e) => {
           e.preventDefault();
           onClick();

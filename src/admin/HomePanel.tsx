@@ -2,6 +2,7 @@ import { CalendarDays, ChevronRight, ImagePlus, LogOut, Mail, Plus, Type, type L
 import { useEffect, useState } from 'react';
 import { errorText, listInbox, type ReservationRow } from './api';
 import { Badge, Loading, Notice } from './ui';
+import { adminLocale, L } from './i18n';
 
 type OpenTab = (id: string, startWithNew?: boolean) => void;
 
@@ -47,7 +48,7 @@ export function HomePanel({
   return (
     <div className="space-y-8">
       <section>
-        <h1 className="mb-4 font-display text-3xl font-semibold text-[#2B1D06]">Bonjour !</h1>
+        <h1 className="mb-4 font-display text-3xl font-semibold text-[#2B1D06]">{L('Bonjour !')}</h1>
         <div className="grid grid-cols-2 gap-3">
           {[
             { id: 'reservations', icon: CalendarDays, count: newReservations, label: 'à traiter', title: 'Réservations' },
@@ -61,15 +62,15 @@ export function HomePanel({
             >
               <item.icon className="h-6 w-6" aria-hidden="true" />
               <span className="mt-3 block text-4xl leading-none font-semibold tabular-nums">{item.count}</span>
-              <span className="mt-1.5 block text-sm font-semibold">{item.title}</span>
-              <span className="block text-sm">{item.label}</span>
+              <span className="mt-1.5 block text-sm font-semibold">{L(item.title)}</span>
+              <span className="block text-sm">{L(item.label)}</span>
             </button>
           ))}
         </div>
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-[#2B1D06]">Que voulez-vous faire ?</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[#2B1D06]">{L('Que voulez-vous faire ?')}</h2>
         <div className="space-y-3">
           {SHORTCUTS.map((item) => (
             <button
@@ -79,7 +80,7 @@ export function HomePanel({
               className={`${CARD} flex w-full items-center gap-4 p-3.5`}
             >
               <IconDisc icon={item.icon} />
-              <span className="flex-1 text-base font-medium text-[#2B1D06]">{item.label}</span>
+              <span className="flex-1 text-base font-medium text-[#2B1D06]">{L(item.label)}</span>
               <ChevronRight className="h-5 w-5 shrink-0 text-[#A06C0A]" aria-hidden="true" />
             </button>
           ))}
@@ -87,14 +88,14 @@ export function HomePanel({
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-[#2B1D06]">Dernières réservations</h2>
+        <h2 className="mb-3 text-lg font-semibold text-[#2B1D06]">{L('Dernières réservations')}</h2>
         {error ? (
           <Notice tone="error">{error}</Notice>
         ) : !latest ? (
           <Loading />
         ) : latest.length === 0 ? (
           <p className="text-sm text-[#5E4A22]">
-            Aucune réservation pour le moment. Elles apparaîtront ici dès la première demande.
+            {L('Aucune réservation pour le moment. Elles apparaîtront ici dès la première demande.')}
           </p>
         ) : (
           <ul className="space-y-3">
@@ -111,7 +112,7 @@ export function HomePanel({
                   </span>
                   {row.status === 'new' ? (
                     <span className="rounded-full bg-[#F7DF9C] px-3 py-1 text-xs font-semibold text-[#5C3B00]">
-                      Nouvelle
+                      {L('Nouvelle')}
                     </span>
                   ) : null}
                 </button>
@@ -138,7 +139,7 @@ export function MenuPanel({
 }) {
   return (
     <section>
-      <h1 className="mb-4 font-display text-3xl font-semibold text-[#2B1D06]">Menu</h1>
+      <h1 className="mb-4 font-display text-3xl font-semibold text-[#2B1D06]">{L('Menu')}</h1>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {items.map((item) => (
           <button key={item.id} type="button" onClick={() => onOpen(item.id)} className={`${CARD} flex flex-col p-4`}>
@@ -146,8 +147,8 @@ export function MenuPanel({
               <IconDisc icon={item.icon} />
               <Badge count={badges[item.id]} />
             </span>
-            <span className="mt-3 block text-base leading-tight font-semibold text-[#2B1D06]">{item.label}</span>
-            <span className="mt-1 block text-sm leading-snug text-[#7A6332]">{item.description}</span>
+            <span className="mt-3 block text-base leading-tight font-semibold text-[#2B1D06]">{L(item.label)}</span>
+            <span className="mt-1 block text-sm leading-snug text-[#7A6332]">{L(item.description)}</span>
           </button>
         ))}
       </div>
@@ -157,7 +158,7 @@ export function MenuPanel({
         className="mt-6 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#C9962E]/70 bg-[#FFFFFF] text-sm font-medium text-[#2B1D06]"
       >
         <LogOut className="h-5 w-5" aria-hidden="true" />
-        Déconnexion
+        {L('Déconnexion')}
       </button>
     </section>
   );

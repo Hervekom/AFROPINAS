@@ -4,6 +4,7 @@ import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../../data/brand';
 import { OpenNowBadge } from '../brand/BranchHours';
 import { CONTACT, t } from '../../data/siteTexts';
 import { BrandLogo } from '../brand/BrandLogo';
+import { tr } from '../../lib/i18n';
 import type { AppPage } from './Navbar';
 
 interface FooterProps {
@@ -29,7 +30,7 @@ export function Footer({ onNavigate }: FooterProps) {
             <div className="mt-4 flex items-center gap-2.5">
               <a
                 href={CONTACT.phoneHref}
-                aria-label="Call AFROPINAS"
+                aria-label={tr('Call AFROPINAS')}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AA56]/55 text-[#D4AA56] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10"
               >
                 <Phone className="h-3.5 w-3.5" />
@@ -38,14 +39,14 @@ export function Footer({ onNavigate }: FooterProps) {
                 href={CONTACT.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="WhatsApp AFROPINAS"
+                aria-label={tr('WhatsApp AFROPINAS')}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AA56]/55 text-[#D4AA56] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
               </a>
               <a
                 href={CONTACT.emailHref}
-                aria-label="Email AFROPINAS"
+                aria-label={tr('Email AFROPINAS')}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AA56]/55 text-[#D4AA56] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10"
               >
                 <Mail className="h-3.5 w-3.5" />
@@ -53,7 +54,7 @@ export function Footer({ onNavigate }: FooterProps) {
               <a
                 href="/about#locations"
                 onClick={(e) => handleNav(e, 'about', 'locations')}
-                aria-label="AFROPINAS Locations"
+                aria-label={tr('AFROPINAS Locations')}
                 className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D4AA56]/55 text-[#D4AA56] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10"
               >
                 <MapPin className="h-3.5 w-3.5" />
@@ -63,7 +64,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="col-span-1 md:col-span-2">
             <h3 className="font-sans text-[11px] font-semibold tracking-[0.16em] text-[#E8C97E] uppercase">
-              Quick Links
+              {tr('Quick Links')}
             </h3>
             <ul className="mt-3.5 space-y-2 text-xs">
               <li>
@@ -125,7 +126,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="col-span-1 md:col-span-2">
             <h3 className="font-sans text-[11px] font-semibold tracking-[0.16em] text-[#E8C97E] uppercase">
-              Services
+              {tr('Services')}
             </h3>
             <ul className="mt-3.5 space-y-2 text-xs">
               {DETAILED_SERVICE_CATALOG.slice(0, 6).map((service) => (
@@ -144,7 +145,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="col-span-2 md:col-span-3">
             <h3 className="font-sans text-[11px] font-semibold tracking-[0.16em] text-[#E8C97E] uppercase">
-              Contact Info
+              {tr('Contact Info')}
             </h3>
             <ul className="mt-3.5 space-y-2.5 text-xs">
               {BRANCH_LOCATIONS.map((branch) => (
@@ -179,11 +180,11 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="col-span-2 md:col-span-2">
             <h3 className="font-sans text-[11px] font-semibold tracking-[0.16em] text-[#E8C97E] uppercase">
-              Concierge
+              {tr('Concierge')}
             </h3>
             <ul className="mt-3.5 space-y-2 text-xs">
               <li>
-                <span className="block text-[#9A9082]">Call</span>
+                <span className="block text-[#9A9082]">{tr('Call')}</span>
                 <a
                   href={CONTACT.phoneHref}
                   className="tabular-nums text-[#FAF6EE] hover:text-[#E8C97E]"

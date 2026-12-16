@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
 import { BRANCH_LOCATIONS } from '../../data/brand';
 import { LuxuryButton } from '../brand/LuxuryButton';
+import { getLang, tr } from '../../lib/i18n';
 
 interface AccountDrawerModalProps {
   open: boolean;
@@ -15,7 +16,7 @@ type MemberTab = 'profile' | 'history';
 
 function formatReservationDate(iso: string): string {
   try {
-    return new Date(iso).toLocaleDateString('en-PH', {
+    return new Date(iso).toLocaleDateString(getLang() === 'fr' ? 'fr-FR' : 'en-PH', {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
@@ -102,7 +103,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
     setError('');
 
     if (password !== confirmPassword) {
-      setError('Passwords do not match.');
+      setError(tr('Passwords do not match.'));
       return;
     }
 
@@ -123,7 +124,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
       setConfirmPassword('');
       setMemberTab('profile');
       if (result.needsEmailConfirmation) {
-        setNotice(`Check ${email.trim()} for a confirmation link, then sign in here.`);
+        setNotice(tr('Check {0} for a confirmation link, then sign in here.', email.trim()));
         setAuthTab('signin');
       }
     } finally {
@@ -186,16 +187,16 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
         <div className="flex items-start justify-between gap-4 border-b border-[#FAF6EE]/10 pb-4">
           <div>
             <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
-              {currentUser ? 'AFROPINAS Client Member' : 'Client Access'}
+              {currentUser ? tr('AFROPINAS Client Member') : tr('Client Access')}
             </p>
             <h2 id="account-modal-title" className="mt-1 font-display text-2xl text-[#FFFFFF]">
-              {currentUser ? `Welcome, ${currentUser.fullName}` : 'Your AFROPINAS Account'}
+              {currentUser ? tr('Welcome, {0}', currentUser.fullName) : tr('Your AFROPINAS Account')}
             </h2>
           </div>
 
           <button
             type="button"
-            aria-label="Close account dialog"
+            aria-label={tr('Close account dialog')}
             onClick={resetAndClose}
             className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
           >
@@ -225,7 +226,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                   className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-[#D4AA56]/45 bg-[#14100B] px-3 text-[11px] font-medium tracking-[0.12em] text-[#E8C97E] uppercase transition-colors hover:border-[#E8C97E] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                  Bag ({cartCount})
+                  {tr('Bag ({0})', cartCount)}
                 </button>
                 <button
                   type="button"
@@ -233,12 +234,12 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                   className="inline-flex h-9 items-center gap-1.5 rounded-[2px] border border-[#FAF6EE]/15 px-3 text-[11px] font-medium tracking-[0.12em] text-[#D0C8BC] uppercase transition-colors hover:border-[#E8C97E] hover:text-[#FFFFFF] cursor-pointer"
                 >
                   <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
-                  Sign Out
+                  {tr('Sign Out')}
                 </button>
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Account sections">
+            <div className="grid grid-cols-2 gap-2" role="tablist" aria-label={tr('Account sections')}>
               <button
                 type="button"
                 role="tab"
@@ -254,7 +255,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 }`}
               >
                 <User className="h-3.5 w-3.5" aria-hidden="true" />
-                My Profile
+                {tr('My Profile')}
               </button>
               <button
                 type="button"
@@ -271,7 +272,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 }`}
               >
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                History ({reservations.length})
+                {tr('History ({0})', reservations.length)}
               </button>
             </div>
 
@@ -282,7 +283,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     htmlFor="profile-name"
                     className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                   >
-                    Full Name
+                    {tr('Full Name')}
                   </label>
                   <input
                     id="profile-name"
@@ -301,7 +302,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     htmlFor="profile-phone"
                     className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                   >
-                    Phone / WhatsApp
+                    {tr('Phone / WhatsApp')}
                   </label>
                   <input
                     id="profile-phone"
@@ -317,7 +318,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
 
                 <div>
                   <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
-                    Preferred Studio
+                    {tr('Preferred Studio')}
                   </label>
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {BRANCH_LOCATIONS.map((branch) => {
@@ -355,13 +356,13 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 {profileSaved ? (
                   <p className="flex items-center gap-1.5 text-xs text-[#E8C97E]">
                     <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Profile preferences saved.
+                    {tr('Profile preferences saved.')}
                   </p>
                 ) : null}
 
                 <div className="flex justify-end pt-2">
                   <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
-                    {submitting ? 'Saving...' : 'Save Changes'}
+                    {submitting ? tr('Saving...') : tr('Save Changes')}
                   </LuxuryButton>
                 </div>
               </form>
@@ -370,9 +371,9 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 {reservations.length === 0 ? (
                   <div className="rounded-[2px] border border-[#FAF6EE]/12 bg-[#050403] px-5 py-8 text-center">
                     <Clock className="mx-auto h-7 w-7 text-[#D4AA56]/75" aria-hidden="true" />
-                    <p className="mt-3 text-sm text-[#FFFFFF]">No saved requests yet</p>
+                    <p className="mt-3 text-sm text-[#FFFFFF]">{tr('No saved requests yet')}</p>
                     <p className="mt-1 text-xs text-[#9A9082]">
-                      Your studio bookings and reserved beauty bags will appear here automatically.
+                      {tr('Your studio bookings and reserved beauty bags will appear here automatically.')}
                     </p>
                   </div>
                 ) : (
@@ -385,10 +386,10 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                         <div className="flex items-center justify-between gap-2">
                           <span className="text-[10px] font-semibold tracking-[0.18em] text-[#D4AA56] uppercase">
                             {entry.type === 'bag'
-                              ? 'Beauty Bag Reservation'
+                              ? tr('Beauty Bag Reservation')
                               : entry.type === 'product'
-                                ? 'Product Inquiry'
-                                : 'Studio Appointment'}
+                                ? tr('Product Inquiry')
+                                : tr('Studio Appointment')}
                           </span>
                           <span className="text-[11px] text-[#9A9082] tabular-nums">
                             {formatReservationDate(entry.createdAt)}
@@ -407,7 +408,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
           </div>
         ) : (
           <div className="mt-5 space-y-5">
-            <div className="grid grid-cols-2 gap-2" role="tablist" aria-label="Account mode">
+            <div className="grid grid-cols-2 gap-2" role="tablist" aria-label={tr('Account mode')}>
               <button
                 type="button"
                 role="tab"
@@ -423,7 +424,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 }`}
               >
                 <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                Create Account
+                {tr('Create Account')}
               </button>
               <button
                 type="button"
@@ -440,7 +441,7 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                 }`}
               >
                 <User className="h-3.5 w-3.5" aria-hidden="true" />
-                Sign In
+                {tr('Sign In')}
               </button>
             </div>
 
@@ -452,14 +453,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       htmlFor="register-name"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Full Name
+                      {tr('Full Name')}
                     </label>
                     <input
                       id="register-name"
                       type="text"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="Your full name"
+                      placeholder={tr('Your full name')}
                       className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
@@ -469,14 +470,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       htmlFor="register-phone"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Phone / WhatsApp
+                      {tr('Phone / WhatsApp')}
                     </label>
                     <input
                       id="register-phone"
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+63 9XX XXX XXXX"
+                      placeholder={tr('+63 9XX XXX XXXX')}
                       className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
@@ -487,21 +488,21 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     htmlFor="register-email"
                     className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                   >
-                    Email Address
+                    {tr('Email Address')}
                   </label>
                   <input
                     id="register-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder={tr('you@example.com')}
                     className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
-                    Preferred Studio
+                    {tr('Preferred Studio')}
                   </label>
                   <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {BRANCH_LOCATIONS.map((branch) => {
@@ -533,14 +534,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       htmlFor="register-password"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Password
+                      {tr('Password')}
                     </label>
                     <input
                       id="register-password"
                       type="password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      placeholder="Min. 6 characters"
+                      placeholder={tr('Min. 6 characters')}
                       className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
@@ -550,14 +551,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                       htmlFor="register-confirm"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Confirm Password
+                      {tr('Confirm Password')}
                     </label>
                     <input
                       id="register-confirm"
                       type="password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
-                      placeholder="Repeat password"
+                      placeholder={tr('Repeat password')}
                       className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
@@ -571,10 +572,10 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
 
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
-                    Cancel
+                    {tr('Cancel')}
                   </LuxuryButton>
                   <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
-                    {submitting ? 'Creating Account...' : 'Create Account'}
+                    {submitting ? tr('Creating Account...') : tr('Create Account')}
                   </LuxuryButton>
                 </div>
               </form>
@@ -591,14 +592,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     htmlFor="signin-email"
                     className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                   >
-                    Email Address
+                    {tr('Email Address')}
                   </label>
                   <input
                     id="signin-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@example.com"
+                    placeholder={tr('you@example.com')}
                     className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
@@ -608,14 +609,14 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
                     htmlFor="signin-password"
                     className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                   >
-                    Password
+                    {tr('Password')}
                   </label>
                   <input
                     id="signin-password"
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
+                    placeholder={tr('Enter your password')}
                     className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   />
                 </div>
@@ -628,17 +629,17 @@ export function AccountDrawerModal({ open, onClose, onOpenCart }: AccountDrawerM
 
                 <div className="flex items-center justify-end gap-3 pt-2">
                   <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
-                    Cancel
+                    {tr('Cancel')}
                   </LuxuryButton>
                   <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
-                    {submitting ? 'Signing In...' : 'Sign In'}
+                    {submitting ? tr('Signing In...') : tr('Sign In')}
                   </LuxuryButton>
                 </div>
               </form>
             )}
 
             <p className="border-t border-[#FAF6EE]/10 pt-3 text-center text-[11px] text-[#9A9082]">
-              Sign in on any device to find your profile, beauty bag, and reservation history.
+              {tr('Sign in on any device to find your profile, beauty bag, and reservation history.')}
             </p>
           </div>
         )}

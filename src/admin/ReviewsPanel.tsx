@@ -2,6 +2,7 @@ import { Eye, EyeOff, Star, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { deleteInboxRow, errorText, listReviews, setInboxStatus, type ReviewRow } from './api';
 import { Button, Loading, Notice, PanelHeader } from './ui';
+import { adminLocale, L } from './i18n';
 
 export const REVIEW_STATUS: Record<ReviewRow['status'], string> = {
   pending: 'À valider',
@@ -62,7 +63,7 @@ export function ReviewsPanel({ onNewCount }: { onNewCount: (count: number) => vo
         error ? null : <Loading />
       ) : reviews.length === 0 ? (
         <p className="rounded-xl border border-dashed border-[#C9962E]/60 px-5 py-10 text-center text-sm text-[#5E4A22]">
-          Aucun avis reçu pour le moment.
+          {L('Aucun avis reçu pour le moment.')}
         </p>
       ) : (
         <ul className="space-y-3">
@@ -78,14 +79,14 @@ export function ReviewsPanel({ onNewCount }: { onNewCount: (count: number) => vo
                   <p className="text-lg font-semibold break-words text-[#2B1D06]">{review.author}</p>
                   <p className="text-xs text-[#7A6332]">
                     {review.service ? `${review.service} · ` : ''}
-                    {new Date(review.created_at).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}
+                    {new Date(review.created_at).toLocaleString(adminLocale(), { dateStyle: 'long', timeStyle: 'short' })}
                   </p>
                 </div>
                 <span className="rounded-full bg-[#F7DF9C] px-3 py-1 text-xs font-semibold text-[#5C3B00]">
-                  {REVIEW_STATUS[review.status]}
+                  {L(REVIEW_STATUS[review.status])}
                 </span>
               </div>
-              <p className="mt-3 flex gap-1" role="img" aria-label={`Note : ${review.rating} sur 5`}>
+              <p className="mt-3 flex gap-1" role="img" aria-label={L('Note : {0} sur 5', review.rating)}>
                 {[1, 2, 3, 4, 5].map((value) => (
                   <Star
                     key={value}
@@ -99,20 +100,20 @@ export function ReviewsPanel({ onNewCount }: { onNewCount: (count: number) => vo
                 {review.status !== 'published' ? (
                   <Button tone="primary" disabled={busy} onClick={() => void setStatus(review, 'published')}>
                     <Eye className="h-5 w-5" aria-hidden="true" />
-                    Publier
+                    {L('Publier')}
                   </Button>
                 ) : null}
                 {review.status !== 'hidden' ? (
                   <Button disabled={busy} onClick={() => void setStatus(review, 'hidden')}>
                     <EyeOff className="h-5 w-5" aria-hidden="true" />
-                    {review.status === 'pending' ? 'Ne pas publier' : 'Masquer'}
+                    {review.status === 'pending' ? L('Ne pas publier') : L('Masquer')}
                   </Button>
                 ) : null}
                 <Button
                   tone="danger"
                   disabled={busy}
                   onClick={() => {
-                    if (!window.confirm(`Supprimer définitivement l’avis de ${review.author} ?`)) return;
+                    if (!window.confirm(L('Supprimer définitivement l’avis de {0} ?', review.author))) return;
                     void change(
                       () => deleteInboxRow('reviews', review.id),
                       (list) => list.filter((item) => item.id !== review.id),
@@ -120,7 +121,7 @@ export function ReviewsPanel({ onNewCount }: { onNewCount: (count: number) => vo
                   }}
                 >
                   <Trash2 className="h-5 w-5" aria-hidden="true" />
-                  Supprimer
+                  {L('Supprimer')}
                 </Button>
               </div>
             </li>

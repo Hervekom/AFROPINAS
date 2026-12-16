@@ -5,6 +5,7 @@ import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { GALLERY_ITEMS, getServiceTitle, type GalleryItem } from '../data/brand';
 import { t } from '../data/siteTexts';
+import { tr } from '../lib/i18n';
 
 interface GalleryPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
@@ -125,7 +126,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3 sm:px-6 lg:px-8 lg:py-4">
             <div
               role="tablist"
-              aria-label="Filter gallery categories"
+              aria-label={tr('Filter gallery categories')}
               className="flex items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-0 lg:flex-wrap"
             >
               {categories.map((category) => {
@@ -143,7 +144,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
                         : 'border-[#D4AA56]/35 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
                     }`}
                   >
-                    {category}
+                    {category === 'All' ? tr('All') : category}
                   </button>
                 );
               })}
@@ -156,7 +157,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
       </div>
 
       {/* Gallery Grid */}
-      <section aria-label="AFROPINAS photo gallery" className="bg-[#050403] py-4 sm:py-10 lg:py-16">
+      <section aria-label={tr('AFROPINAS photo gallery')} className="bg-[#050403] py-4 sm:py-10 lg:py-16">
         <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
           {/* Mosaic: two columns on phones, more on wider screens. Titles are in the lightbox. */}
           <div className="columns-2 gap-2 sm:columns-3 sm:gap-3 lg:columns-4 lg:gap-4">
@@ -218,7 +219,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
 
               <button
                 type="button"
-                aria-label="Close lightbox"
+                aria-label={tr('Close lightbox')}
                 onClick={closeLightbox}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
               >
@@ -240,7 +241,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
                 <>
                   <button
                     type="button"
-                    aria-label="Previous image"
+                    aria-label={tr('Previous image')}
                     onClick={showPrev}
                     className="absolute left-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AA56]/45 bg-[#050403]/90 text-[#FAF6EE] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] sm:left-3 sm:h-11 sm:w-11 cursor-pointer"
                   >
@@ -248,7 +249,7 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
                   </button>
                   <button
                     type="button"
-                    aria-label="Next image"
+                    aria-label={tr('Next image')}
                     onClick={showNext}
                     className="absolute right-2 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#D4AA56]/45 bg-[#050403]/90 text-[#FAF6EE] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] sm:right-3 sm:h-11 sm:w-11 cursor-pointer"
                   >
