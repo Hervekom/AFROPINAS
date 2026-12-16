@@ -1,5 +1,5 @@
 import { Calendar, Check, ChevronDown, Clock, MessageCircle } from 'lucide-react';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { DETAILED_SERVICE_CATALOG, getServiceGroup, type DetailedServiceItem } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
@@ -46,9 +46,15 @@ export function ServicePriceLine({
 function CompactServiceCard({
   service,
   onBook,
+  heading,
+  choices,
 }: {
   service: (typeof DETAILED_SERVICE_CATALOG)[number];
   onBook: () => void;
+  /** Title shown in place of the service title, such as a group name. */
+  heading?: string;
+  /** Shown under the title, such as the choices of a group. */
+  choices?: ReactNode;
 }) {
   return (
     <div className="flex h-full flex-col">
@@ -67,7 +73,8 @@ function CompactServiceCard({
               {service.category}
               {service.branchNote ? <span className="text-[#9A9082]"> · {service.branchNote}</span> : null}
             </p>
-            <h2 className="mt-0.5 font-display text-[22px] leading-tight text-[#FFFFFF] lg:text-[26px]">{service.title}</h2>
+            <h2 className="mt-0.5 font-display text-[22px] leading-tight text-[#FFFFFF] lg:text-[26px]">{heading ?? service.title}</h2>
+            {choices}
           </div>
           <div className="mt-2 flex items-center justify-between gap-2">
             <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
@@ -113,35 +120,38 @@ function GroupServiceCard({
 }) {
   const [selectedId, setSelectedId] = useState(services[0].id);
   const selected = services.find((item) => item.id === selectedId) ?? services[0];
-  return (
-    <div className="flex h-full flex-col">
-      <div className="border-b border-[#D4AA56]/20 px-4 pt-3.5 pb-3">
-        <p className="text-[11px] font-medium text-[#D4AA56]">{selected.category}</p>
-        <h2 className="mt-0.5 font-display text-[24px] leading-tight text-[#FFFFFF] lg:text-[28px]">{selected.group}</h2>
-        <div role="tablist" aria-label={selected.group} className="mt-2.5 flex flex-wrap gap-2">
-          {services.map((item) => {
-            const active = item.id === selected.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setSelectedId(item.id)}
-                className={`min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold transition-colors ${
-                  active
-                    ? 'border-[#E8C97E] bg-[#E8C97E] text-[#1A1206]'
-                    : 'border-[#D4AA56]/40 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
-                }`}
-              >
-                {item.variantLabel || item.title}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-      <CompactServiceCard key={selected.id} service={selected} onBook={() => onBook(selected)} />
+  const choices = (
+    <div
+      role="tablist"
+      aria-label={selected.group}
+      className="mt-2 inline-flex max-w-full rounded-full border border-[#D4AA56]/40 bg-[#050403] p-0.5"
+    >
+      {services.map((item) => {
+        const active = item.id === selected.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={active}
+            onClick={() => setSelectedId(item.id)}
+            className={`min-h-9 cursor-pointer rounded-full px-3 text-[11px] font-semibold whitespace-nowrap transition-colors lg:px-3.5 lg:text-xs ${
+              active ? 'bg-[#E8C97E] text-[#1A1206]' : 'text-[#D0C8BC] hover:text-[#FFFFFF]'
+            }`}
+          >
+            {item.variantLabel || item.title}
+          </button>
+        );
+      })}
     </div>
+  );
+  return (
+    <CompactServiceCard
+      service={selected}
+      heading={selected.group}
+      choices={choices}
+      onBook={() => onBook(selected)}
+    />
   );
 }
 

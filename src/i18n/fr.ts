@@ -29,6 +29,7 @@ export const FR_UI: Record<string, string> = {
   "Closed · opens {0} {1}": "Fermé · ouvre {0} à {1}",
   "Closed": "Fermé",
   "Close": "Fermer",
+  "Choose your hair type": "Choisissez votre type de cheveux",
   "AFROPINAS luxury black-and-gold salon interior": "Intérieur noir et or du salon de luxe AFROPINAS",
   "The AFROPINAS team in the Pasig salon": "L’équipe AFROPINAS dans le salon de Pasig",
   "AFROPINAS videos": "Vidéos AFROPINAS",
