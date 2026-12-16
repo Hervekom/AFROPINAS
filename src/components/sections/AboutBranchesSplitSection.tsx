@@ -20,17 +20,14 @@ export function AboutBranchesSplitSection({
         <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-2">
           {/* Left Card: About Us with Vivid Right Salon Interior Photo */}
           <article className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[2px] border border-[#D4AA56]/40 bg-[#080605] p-6 sm:min-h-[340px] sm:p-9">
+            {/* Full photo on top, so that everyone in a team picture stays visible. */}
             <img
-                  loading="lazy"
-                  decoding="async"
+              loading="lazy"
+              decoding="async"
               src={t('image.about')}
               alt={tr('The AFROPINAS team in the Pasig salon')}
               referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-[60%_40%]"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080605] from-40% via-[#080605]/80 via-62% to-[#080605]/20 sm:from-36% sm:via-[#080605]/70 sm:via-50% sm:to-transparent sm:to-70%"
+              className="-mx-6 -mt-6 mb-6 aspect-[4/3] w-[calc(100%+3rem)] max-w-none bg-[#120E0A] object-cover object-center sm:-mx-9 sm:-mt-9 sm:mb-8 sm:w-[calc(100%+4.5rem)]"
             />
 
             <div className="relative z-10 max-w-xs">
