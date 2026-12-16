@@ -103,6 +103,8 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'booking.product.eyebrow': 'Réservation de produits',
   'booking.product.title': 'Réservez vos produits AFROPINAS',
   'booking.times': 'Matin\nAprès-midi\nSoir',
+  'booking.home.label': 'Service à domicile',
+  'booking.home.note': 'Notre équipe se déplace chez vous, dans votre condo ou à votre hôtel. Nous vous appelons pour confirmer les détails avant le rendez-vous.',
 
   'map.eyebrow': 'Nous trouver',
   'map.title': 'Venir dans nos studios',

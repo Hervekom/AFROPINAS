@@ -11,6 +11,7 @@ import {
 } from './api';
 import { Button, INPUT_CLASS, Loading, Notice, PanelHeader } from './ui';
 import { adminLocale, L } from './i18n';
+import { HOME_SERVICE_TAG } from '../lib/booking';
 
 type InboxTable = 'reservations' | 'contact_messages';
 
@@ -52,6 +53,10 @@ function fromReservation(row: ReservationRow): Entry {
         year: 'numeric',
       })
     : '';
+  const notes = row.notes ?? '';
+  const atHome = notes.startsWith(HOME_SERVICE_TAG);
+  const [address = '', ...rest] = atHome ? notes.slice(HOME_SERVICE_TAG.length).split('\n') : [];
+  const note = atHome ? rest.join('\n').trim() : notes;
   return {
     id: row.id,
     createdAt: row.created_at,
@@ -59,11 +64,12 @@ function fromReservation(row: ReservationRow): Entry {
     name: row.customer_name,
     phone: row.phone,
     branchId: row.branch_id,
-    heading: L(TYPE_LABELS[row.type]),
+    heading: atHome ? L('Rendez-vous à domicile') : L(TYPE_LABELS[row.type]),
     body: row.summary,
     details: [
       day ? L('Date souhaitée : {0}', `${day}${row.time_window ? `, ${row.time_window}` : ''}`) : '',
-      row.notes ? L('Note : {0}', row.notes) : '',
+      atHome ? L('Adresse : {0}', address.trim()) : '',
+      note ? L('Note : {0}', note) : '',
     ].filter(Boolean),
   };
 }

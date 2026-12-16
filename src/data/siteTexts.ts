@@ -197,6 +197,9 @@ export const SITE_TEXT_GROUPS = [
       { key: 'booking.product.eyebrow', label: 'Produit, petit titre', value: 'Beauty Product Reservation', max: 40 },
       { key: 'booking.product.title', label: 'Produit, titre', value: 'Reserve AFROPINAS Beauty Products', max: 60 },
       { key: 'booking.times', label: 'Créneaux proposés', kind: 'lines', hint: 'Un créneau par ligne.', value: 'Morning\nAfternoon\nEvening' },
+      { key: 'booking.home.label', label: 'Service à domicile, nom du choix', value: 'Home Service', max: 30, hint: 'Laisser vide pour ne plus proposer le service à domicile.' },
+      { key: 'booking.home.note', label: 'Service à domicile, explication', kind: 'long', value: 'Our team comes to your home, condo or hotel. We will call you to confirm the details before your appointment.', max: 200 },
+      { key: 'booking.home.areas', label: 'Service à domicile, zones desservies', kind: 'lines', value: '', hint: 'Une ville ou un quartier par ligne. Laisser vide pour ne rien afficher.' },
     ],
   },
   {
