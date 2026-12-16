@@ -17,7 +17,7 @@ import {
   FieldShell,
   ImageField,
   INPUT_CLASS,
-  Loading, Notice, PanelHeader, SaveBar, Segmented, SelectField, TextField } from './ui';
+  Loading, Notice, PanelHeader, SaveBar, Segmented, SelectField, TextField, VideoField } from './ui';
 import { L } from './i18n';
 
 interface PanelProps {
@@ -468,6 +468,15 @@ function ItemForm({
       case 'image':
         return (
           <ImageField
+            {...common}
+            value={String(value ?? '')}
+            onChange={onChange}
+            onBusyChange={(busy) => setUploads((count) => count + (busy ? 1 : -1))}
+          />
+        );
+      case 'video':
+        return (
+          <VideoField
             {...common}
             value={String(value ?? '')}
             onChange={onChange}

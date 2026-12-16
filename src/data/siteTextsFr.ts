@@ -35,6 +35,8 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'about.subtitle': 'Barbier · Mode · Bien-être · Studio',
   'about.text':
     'Né aux Philippines, AFROPINAS relie la culture de la beauté africaine et le savoir-faire des salons philippins modernes : soins capillaires, tresses protectrices, barbier, ongles, maquillage, rituels bien-être et photographie en studio, sous un même toit.',
+  'home.videos.eyebrow': 'Au studio',
+  'home.videos.title': 'Dans les coulisses',
   'team.eyebrow': 'Les artistes',
   'team.title': 'L’équipe AFROPINAS',
   'team.text': 'Les coiffeurs, barbiers et artistes qui prendront soin de vous à Pasig et Taguig.',
@@ -101,6 +103,8 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'booking.product.eyebrow': 'Réservation de produits',
   'booking.product.title': 'Réservez vos produits AFROPINAS',
   'booking.times': 'Matin\nAprès-midi\nSoir',
+  'booking.home.label': 'Service à domicile',
+  'booking.home.note': 'Notre équipe se déplace chez vous, dans votre condo ou à votre hôtel. Nous vous appelons pour confirmer les détails avant le rendez-vous.',
 
   'map.eyebrow': 'Nous trouver',
   'map.title': 'Venir dans nos studios',

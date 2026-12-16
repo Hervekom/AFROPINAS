@@ -1,6 +1,6 @@
-import { Camera, ImagePlus, Loader2, type LucideIcon } from 'lucide-react';
+import { Camera, Film, ImagePlus, Loader2, type LucideIcon } from 'lucide-react';
 import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
-import { errorText, uploadImage } from './api';
+import { errorText, uploadImage, uploadVideo } from './api';
 import { L } from './i18n';
 
 /** Texts given to these components are translated here, so that callers can pass the French text. */
@@ -213,6 +213,7 @@ function PhotoButton({
   icon: Icon,
   busy,
   fromCamera = false,
+  accept,
   onFile,
   children,
 }: {
@@ -220,6 +221,7 @@ function PhotoButton({
   icon: LucideIcon;
   busy: boolean;
   fromCamera?: boolean;
+  accept?: string;
   onFile: (file: File | undefined) => Promise<void>;
   children: ReactNode;
 }) {
@@ -239,7 +241,7 @@ function PhotoButton({
       <input
         id={id}
         type="file"
-        accept={fromCamera ? 'image/*' : 'image/jpeg,image/png,image/webp'}
+        accept={accept ?? (fromCamera ? 'image/*' : 'image/jpeg,image/png,image/webp')}
         capture={fromCamera ? 'environment' : undefined}
         disabled={busy}
         className="sr-only"
@@ -310,6 +312,74 @@ export function ImageField({
               {L('Prendre une photo')}
             </PhotoButton>
           </div>
+          {value && !required ? <Button onClick={() => onChange('')}>Retirer</Button> : null}
+        </div>
+      </div>
+      {error ? (
+        <p role="alert" className="mt-2 text-sm text-[#B3261E]">
+          {L(error)}
+        </p>
+      ) : null}
+    </FieldShell>
+  );
+}
+
+export function VideoField({
+  label,
+  hint,
+  required,
+  value,
+  onChange,
+  onBusyChange,
+}: {
+  label: string;
+  hint?: string;
+  required?: boolean;
+  value: string;
+  onChange: (value: string) => void;
+  onBusyChange: (busy: boolean) => void;
+}) {
+  const id = useId();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleFile = async (file: File | undefined) => {
+    if (!file) return;
+    setError('');
+    setBusy(true);
+    onBusyChange(true);
+    try {
+      onChange(await uploadVideo(file));
+    } catch (uploadError) {
+      setError(errorText(uploadError));
+    } finally {
+      setBusy(false);
+      onBusyChange(false);
+    }
+  };
+
+  return (
+    <FieldShell label={label} hint={hint} required={required} htmlFor={id}>
+      <div className="flex flex-wrap items-center gap-4">
+        {value ? (
+          <video
+            src={value}
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            className="h-40 w-24 rounded-xl border border-[#C9962E]/45 bg-[#2B1D06] object-cover"
+          />
+        ) : (
+          <div className="flex h-40 w-24 items-center justify-center rounded-xl border border-dashed border-[#C9962E]/60 p-2 text-center text-xs text-[#7A6332]">
+            {L('Aucune vidéo')}
+          </div>
+        )}
+        <div className="flex flex-wrap gap-2">
+          <PhotoButton id={id} icon={Film} busy={busy} accept="video/mp4,video/webm,video/quicktime" onFile={handleFile}>
+            {value ? L('Changer la vidéo') : L('Choisir une vidéo')}
+          </PhotoButton>
           {value && !required ? <Button onClick={() => onChange('')}>Retirer</Button> : null}
         </div>
       </div>

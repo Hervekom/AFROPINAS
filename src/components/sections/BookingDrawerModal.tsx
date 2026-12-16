@@ -1,10 +1,11 @@
-import { CheckCircle2, X } from 'lucide-react';
+import { CheckCircle2, Home, Store, X } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../../data/brand';
 import { CONTACT, t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { tr } from '../../lib/i18n';
+import { HOME_SERVICE_TAG } from '../../lib/booking';
 
 export type InquiryMode = 'appointment' | 'product';
 
@@ -45,6 +46,8 @@ export function BookingDrawerModal({
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [atHome, setAtHome] = useState(false);
+  const [address, setAddress] = useState('');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -95,6 +98,11 @@ export function BookingDrawerModal({
     BRANCH_LOCATIONS.find((branch) => branch.id === branchId) ?? BRANCH_LOCATIONS[0];
   const isProductMode = mode === 'product';
   const subjectLabel = isProductMode ? productName : service;
+  const homeLabel = t('booking.home.label');
+  const homeNote = t('booking.home.note');
+  const homeAreas = tLines('booking.home.areas');
+  const homeService = !isProductMode && atHome && homeLabel !== '';
+  const cleanAddress = address.trim();
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -120,6 +128,11 @@ export function BookingDrawerModal({
         setError(tr('Preferred appointment date cannot be in the past.'));
         return;
       }
+      if (homeService && cleanAddress.length < 8) {
+        setError(tr('Please enter the full address where our team should come.'));
+        document.getElementById('concierge-address')?.focus();
+        return;
+      }
     }
 
     setError('');
@@ -130,10 +143,12 @@ export function BookingDrawerModal({
       branchName: selectedBranch.name,
       summary: isProductMode
         ? productName
-        : `${service} · ${preferredDate}${timeWindow ? ` (${timeWindow})` : ''}`,
+        : `${service} · ${preferredDate}${timeWindow ? ` (${timeWindow})` : ''}${homeService ? ` · ${homeLabel}` : ''}`,
       customerName: cleanName,
       phone: cleanPhone,
-      notes: notes.trim(),
+      notes: homeService
+        ? `${HOME_SERVICE_TAG}${cleanAddress}${notes.trim() ? `\n${notes.trim()}` : ''}`
+        : notes.trim(),
       preferredDate: isProductMode ? undefined : preferredDate,
       timeWindow: isProductMode ? undefined : timeWindow || undefined,
     }).catch(() => false);
@@ -146,7 +161,9 @@ export function BookingDrawerModal({
   const notesPart = notes.trim() ? tr(', Notes: {0}', notes.trim()) : '';
   const whatsappSummary = isProductMode
     ? tr('Hello AFROPINAS, I would like to reserve "{0}" for pickup at {1}. Name: {2}, Contact: {3}', productName, selectedBranch.name, guestName.trim(), phone.trim()) + notesPart
-    : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', service, selectedBranch.name, preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
+    : homeService
+      ? tr('Hello AFROPINAS, I would like to book {0} as a home service on {1} ({2}). Address: {3}. Name: {4}, Contact: {5}', service, preferredDate, timeWindow, cleanAddress, guestName.trim(), phone.trim()) + notesPart
+      : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', service, selectedBranch.name, preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
 
   return (
     <div
@@ -187,13 +204,24 @@ export function BookingDrawerModal({
             <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
               {isProductMode
                 ? tr(saved ? 'Reservation Request Received for {0}' : 'Reservation Request Ready for {0}', selectedBranch.city)
-                : tr(saved ? 'Appointment Request Received for {0}' : 'Appointment Request Ready for {0}', selectedBranch.city)}
+                : homeService
+                  ? tr(saved ? 'Home Service Request Received' : 'Home Service Request Ready')
+                  : tr(saved ? 'Appointment Request Received for {0}' : 'Appointment Request Ready for {0}', selectedBranch.city)}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#D0C8BC]">
               {tr('Thank you, {0}.', guestName.trim())}{' '}
               {saved ? tr('We have received your request for') : tr('To complete your request for')}{' '}
-              <span className="text-[#FFFFFF]">{subjectLabel}</span> {tr('at')}{' '}
-              <span className="text-[#FFFFFF]">{selectedBranch.name}</span>
+              <span className="text-[#FFFFFF]">{subjectLabel}</span>{' '}
+              {homeService ? (
+                <>
+                  {tr('at your address,')}{' '}
+                  <span className="text-[#FFFFFF]">{cleanAddress}</span>
+                </>
+              ) : (
+                <>
+                  {tr('at')} <span className="text-[#FFFFFF]">{selectedBranch.name}</span>
+                </>
+              )}
               {!isProductMode ? (
                 <>
                   {' '}
@@ -223,9 +251,72 @@ export function BookingDrawerModal({
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+            {!isProductMode && homeLabel ? (
+              <div>
+                <p className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
+                  {tr('Where?')}
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-2" role="radiogroup" aria-label={tr('Where?')}>
+                  {[
+                    { home: false, label: tr('At the studio'), Icon: Store },
+                    { home: true, label: homeLabel, Icon: Home },
+                  ].map(({ home, label, Icon }) => {
+                    const active = atHome === home;
+                    return (
+                      <button
+                        key={String(home)}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setAtHome(home)}
+                        className={`flex min-h-11 items-center gap-2 rounded-[2px] border px-3.5 py-2.5 text-left text-xs font-semibold tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                          active
+                            ? 'border-[#D4AA56] bg-[#14100B] text-[#FFFFFF]'
+                            : 'border-[#FAF6EE]/15 bg-[#050403] text-[#D0C8BC] hover:border-[#D4AA56]/45'
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                        <span>{label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                {homeService ? (
+                  <div className="mt-3 space-y-3">
+                    {homeNote ? (
+                      <p className="text-xs leading-relaxed text-[#D0C8BC]">{homeNote}</p>
+                    ) : null}
+                    {homeAreas.length ? (
+                      <p className="text-xs leading-relaxed text-[#D0C8BC]">
+                        <span className="text-[#E8C97E]">{tr('Areas covered:')}</span>{' '}
+                        {homeAreas.join(' · ')}
+                      </p>
+                    ) : null}
+                    <div>
+                      <label
+                        htmlFor="concierge-address"
+                        className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                      >
+                        {tr('Home Address')}
+                      </label>
+                      <textarea
+                        id="concierge-address"
+                        rows={2}
+                        value={address}
+                        onChange={(e) => setAddress(e.target.value)}
+                        autoComplete="street-address"
+                        placeholder={tr('House / unit no., street, barangay, city')}
+                        className="mt-2 w-full resize-none rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
+
             <div>
               <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
-                {isProductMode ? tr('Pickup Branch') : tr('Preferred Studio')}
+                {isProductMode ? tr('Pickup Branch') : homeService ? tr('Team From') : tr('Preferred Studio')}
               </label>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {BRANCH_LOCATIONS.map((branch) => {

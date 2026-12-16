@@ -24,9 +24,9 @@ export function AboutBranchesSplitSection({
                   loading="lazy"
                   decoding="async"
               src={t('image.about')}
-              alt={tr('AFROPINAS luxury black-and-gold salon interior')}
+              alt={tr('The AFROPINAS team in the Pasig salon')}
               referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-center"
+              className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-contain object-bottom sm:object-cover sm:object-right"
             />
             <div
               aria-hidden="true"

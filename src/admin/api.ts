@@ -275,6 +275,24 @@ export async function uploadImage(file: File): Promise<string> {
   return bucket.getPublicUrl(path).data.publicUrl;
 }
 
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024;
+const VIDEO_TYPES: Record<string, string> = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
+
+/** Sends a video as it is: browsers cannot shrink videos the way they shrink photos. */
+export async function uploadVideo(file: File): Promise<string> {
+  const extension = VIDEO_TYPES[file.type];
+  if (!extension) throw new Error('Cette vidéo ne peut pas être lue. Choisissez un fichier MP4, WebM ou MOV.');
+  if (file.size > MAX_VIDEO_BYTES) throw new Error('Cette vidéo dépasse 50 Mo. Choisissez une vidéo plus courte.');
+  const path = `${crypto.randomUUID()}.${extension}`;
+  const bucket = db().storage.from(MEDIA_BUCKET);
+  const { error } = await bucket.upload(path, file, { contentType: file.type, cacheControl: '31536000' });
+  if (error) {
+    console.error('Video upload failed:', error.message);
+    throw new Error('L’envoi de la vidéo a échoué. Avez-vous exécuté le script SQL des vidéos ? Réessayez.');
+  }
+  return bucket.getPublicUrl(path).data.publicUrl;
+}
+
 export function errorText(error: unknown): string {
   return L(error instanceof Error ? error.message : 'Une erreur est survenue. Réessayez.');
 }

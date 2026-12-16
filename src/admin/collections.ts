@@ -6,6 +6,7 @@ export type FieldKind =
   | 'long'
   | 'lines'
   | 'image'
+  | 'video'
   | 'toggle'
   | 'category'
   | 'icon'
@@ -216,6 +217,31 @@ COLLECTION_CONFIGS.push({
     { name: 'photoSrc', label: 'Portrait', kind: 'image', required: true, hint: 'De préférence en hauteur, même fond pour tout le monde.' },
     { name: 'branchId', label: 'Salon', kind: 'branch' },
     { name: 'bio', label: 'Petite présentation', kind: 'long', max: 300 },
+  ],
+});
+
+COLLECTION_CONFIGS.push({
+  name: 'videos',
+  label: 'Vidéos',
+  addLabel: 'Ajouter une vidéo',
+  intro: 'Les courtes vidéos de la section « Behind the Scenes » de l’accueil. Elles passent sans le son, en boucle. La section reste cachée tant que la liste est vide.',
+  titleField: 'title',
+  imageField: 'posterSrc',
+  fields: [
+    { name: 'title', label: 'Titre', required: true, max: 40 },
+    {
+      name: 'videoSrc',
+      label: 'Vidéo',
+      kind: 'video',
+      required: true,
+      hint: 'MP4 de préférence, filmé en hauteur, quelques secondes. 50 Mo au plus.',
+    },
+    {
+      name: 'posterSrc',
+      label: 'Image d’aperçu',
+      kind: 'image',
+      hint: 'Facultative. Montrée avant le début de la vidéo.',
+    },
   ],
 });
 
