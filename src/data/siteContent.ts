@@ -62,7 +62,7 @@ export const COLLECTIONS: { [K in CollectionName]: CollectionItems[K][] } = {
  */
 export const TRANSLATABLE_FIELDS: { [K in CollectionName]: ReadonlyArray<keyof CollectionItems[K] & string> } = {
   products: ['name', 'category', 'subtitle', 'description', 'keyNotes', 'branchAvailability', 'imageAlt'],
-  services: ['title', 'category', 'eyebrow', 'description', 'craftFocus', 'branchNote', 'duration', 'imageAlt'],
+  services: ['title', 'category', 'eyebrow', 'description', 'craftFocus', 'branchNote', 'duration', 'group', 'variantLabel', 'imageAlt'],
   gallery: ['title', 'category', 'caption', 'imageAlt'],
   testimonials: ['quote', 'service'],
   branches: ['name', 'address', 'specialty', 'availabilityNote'],
@@ -103,6 +103,8 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     isPortrait: false,
     priceFrom: '',
     duration: '',
+    group: '',
+    variantLabel: '',
   },
   gallery: {
     title: '',
