@@ -1,6 +1,6 @@
 import { Calendar, Check, ChevronDown, Clock, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
-import { DETAILED_SERVICE_CATALOG } from '../data/brand';
+import { DETAILED_SERVICE_CATALOG, getServiceGroup, type DetailedServiceItem } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
@@ -99,6 +99,48 @@ function CompactServiceCard({
           </ul>
         </div>
       </details>
+    </div>
+  );
+}
+
+/** One card for a group of services: the client picks one, such as African or Filipino & Asian. */
+function GroupServiceCard({
+  services,
+  onBook,
+}: {
+  services: DetailedServiceItem[];
+  onBook: (service: DetailedServiceItem) => void;
+}) {
+  const [selectedId, setSelectedId] = useState(services[0].id);
+  const selected = services.find((item) => item.id === selectedId) ?? services[0];
+  return (
+    <div className="flex h-full flex-col">
+      <div className="border-b border-[#D4AA56]/20 px-4 pt-3.5 pb-3">
+        <p className="text-[11px] font-medium text-[#D4AA56]">{selected.category}</p>
+        <h2 className="mt-0.5 font-display text-[24px] leading-tight text-[#FFFFFF] lg:text-[28px]">{selected.group}</h2>
+        <div role="tablist" aria-label={selected.group} className="mt-2.5 flex flex-wrap gap-2">
+          {services.map((item) => {
+            const active = item.id === selected.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedId(item.id)}
+                className={`min-h-10 cursor-pointer rounded-full border px-4 text-xs font-semibold transition-colors ${
+                  active
+                    ? 'border-[#E8C97E] bg-[#E8C97E] text-[#1A1206]'
+                    : 'border-[#D4AA56]/40 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
+                }`}
+              >
+                {item.variantLabel || item.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <CompactServiceCard key={selected.id} service={selected} onBook={() => onBook(selected)} />
     </div>
   );
 }
@@ -226,6 +268,9 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
           </aside>
           <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:gap-4">
           {visibleServices.map((service) => {
+            // Services of a group share the card of the first one shown.
+            const group = getServiceGroup(service).filter((item) => visibleServices.includes(item));
+            if (group[0] !== service) return null;
 
             return (
               <article
@@ -233,10 +278,17 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                 id={service.id}
                 className="scroll-mt-36 overflow-hidden rounded-[8px] border border-[#D4AA56]/38 bg-[#0A0806]"
               >
-                <CompactServiceCard
-                  service={service}
-                  onBook={() => onOpenBooking(service.branchId, service.title)}
-                />
+                {group.length > 1 ? (
+                  <GroupServiceCard
+                    services={group}
+                    onBook={(item) => onOpenBooking(item.branchId, item.title)}
+                  />
+                ) : (
+                  <CompactServiceCard
+                    service={service}
+                    onBook={() => onOpenBooking(service.branchId, service.title)}
+                  />
+                )}
               </article>
             );
           })}

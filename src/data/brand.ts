@@ -76,6 +76,13 @@ export interface DetailedServiceItem {
   priceFrom?: string;
   /** Usual length, e.g. "45 min". Hidden when empty. */
   duration?: string;
+  /**
+   * Services with the same group, such as "Hairstyles", share one card and one
+   * home tile, where the client picks one of them.
+   */
+  group?: string;
+  /** Name of this choice inside its group, such as "African". */
+  variantLabel?: string;
 }
 
 export interface ProductItem {
@@ -218,16 +225,6 @@ export const SERVICE_SHOWCASE_CARDS: ServiceShowcaseCard[] = [
     imageAlt: 'Intricate neat knotless braids styled at AFROPINAS',
     isPortrait: true,
     serviceId: 'african-hairstyles',
-  },
-  {
-    id: 'filipino-asian',
-    shortTitleTop: 'FILIPINO &',
-    shortTitleBottom: 'ASIAN HAIRSTYLES',
-    iconKey: 'sparkles',
-    imageSrc: BRAND_IMAGES.heroPortrait,
-    imageAlt: 'Sleek, glossy long hair styled at AFROPINAS',
-    isPortrait: true,
-    serviceId: 'filipino-asian-hairstyles',
   },
   {
     id: 'makeup-beauty',
@@ -388,6 +385,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
     imageSrc: BRAND_IMAGES.braids,
     imageAlt: 'Master stylist parting and braiding neat knotless braids at AFROPINAS',
     isPortrait: true,
+    group: 'Hairstyles',
+    variantLabel: 'African',
   },
   {
     id: 'filipino-asian-hairstyles',
@@ -406,6 +405,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
     imageSrc: BRAND_IMAGES.heroPortrait,
     imageAlt: 'Sleek, glossy long hair styled at AFROPINAS',
     isPortrait: true,
+    group: 'Hairstyles',
+    variantLabel: 'Filipino & Asian',
   },
   {
     id: 'hair-color-treatments',
@@ -939,3 +940,10 @@ export const VIDEO_CLIPS: VideoClip[] = [
   { id: 'makeup-kit', title: 'Our Makeup Kit', videoSrc: '/videos/makeup-kit.mp4', posterSrc: '/videos/makeup-kit.webp' },
   { id: 'nail-artistry', title: 'Nail Artistry', videoSrc: '/videos/nail-artistry.mp4', posterSrc: '/videos/nail-artistry.webp' },
 ];
+
+/** The services that share a card with this one, itself included, in catalog order. */
+export function getServiceGroup(service: DetailedServiceItem): DetailedServiceItem[] {
+  const group = service.group?.trim();
+  if (!group) return [service];
+  return DETAILED_SERVICE_CATALOG.filter((item) => item.group?.trim() === group);
+}

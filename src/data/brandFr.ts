@@ -214,6 +214,8 @@ export const BRAND_FR: Translations = {
       ],
       branchNote: 'Salon de Pasig et barbier de Taguig',
       imageAlt: 'Coiffeuse réalisant des tresses sans nœuds chez AFROPINAS',
+      group: 'Coiffures',
+      variantLabel: 'Africaines',
     },
     'filipino-asian-hairstyles': {
       title: 'Coiffures philippines et asiatiques',
@@ -228,6 +230,8 @@ export const BRAND_FR: Translations = {
       ],
       branchNote: 'Salon de Pasig et barbier de Taguig',
       imageAlt: 'Cheveux longs lisses et brillants coiffés chez AFROPINAS',
+      group: 'Coiffures',
+      variantLabel: 'Philippines et asiatiques',
     },
     'hair-color-treatments': {
       title: 'Coloration et soins',

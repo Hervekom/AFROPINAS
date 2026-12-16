@@ -84,6 +84,8 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
     fields: [
       { name: 'title', label: 'Nom du service', required: true, max: 80 },
       { name: 'category', label: 'Catégorie', kind: 'category', required: true, max: 40 },
+      { name: 'group', label: 'Groupe', hint: 'Par exemple Hairstyles. Les services du même groupe partagent une carte et une tuile d’accueil, où le client choisit. Laissez vide pour un service seul.', max: 40 },
+      { name: 'variantLabel', label: 'Nom du choix dans le groupe', hint: 'Par exemple African ou Filipino & Asian.', max: 40 },
       { name: 'imageSrc', label: 'Photo', kind: 'image', required: true },
       PORTRAIT,
       { name: 'eyebrow', label: 'Petit titre', max: 80 },
@@ -161,7 +163,7 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
     name: 'showcase',
     label: 'Cartes de l’accueil',
     addLabel: 'Ajouter une carte',
-    intro: 'Les cartes de services de la page d’accueil. Six cartes remplissent une ligne sur ordinateur.',
+    intro: 'Les cartes de services de la page d’accueil. Six cartes remplissent une ligne sur ordinateur. Une seule carte par groupe de services est montrée, avec le nom du groupe.',
     titleField: 'shortTitleTop',
     subtitleField: 'shortTitleBottom',
     imageField: 'imageSrc',

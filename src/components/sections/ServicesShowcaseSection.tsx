@@ -1,5 +1,8 @@
-import { getServiceTitle, SERVICE_SHOWCASE_CARDS } from '../../data/brand';
+import { X } from 'lucide-react';
+import { useState } from 'react';
+import { DETAILED_SERVICE_CATALOG, getServiceGroup, getServiceTitle, SERVICE_SHOWCASE_CARDS } from '../../data/brand';
 import { t } from '../../data/siteTexts';
+import { tr } from '../../lib/i18n';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
 import { SiteIcon } from '../brand/SiteIcon';
@@ -13,6 +16,29 @@ export function ServicesShowcaseSection({
   onSelectServiceForBooking,
   onViewAllServices,
 }: ServicesShowcaseSectionProps) {
+  const [openTileId, setOpenTileId] = useState<string | null>(null);
+
+  // A group of services, such as Hairstyles, gets one tile: the first one,
+  // titled with the group name. Its other tiles are left out.
+  const seenGroups = new Set<string>();
+  const tiles = SERVICE_SHOWCASE_CARDS.flatMap((card) => {
+    const service = DETAILED_SERVICE_CATALOG.find((item) => item.id === card.serviceId);
+    const choices = service ? getServiceGroup(service) : [];
+    if (choices.length < 2) return [{ card, title: `${card.shortTitleTop} ${card.shortTitleBottom}`, choices: [] }];
+    const group = choices[0].group?.trim() ?? '';
+    if (seenGroups.has(group)) return [];
+    seenGroups.add(group);
+    return [{ card, title: group, choices }];
+  });
+
+  // Six or five tiles fit one row on a computer; more go four to a row.
+  const xlBasis =
+    tiles.length === 6
+      ? 'xl:basis-[calc((100%-4.375rem)/6)]'
+      : tiles.length === 5
+        ? 'xl:basis-[calc((100%-3.5rem)/5)]'
+        : 'xl:basis-[calc((100%-2.625rem)/4)]';
+
   return (
     <section id="services" className="bg-[#050403] py-14 sm:py-18">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
@@ -24,12 +50,17 @@ export function ServicesShowcaseSection({
 
         {/* Photo tiles: the picture fills the card, the title sits on a dark fade. */}
         <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-3.5">
-          {SERVICE_SHOWCASE_CARDS.map((card) => (
+          {tiles.map(({ card, title, choices }) => (
+            <div key={card.id} className={`relative basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-0.875rem)/2)] lg:basis-[calc((100%-1.75rem)/3)] ${xlBasis}`}>
             <button
-              key={card.id}
               type="button"
-              onClick={() => onSelectServiceForBooking(getServiceTitle(card.serviceId))}
-              className="group relative aspect-[3/4] basis-[calc((100%-0.75rem)/2)] cursor-pointer sm:basis-[calc((100%-0.875rem)/2)] lg:basis-[calc((100%-1.75rem)/3)] xl:basis-[calc((100%-2.625rem)/4)] overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E]"
+              aria-expanded={choices.length > 0 ? openTileId === card.id : undefined}
+              onClick={() =>
+                choices.length > 0
+                  ? setOpenTileId(card.id)
+                  : onSelectServiceForBooking(getServiceTitle(card.serviceId))
+              }
+              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] w-full"
             >
               <img
                 loading="lazy"
@@ -47,14 +78,42 @@ export function ServicesShowcaseSection({
               />
               <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
                 <SiteIcon iconKey={card.iconKey} className="mb-2 h-5 w-5 text-[#D4AA56] stroke-[1.4]" />
-                <span className="block font-display text-xl leading-tight text-[#FFFFFF] sm:text-2xl">
-                  {card.shortTitleTop} {card.shortTitleBottom}
+                <span className="block font-display text-xl uppercase leading-tight text-[#FFFFFF] sm:text-2xl">
+                  {title}
                 </span>
                 <span className="mt-1.5 block text-xs font-semibold text-[#E8C97E]">
                   {t('mobileBar.book')} <span aria-hidden="true">→</span>
                 </span>
               </span>
             </button>
+            {choices.length > 0 && openTileId === card.id ? (
+              <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 rounded-[8px] border border-[#E8C97E] bg-[#050403]/97 p-3 sm:p-4">
+                <button
+                  type="button"
+                  onClick={() => setOpenTileId(null)}
+                  aria-label={tr('Close')}
+                  className="absolute top-2 right-2 inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#D0C8BC] hover:text-[#FFFFFF]"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <p className="font-display text-xl uppercase leading-tight text-[#FFFFFF] sm:text-2xl">{title}</p>
+                {choices.map((choice) => (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    onClick={() => {
+                      setOpenTileId(null);
+                      onSelectServiceForBooking(choice.title);
+                    }}
+                    className="btn-gold-metallic flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-[6px] px-3 text-left text-xs font-semibold"
+                  >
+                    {choice.variantLabel || choice.title}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            </div>
           ))}
         </div>
 
