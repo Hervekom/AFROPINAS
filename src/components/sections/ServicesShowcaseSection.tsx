@@ -60,7 +60,7 @@ export function ServicesShowcaseSection({
                   ? setOpenTileId(card.id)
                   : onSelectServiceForBooking(getServiceTitle(card.serviceId))
               }
-              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] w-full"
+              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] block w-full"
             >
               <img
                 loading="lazy"
@@ -76,7 +76,7 @@ export function ServicesShowcaseSection({
                 aria-hidden="true"
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0)_40%,rgba(5,4,3,0.94)_100%)]"
               />
-              <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+              <span className={`absolute inset-x-0 bottom-0 p-3 sm:p-4 ${openTileId === card.id ? 'invisible' : ''}`}>
                 <SiteIcon iconKey={card.iconKey} className="mb-2 h-5 w-5 text-[#D4AA56] stroke-[1.4]" />
                 <span className="block font-display text-xl uppercase leading-tight text-[#FFFFFF] sm:text-2xl">
                   {title}
@@ -87,7 +87,7 @@ export function ServicesShowcaseSection({
               </span>
             </button>
             {choices.length > 0 && openTileId === card.id ? (
-              <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 rounded-[8px] border border-[#E8C97E] bg-[#050403]/97 p-3 sm:p-4">
+              <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 rounded-[8px] border border-[#E8C97E] bg-[linear-gradient(180deg,rgba(5,4,3,0.55)_0%,rgba(5,4,3,0.92)_45%,rgba(5,4,3,0.98)_100%)] p-3 sm:p-4">
                 <button
                   type="button"
                   onClick={() => setOpenTileId(null)}
@@ -97,6 +97,7 @@ export function ServicesShowcaseSection({
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <p className="font-display text-xl uppercase leading-tight text-[#FFFFFF] sm:text-2xl">{title}</p>
+                <p className="-mt-1 mb-0.5 text-[11px] text-[#D0C8BC]">{tr('Choose your hair type')}</p>
                 {choices.map((choice) => (
                   <button
                     key={choice.id}
@@ -105,7 +106,7 @@ export function ServicesShowcaseSection({
                       setOpenTileId(null);
                       onSelectServiceForBooking(choice.title);
                     }}
-                    className="btn-gold-metallic flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-[6px] px-3 text-left text-xs font-semibold"
+                    className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-[6px] border border-[#D4AA56]/70 bg-[#050403]/60 px-3 text-left text-xs font-semibold text-[#F5DFAC] transition-colors hover:border-[#E8C97E] hover:bg-[#E8C97E] hover:text-[#1A1206]"
                   >
                     {choice.variantLabel || choice.title}
                     <span aria-hidden="true">→</span>

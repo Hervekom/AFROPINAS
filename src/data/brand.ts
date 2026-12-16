@@ -351,24 +351,6 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
 
 export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
-    id: 'haircuts-hairstyling',
-    title: 'Haircuts & Hairstyling',
-    category: 'Hair & Barber',
-    eyebrow: 'Precision Barbering & Salon Cuts',
-    description:
-      'Tailored cuts, crisp skin fades, beard sculpting, and polished blowouts calibrated to your hair texture, crown geometry, and daily styling rhythm.',
-    craftFocus: [
-      'Executive skin fades, tapers, and razor line-ups',
-      'Beard shaping, detailing, and hot-towel grooming',
-      'Layered women’s cuts, silk presses, and signature blowouts',
-    ],
-    branchNote: 'Pasig Lounge & Taguig Barbershop',
-    branchId: 'taguig',
-    imageSrc: BRAND_IMAGES.barber,
-    imageAlt: 'Tailored fade and beard grooming at AFROPINAS Barbershop',
-    isPortrait: true,
-  },
-  {
     id: 'african-hairstyles',
     title: 'African Hairstyles',
     category: 'Hair & Barber',
@@ -379,6 +361,7 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Knotless box braids, bohemian braids, and goddess styles',
       'Precision cornrows, stitch braids, and feed-in designs',
       'Loc maintenance, twists, weaves, and seamless extensions',
+      'Cuts, silk presses, and blowouts for natural and textured hair',
     ],
     branchNote: 'Pasig Lounge & Taguig Barbershop',
     branchId: 'pasig',
@@ -399,6 +382,7 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
       'Hair rebonding, keratin, and Brazilian blowout smoothing',
       'Digital perm, soft waves, and volume perm',
       'Korean and Asian cuts, layers, bangs, and men’s two-block styles',
+      'Blowouts, hair spa, and everyday styling',
     ],
     branchNote: 'Pasig Lounge & Taguig Barbershop',
     branchId: 'pasig',
@@ -407,6 +391,24 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
     isPortrait: true,
     group: 'Hairstyles',
     variantLabel: 'Filipino & Asian',
+  },
+  {
+    id: 'haircuts-hairstyling',
+    title: 'Barbering & Grooming',
+    category: 'Hair & Barber',
+    eyebrow: 'Fades, Tapers & Beard Care',
+    description:
+      'Crisp skin fades, clean tapers, and sculpted beards, cut to your hair texture and head shape at our Taguig barbershop and Pasig lounge.',
+    craftFocus: [
+      'Executive skin fades, tapers, and razor line-ups',
+      'Beard shaping, detailing, and hot-towel grooming',
+      'Classic men’s cuts, kids’ cuts, and scissor finishes',
+    ],
+    branchNote: 'Pasig Lounge & Taguig Barbershop',
+    branchId: 'taguig',
+    imageSrc: BRAND_IMAGES.barber,
+    imageAlt: 'Tailored fade and beard grooming at AFROPINAS Barbershop',
+    isPortrait: true,
   },
   {
     id: 'hair-color-treatments',
