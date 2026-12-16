@@ -2,6 +2,22 @@
 // A text missing here is shown in French.
 
 export const ADMIN_EN: Record<string, string> = {
+  "Vidéos": "Videos",
+  "Ajouter une vidéo": "Add a video",
+  "Les courtes vidéos de la section « Behind the Scenes » de l’accueil. Elles passent sans le son, en boucle. La section reste cachée tant que la liste est vide.": "The short videos of the “Behind the Scenes” section of the home page. They play without sound, in a loop. The section stays hidden while the list is empty.",
+  "Vidéo": "Video",
+  "MP4 de préférence, filmé en hauteur, quelques secondes. 50 Mo au plus.": "MP4 preferably, filmed upright, a few seconds long. 50 MB at most.",
+  "Image d’aperçu": "Preview picture",
+  "Facultative. Montrée avant le début de la vidéo.": "Optional. Shown before the video starts.",
+  "Aucune vidéo": "No video",
+  "Changer la vidéo": "Change the video",
+  "Choisir une vidéo": "Choose a video",
+  "Cette vidéo ne peut pas être lue. Choisissez un fichier MP4, WebM ou MOV.": "This video cannot be read. Choose an MP4, WebM or MOV file.",
+  "Cette vidéo dépasse 50 Mo. Choisissez une vidéo plus courte.": "This video is over 50 MB. Choose a shorter one.",
+  "L’envoi de la vidéo a échoué. Avez-vous exécuté le script SQL des vidéos ? Réessayez.": "The video upload failed. Did you run the videos SQL script? Try again.",
+  "Vos vidéos du salon": "Your salon videos",
+  "Vidéos, petit titre": "Videos, small title",
+  "Vidéos, titre": "Videos, title",
   "La base de données n’est pas configurée. L’espace admin ne peut pas fonctionner sans elle.": "The database is not set up. The admin area cannot work without it.",
   "Accès refusé": "Access denied",
   "Ce compte n’est pas administrateur du site.": "This account is not an administrator of the site.",

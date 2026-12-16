@@ -24,13 +24,13 @@ export function AboutBranchesSplitSection({
                   loading="lazy"
                   decoding="async"
               src={t('image.about')}
-              alt={tr('AFROPINAS luxury black-and-gold salon interior')}
+              alt={tr('The AFROPINAS team in the Pasig salon')}
               referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-center"
+              className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-[60%_40%]"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080605] from-50% via-[#080605]/92 via-72% to-[#080605]/45 sm:from-38% sm:via-[#080605]/85 sm:via-52% sm:to-transparent sm:to-72%"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#080605] from-40% via-[#080605]/80 via-62% to-[#080605]/20 sm:from-36% sm:via-[#080605]/70 sm:via-50% sm:to-transparent sm:to-70%"
             />
 
             <div className="relative z-10 max-w-xs">

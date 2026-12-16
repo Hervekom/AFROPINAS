@@ -103,6 +103,15 @@ export interface TeamMember {
   photoSrc: string;
 }
 
+export interface VideoClip {
+  id: string;
+  title: string;
+  /** MP4 file, short and vertical. It plays without sound, in a loop. */
+  videoSrc: string;
+  /** Picture shown before the video starts. Optional. */
+  posterSrc: string;
+}
+
 export interface GalleryItem {
   id: string;
   title: string;
@@ -131,6 +140,7 @@ export const BRAND_IMAGES = {
   spa: '/src/assets/images/service_spa_wellness_1797300365154.webp',
   photoStudio: '/src/assets/images/service_photo_studio_1797300641103.webp',
   interior: '/src/assets/images/salon_luxury_interior_1797300368049.webp',
+  team: '/src/assets/images/afropinas_team_pasig.webp',
   productHairElixir: '/src/assets/images/product_hair_elixir_1797301595735.webp',
   productBraidCare: '/src/assets/images/product_braid_care_1797301597161.webp',
   productBeardKit: '/src/assets/images/product_beard_kit_1797301596665.webp',
@@ -682,3 +692,13 @@ export function getServiceNumber(serviceId: string): string {
 
 // Filled from the admin area. The team section stays hidden while it is empty.
 export const TEAM_MEMBERS: TeamMember[] = [];
+
+// Short clips filmed in the salon, shown in the "Behind the Scenes" section of
+// the home page. The SQL script 20261216120000_videos_collection.sql copies
+// them into the admin area.
+export const VIDEO_CLIPS: VideoClip[] = [
+  { id: 'gel-extensions', title: 'Gel Extensions', videoSrc: '/videos/gel-extensions.mp4', posterSrc: '/videos/gel-extensions.webp' },
+  { id: 'chrome-finish', title: 'Chrome Almond Finish', videoSrc: '/videos/chrome-finish.mp4', posterSrc: '/videos/chrome-finish.webp' },
+  { id: 'makeup-kit', title: 'Our Makeup Kit', videoSrc: '/videos/makeup-kit.mp4', posterSrc: '/videos/makeup-kit.webp' },
+  { id: 'nail-artistry', title: 'Nail Artistry', videoSrc: '/videos/nail-artistry.mp4', posterSrc: '/videos/nail-artistry.webp' },
+];

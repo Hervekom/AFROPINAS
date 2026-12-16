@@ -5,6 +5,12 @@
 type Translations = Record<string, Record<string, Record<string, string | string[]>>>;
 
 export const BRAND_FR: Translations = {
+  videos: {
+    'gel-extensions': { title: 'Extensions en gel' },
+    'chrome-finish': { title: 'Finition chrome amande' },
+    'makeup-kit': { title: 'Notre kit maquillage' },
+    'nail-artistry': { title: 'L’art des ongles' },
+  },
   trust: {
     products: { topLabel: 'PRODUITS', bottomLabel: 'DE QUALITÉ' },
     stylists: { topLabel: 'EXPERTS', bottomLabel: 'PROFESSIONNELS' },
