@@ -23,13 +23,13 @@ export function ServicesShowcaseSection({
         />
 
         {/* Photo tiles: the picture fills the card, the title sits on a dark fade. */}
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-3.5 lg:grid-cols-3 xl:grid-cols-6">
+        <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-3.5">
           {SERVICE_SHOWCASE_CARDS.map((card) => (
             <button
               key={card.id}
               type="button"
               onClick={() => onSelectServiceForBooking(getServiceTitle(card.serviceId))}
-              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] xl:aspect-[2/3]"
+              className="group relative aspect-[3/4] basis-[calc((100%-0.75rem)/2)] cursor-pointer sm:basis-[calc((100%-0.875rem)/2)] lg:basis-[calc((100%-1.75rem)/3)] xl:basis-[calc((100%-2.625rem)/4)] overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E]"
             >
               <img
                 loading="lazy"

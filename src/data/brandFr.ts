@@ -29,6 +29,11 @@ export const BRAND_FR: Translations = {
       shortTitleBottom: 'AFRICAINES',
       imageAlt: 'Tresses sans nœuds soignées réalisées chez AFROPINAS',
     },
+    'filipino-asian': {
+      shortTitleTop: 'COIFFURES',
+      shortTitleBottom: 'PHILIPPINES & ASIE',
+      imageAlt: 'Cheveux longs lisses et brillants coiffés chez AFROPINAS',
+    },
     'makeup-beauty': {
       shortTitleTop: 'MAQUILLAGE',
       shortTitleBottom: '& BEAUTÉ',
@@ -209,6 +214,20 @@ export const BRAND_FR: Translations = {
       ],
       branchNote: 'Salon de Pasig et barbier de Taguig',
       imageAlt: 'Coiffeuse réalisant des tresses sans nœuds chez AFROPINAS',
+    },
+    'filipino-asian-hairstyles': {
+      title: 'Coiffures philippines et asiatiques',
+      category: 'Cheveux & barbier',
+      eyebrow: 'Lissage, kératine, permanente et coupes asiatiques',
+      description:
+        'Des techniques de lissage, de permanente et de coupe pensées pour les cheveux philippins et asiatiques : finitions lisses et brillantes, ondulations naturelles et coupes modernes qui gardent leur forme.',
+      craftFocus: [
+        'Rebonding, lissage à la kératine et Brazilian blowout',
+        'Permanente digitale, ondulations douces et permanente volume',
+        'Coupes coréennes et asiatiques, dégradés, franges et two-block homme',
+      ],
+      branchNote: 'Salon de Pasig et barbier de Taguig',
+      imageAlt: 'Cheveux longs lisses et brillants coiffés chez AFROPINAS',
     },
     'hair-color-treatments': {
       title: 'Coloration et soins',
