@@ -1,6 +1,6 @@
 import { Clock } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { openStatus, splitHoursLine } from '../../lib/hours';
+import { displayHours, openStatus, splitHoursLine } from '../../lib/hours';
 
 /** Re-renders every minute, so that "open now" stays true while the page is open. */
 function useMinute(): Date {
@@ -41,9 +41,9 @@ export function BranchHours({ hours, className = '' }: { hours?: readonly string
             <div key={line} className="flex items-baseline justify-between gap-3">
               <dt className="flex items-center gap-1.5">
                 <Clock className="h-3 w-3 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                {days}
+                {displayHours(days)}
               </dt>
-              <dd className="tabular-nums text-[#FAF6EE]">{times}</dd>
+              <dd className="tabular-nums text-[#FAF6EE]">{displayHours(times)}</dd>
             </div>
           );
         })}

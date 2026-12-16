@@ -1,5 +1,6 @@
 import { Calendar, MessageCircle, Navigation, Phone } from 'lucide-react';
 import { CONTACT, t } from '../../data/siteTexts';
+import { tr } from '../../lib/i18n';
 
 const linkClass =
   'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[10px] text-[11px] font-medium text-[#E5DDD0] transition-colors active:bg-[#D4AA56]/10';
@@ -8,7 +9,7 @@ const linkClass =
 export function MobileActionBar({ onOpenBooking }: { onOpenBooking: () => void }) {
   return (
     <nav
-      aria-label="Quick actions"
+      aria-label={tr('Quick actions')}
       className="mobile-action-bar fixed inset-x-0 bottom-0 z-30 border-t border-[#D4AA56]/30 bg-[#0A0806]/95 px-2 pt-2 backdrop-blur-md lg:hidden"
       style={{ paddingBottom: 'max(0.5rem, env(safe-area-inset-bottom))' }}
     >

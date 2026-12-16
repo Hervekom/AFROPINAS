@@ -20,7 +20,9 @@ import {
   type TeamMember,
   type TrustPillar,
 } from './brand';
+import { getLang } from '../lib/i18n';
 import { preferWebp } from '../lib/images';
+import { BRAND_FR } from './brandFr';
 import { applySiteTexts } from './siteTexts';
 
 export interface CollectionItems {
@@ -48,6 +50,22 @@ export const COLLECTIONS: { [K in CollectionName]: CollectionItems[K][] } = {
   trust: TRUST_PILLARS,
   metrics: STUDIO_METRICS,
   team: TEAM_MEMBERS,
+};
+
+/**
+ * Fields that can be written in French in the admin area. The French version
+ * of an entry is stored in its `fr` field, as in { fr: { title: '…' } }.
+ */
+export const TRANSLATABLE_FIELDS: { [K in CollectionName]: ReadonlyArray<keyof CollectionItems[K] & string> } = {
+  products: ['name', 'category', 'subtitle', 'description', 'keyNotes', 'branchAvailability', 'imageAlt'],
+  services: ['title', 'category', 'eyebrow', 'description', 'craftFocus', 'branchNote', 'duration', 'imageAlt'],
+  gallery: ['title', 'category', 'caption', 'imageAlt'],
+  testimonials: ['quote', 'service'],
+  branches: ['name', 'address', 'specialty', 'availabilityNote'],
+  showcase: ['shortTitleTop', 'shortTitleBottom', 'imageAlt'],
+  trust: ['topLabel', 'bottomLabel'],
+  metrics: ['label'],
+  team: ['role', 'bio'],
 };
 
 /** The booking forms need at least one entry in these lists. */
@@ -139,16 +157,59 @@ const DEFAULT_ITEMS = new Map(
   ),
 );
 
+// English lists, before translation: the built-in ones until content is loaded.
+const englishLists = new Map<CollectionName, Array<Record<string, unknown>>>(
+  (Object.keys(COLLECTIONS) as CollectionName[]).map((name) => [
+    name,
+    COLLECTIONS[name].map((item) => ({ ...item }) as Record<string, unknown>),
+  ]),
+);
+
+function sameValue(a: unknown, b: unknown): boolean {
+  return JSON.stringify(a) === JSON.stringify(b);
+}
+
+function isFilled(value: unknown): boolean {
+  return Array.isArray(value) ? value.some((line) => typeof line === 'string' && line.trim()) : typeof value === 'string' && value.trim() !== '';
+}
+
+/**
+ * French value of a field: the one typed in the admin area, else the built-in
+ * translation while the English text is still the original one, else English.
+ */
+export function frenchField(name: CollectionName, item: Record<string, unknown>, field: string): unknown {
+  const typed = (item.fr as Record<string, unknown> | undefined)?.[field];
+  if (isFilled(typed)) return typed;
+  const builtIn = BRAND_FR[name]?.[String(item.id)]?.[field];
+  const original = (DEFAULT_ITEMS.get(`${name}/${String(item.id)}`) as Record<string, unknown> | undefined)?.[field];
+  return builtIn !== undefined && sameValue(item[field], original) ? builtIn : item[field];
+}
+
+/** Fills the lists shown by the website, in the visitor's language. */
+export function localizeContent(): void {
+  const french = getLang() === 'fr';
+  for (const name of Object.keys(COLLECTIONS) as CollectionName[]) {
+    const items = (englishLists.get(name) ?? []).map((item) => {
+      if (!french) return item;
+      const copy = { ...item };
+      for (const field of TRANSLATABLE_FIELDS[name] as readonly string[]) copy[field] = frenchField(name, item, field);
+      return copy;
+    });
+    const target = COLLECTIONS[name] as unknown[];
+    target.splice(0, target.length, ...items);
+  }
+}
+
 function applySiteContent(content: SiteContent): void {
   for (const name of Object.keys(COLLECTIONS) as CollectionName[]) {
     const items = content.items
       .filter((row) => row.collection === name)
       .map((row) => ({ ...BLANK_ITEMS[name], ...DEFAULT_ITEMS.get(`${name}/${row.id}`), ...preferWebp(row.data), id: row.id }));
     if (items.length === 0 && REQUIRED_COLLECTIONS.includes(name)) continue;
-    const target = COLLECTIONS[name] as unknown[];
-    target.splice(0, target.length, ...items);
+    englishLists.set(name, items);
   }
   applySiteTexts(content.texts);
+  localizeContent();
 }
 
 async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
@@ -176,6 +237,7 @@ let shown = '';
  * answer from the database, the last known content is used, then the defaults.
  */
 export async function loadSiteContent(): Promise<void> {
+  localizeContent();
   if (!supabase) return;
   try {
     const content = await fetchSiteContent(supabase);

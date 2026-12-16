@@ -10,6 +10,7 @@ import {
   type ReservationRow,
 } from './api';
 import { Button, INPUT_CLASS, Loading, Notice, PanelHeader } from './ui';
+import { adminLocale, L } from './i18n';
 
 type InboxTable = 'reservations' | 'contact_messages';
 
@@ -44,7 +45,7 @@ interface Entry {
 
 function fromReservation(row: ReservationRow): Entry {
   const day = row.preferred_date
-    ? new Date(`${row.preferred_date}T00:00`).toLocaleDateString('fr-FR', {
+    ? new Date(`${row.preferred_date}T00:00`).toLocaleDateString(adminLocale(), {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -58,11 +59,11 @@ function fromReservation(row: ReservationRow): Entry {
     name: row.customer_name,
     phone: row.phone,
     branchId: row.branch_id,
-    heading: TYPE_LABELS[row.type],
+    heading: L(TYPE_LABELS[row.type]),
     body: row.summary,
     details: [
-      day ? `Date souhaitée : ${day}${row.time_window ? `, ${row.time_window}` : ''}` : '',
-      row.notes ? `Note : ${row.notes}` : '',
+      day ? L('Date souhaitée : {0}', `${day}${row.time_window ? `, ${row.time_window}` : ''}`) : '',
+      row.notes ? L('Note : {0}', row.notes) : '',
     ].filter(Boolean),
   };
 }
@@ -159,7 +160,7 @@ export function InboxPanel({
         action={
           <Button onClick={() => void load()} disabled={busy}>
             <RefreshCw className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} aria-hidden="true" />
-            Actualiser
+            {L('Actualiser')}
           </Button>
         }
       />
@@ -182,7 +183,7 @@ export function InboxPanel({
                   : 'border-[#C9962E]/45 bg-[#FFFFFF] text-[#5E4A22] hover:border-[#B07C16]'
               }`}
             >
-              {label} <span className="tabular-nums">({count})</span>
+              {L(label)} <span className="tabular-nums">({count})</span>
             </button>
           );
         })}
@@ -196,7 +197,7 @@ export function InboxPanel({
 
       {shown.length === 0 ? (
         <p className="rounded-xl border border-dashed border-[#C9962E]/60 px-5 py-10 text-center text-sm text-[#5E4A22]">
-          {isReservations ? 'Aucune réservation ici pour le moment.' : 'Aucun message ici pour le moment.'}
+          {isReservations ? L('Aucune réservation ici pour le moment.') : L('Aucun message ici pour le moment.')}
         </p>
       ) : (
         <ul className="space-y-3">
@@ -211,8 +212,8 @@ export function InboxPanel({
                 <div>
                   <p className="text-lg font-semibold text-[#2B1D06]">{entry.name}</p>
                   <p className="text-xs text-[#7A6332]">
-                    {entry.heading} · {branches.get(entry.branchId) ?? entry.branchId} · reçu le{' '}
-                    {new Date(entry.createdAt).toLocaleString('fr-FR', {
+                    {entry.heading} · {branches.get(entry.branchId) ?? entry.branchId} · {L('reçu le')}{' '}
+                    {new Date(entry.createdAt).toLocaleString(adminLocale(), {
                       dateStyle: 'long',
                       timeStyle: 'short',
                     })}
@@ -220,7 +221,7 @@ export function InboxPanel({
                 </div>
                 <div className="mt-3 flex items-center gap-2 sm:mt-0">
                   <select
-                    aria-label={`Statut de la demande de ${entry.name}`}
+                    aria-label={L('Statut de la demande de {0}', entry.name)}
                     value={entry.status}
                     disabled={busy}
                     onChange={(event) => {
@@ -234,17 +235,17 @@ export function InboxPanel({
                   >
                     {Object.entries(labels).map(([status, label]) => (
                       <option key={status} value={status}>
-                        {label}
+                        {L(label)}
                       </option>
                     ))}
                   </select>
                   <button
                     type="button"
-                    aria-label={`Supprimer la demande de ${entry.name}`}
-                    title="Supprimer"
+                    aria-label={L('Supprimer la demande de {0}', entry.name)}
+                    title={L('Supprimer')}
                     disabled={busy}
                     onClick={() => {
-                      if (!window.confirm(`Supprimer définitivement la demande de ${entry.name} ?`)) return;
+                      if (!window.confirm(L('Supprimer définitivement la demande de {0} ?', entry.name))) return;
                       void change(
                         () => deleteInboxRow(table, entry.id),
                         (list) => list.filter((item) => item.id !== entry.id),

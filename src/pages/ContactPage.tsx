@@ -6,6 +6,7 @@ import { placeOf } from '../components/sections/StudioMapSection';
 import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { saveContactMessage } from '../lib/supabase';
+import { getLang, tr } from '../lib/i18n';
 
 interface ContactPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
@@ -37,19 +38,19 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
     const phoneDigits = cleanPhone.replace(/\D/g, '');
 
     if (cleanName.length < 2) {
-      setError('Please enter your full name.');
+      setError(tr('Please enter your full name.'));
       return;
     }
     if (!emailPattern.test(cleanEmail)) {
-      setError('Please enter a valid email address.');
+      setError(tr('Please enter a valid email address.'));
       return;
     }
     if (phoneDigits.length < 10 || phoneDigits.length > 15) {
-      setError('Please enter a valid 10–15 digit phone or WhatsApp number.');
+      setError(tr('Please enter a valid 10–15 digit phone or WhatsApp number.'));
       return;
     }
     if (cleanMessage.length < 10) {
-      setError('Please enter a brief message (at least 10 characters).');
+      setError(tr('Please enter a brief message (at least 10 characters).'));
       return;
     }
 
@@ -68,9 +69,9 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
     setSubmitted(true);
   };
 
-  const whatsappMessage = `Hello AFROPINAS (${selectedBranch.name}), I am ${fullName.trim()}. Topic: ${topic}. Email: ${email.trim()}, Phone: ${phone.trim()}. Message: ${message.trim()}`;
-  const mailtoSubject = `AFROPINAS Inquiry - ${topic} (${selectedBranch.city})`;
-  const mailtoBody = `Name: ${fullName.trim()}\nEmail: ${email.trim()}\nPhone: ${phone.trim()}\nBranch: ${selectedBranch.name}\nTopic: ${topic}\n\nMessage:\n${message.trim()}`;
+  const whatsappMessage = tr('Hello AFROPINAS ({0}), I am {1}. Topic: {2}. Email: {3}, Phone: {4}. Message: {5}', selectedBranch.name, fullName.trim(), topic, email.trim(), phone.trim(), message.trim());
+  const mailtoSubject = tr('AFROPINAS Inquiry - {0} ({1})', topic, selectedBranch.city);
+  const mailtoBody = tr('Name: {0}\nEmail: {1}\nPhone: {2}\nBranch: {3}\nTopic: {4}\n\nMessage:\n{5}', fullName.trim(), email.trim(), phone.trim(), selectedBranch.name, topic, message.trim());
 
   return (
     <div className="bg-[#050403] text-[#FAF6EE]">
@@ -110,7 +111,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
               >
                 <Phone className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
                 <div>
-                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">Call Us</p>
+                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">{tr('Call Us')}</p>
                   <p className="font-display text-xl text-[#FFFFFF] tabular-nums">
                     {CONTACT.phone}
                   </p>
@@ -138,7 +139,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
               >
                 <Mail className="h-5 w-5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
                 <div>
-                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">Email</p>
+                  <p className="text-[10px] tracking-[0.14em] text-[#9A9082] uppercase">{tr('Email')}</p>
                   <p className="font-display text-xl text-[#FFFFFF]">
                     {CONTACT.email}
                   </p>
@@ -186,7 +187,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                           active ? 'text-[#E8C97E]' : 'text-[#9A9082] hover:text-[#FFFFFF]'
                         }`}
                       >
-                        {active ? 'Selected · on map' : 'Show on map'}
+                        {active ? tr('Selected · on map') : tr('Show on map')}
                       </button>
                     </div>
 
@@ -225,8 +226,8 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
             <div id="map" className="scroll-mt-24 lg:col-span-7">
               <iframe
                 key={selectedBranch.id}
-                title={`Map of ${selectedBranch.name}`}
-                src={`https://www.google.com/maps?q=${encodeURIComponent(placeOf(selectedBranch))}&z=16&hl=en&output=embed`}
+                title={tr('Map of {0}', selectedBranch.name)}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(placeOf(selectedBranch))}&z=16&hl=${getLang()}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 allowFullScreen
@@ -251,13 +252,13 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                 <div className="mt-8 rounded-[2px] border border-[#D4AA56]/30 bg-[#050403] p-7 text-center">
                   <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
-                    {saved ? 'Your Message Has Been Sent' : 'Your Inquiry Is Ready to Send'}
+                    {saved ? tr('Your Message Has Been Sent') : tr('Your Inquiry Is Ready to Send')}
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
                     Thank you, {fullName.trim()}.{' '}
                     {saved
-                      ? `Our ${selectedBranch.city} team has received your message and will reply by phone or email. You can also reach us directly below.`
-                      : `Choose your preferred channel below to send your validated message directly to our ${selectedBranch.city} team.`}
+                      ? tr('Our {0} team has received your message and will reply by phone or email. You can also reach us directly below.', selectedBranch.city)
+                      : tr('Choose your preferred channel below to send your validated message directly to our {0} team.', selectedBranch.city)}
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -271,7 +272,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                       rel="noopener noreferrer"
                     >
                       <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                      Send via WhatsApp
+                      {tr('Send via WhatsApp')}
                     </LuxuryButton>
                     <LuxuryButton
                       variant="secondary"
@@ -281,7 +282,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                       )}&body=${encodeURIComponent(mailtoBody)}`}
                     >
                       <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      Send via Email
+                      {tr('Send via Email')}
                     </LuxuryButton>
                     <LuxuryButton
                       variant="ghost"
@@ -291,7 +292,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         if (saved) setMessage('');
                       }}
                     >
-                      {saved ? 'New Message' : 'Edit Message'}
+                      {saved ? tr('New Message') : tr('Edit Message')}
                     </LuxuryButton>
                   </div>
                 </div>
@@ -303,14 +304,14 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         htmlFor="contact-name"
                         className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                       >
-                        Full Name
+                        {tr('Full Name')}
                       </label>
                       <input
                         id="contact-name"
                         type="text"
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
-                        placeholder="Your full name"
+                        placeholder={tr('Your full name')}
                         className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       />
                     </div>
@@ -320,14 +321,14 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         htmlFor="contact-email"
                         className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                       >
-                        Email Address
+                        {tr('Email Address')}
                       </label>
                       <input
                         id="contact-email"
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="you@example.com"
+                        placeholder={tr('you@example.com')}
                         className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       />
                     </div>
@@ -339,14 +340,14 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         htmlFor="contact-phone"
                         className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                       >
-                        Phone / WhatsApp
+                        {tr('Phone / WhatsApp')}
                       </label>
                       <input
                         id="contact-phone"
                         type="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        placeholder="+63 9XX XXX XXXX"
+                        placeholder={tr('+63 9XX XXX XXXX')}
                         className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                       />
                     </div>
@@ -356,7 +357,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                         htmlFor="contact-topic"
                         className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                       >
-                        Inquiry Topic
+                        {tr('Inquiry Topic')}
                       </label>
                       <select
                         id="contact-topic"
@@ -369,8 +370,8 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                             {item.title}
                           </option>
                         ))}
-                        <option value="Beauty Products">Beauty Products</option>
-                        <option value="General Inquiry">General Inquiry</option>
+                        <option value={tr('Beauty Products')}>{tr('Beauty Products')}</option>
+                        <option value={tr('General Inquiry')}>{tr('General Inquiry')}</option>
                       </select>
                     </div>
                   </div>
@@ -380,14 +381,14 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                       htmlFor="contact-message"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Message
+                      {tr('Message')}
                     </label>
                     <textarea
                       id="contact-message"
                       rows={4}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share your styling, beauty product, or appointment question..."
+                      placeholder={tr('Share your styling, beauty product, or appointment question...')}
                       className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                     />
                   </div>
@@ -401,7 +402,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                   <div className="pt-2">
                     <LuxuryButton type="submit" variant="primary" size="lg" disabled={submitting}>
                       <Send className="h-3.5 w-3.5" aria-hidden="true" />
-                      {submitting ? 'Sending...' : 'Send Message'}
+                      {submitting ? tr('Sending...') : tr('Send Message')}
                     </LuxuryButton>
                   </div>
                 </form>

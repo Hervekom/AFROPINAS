@@ -2,7 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowUp, Eye, EyeOff, Pencil, Plus, Search, Trash
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { SiteIcon } from '../components/brand/SiteIcon';
 import type { SiteIconKey } from '../data/brand';
-import { BLANK_ITEMS, REQUIRED_COLLECTIONS } from '../data/siteContent';
+import { BLANK_ITEMS, frenchField, REQUIRED_COLLECTIONS, TRANSLATABLE_FIELDS } from '../data/siteContent';
 import {
   deleteItem,
   errorText,
@@ -17,7 +17,8 @@ import {
   FieldShell,
   ImageField,
   INPUT_CLASS,
-  Loading, Notice, PanelHeader, SaveBar, SelectField, TextField } from './ui';
+  Loading, Notice, PanelHeader, SaveBar, Segmented, SelectField, TextField } from './ui';
+import { L } from './i18n';
 
 interface PanelProps {
   config: CollectionConfig;
@@ -149,7 +150,7 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
             );
           const saved = await run(
             () => saveItems([{ ...editing, id, data }]),
-            `« ${text(data, config.titleField)} » est enregistré. Le site affiche la nouvelle version au prochain chargement de page.`,
+            L('« {0} » est enregistré. Le site affiche la nouvelle version au prochain chargement de page.', text(data, config.titleField)),
           );
           if (saved) setEditing(null);
         }}
@@ -179,7 +180,7 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
     [next[index], next[index + step]] = [next[index + step], next[index]];
     void run(
       () => saveItems(next.map((row, position) => ({ ...row, position: position + 1 }))),
-      'Le nouvel ordre est enregistré.',
+      L('Le nouvel ordre est enregistré.'),
     );
   };
 
@@ -195,7 +196,7 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
             onClick={() => openForm(createRow(config.name, rows))}
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            {config.addLabel}
+            {L(config.addLabel)}
           </Button>
         }
       />
@@ -205,13 +206,13 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
         {success ? <Notice tone="success">{success}</Notice> : null}
         {rows.length === 0 ? (
           <p className="rounded-xl border border-dashed border-[#C9962E]/60 px-5 py-10 text-center text-sm text-[#5E4A22]">
-            Cette liste est vide. Le premier élément ajouté apparaîtra ici et sur le site.
+            {L('Cette liste est vide. Le premier élément ajouté apparaîtra ici et sur le site.')}
           </p>
         ) : null}
 
         {rows.length > 5 ? (
           <label className="relative block">
-            <span className="sr-only">Rechercher dans la liste</span>
+            <span className="sr-only">{L('Rechercher dans la liste')}</span>
             <Search
               className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-[#A06C0A]"
               aria-hidden="true"
@@ -219,14 +220,14 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
             <input
               type="search"
               value={search}
-              placeholder="Rechercher…"
+              placeholder={L('Rechercher…')}
               onChange={(event) => setSearch(event.target.value)}
               className={`${INPUT_CLASS} pl-11`}
             />
           </label>
         ) : null}
         {rows.length > 0 && shown.length === 0 ? (
-          <p className="py-8 text-center text-sm text-[#5E4A22]">Aucun résultat pour « {search} ».</p>
+          <p className="py-8 text-center text-sm text-[#5E4A22]">{L('Aucun résultat pour « {0} ».', search)}</p>
         ) : null}
 
         <ul className="space-y-3">
@@ -246,7 +247,7 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
                 <button
                   type="button"
                   disabled={busy}
-                  aria-label={`Modifier ${title}`}
+                  aria-label={L('Modifier {0}', title)}
                   onClick={() => openForm(row)}
                   className="flex w-full min-w-0 flex-1 cursor-pointer items-center gap-4 p-3 text-left transition-colors hover:bg-[#FFF8E6] sm:p-4"
                 >
@@ -275,20 +276,20 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
                 <div className="flex items-center gap-1 border-t border-[#C9962E]/25 bg-[#FFF8E6] px-2 py-1 sm:border-t-0 sm:bg-transparent sm:pr-3">
                   <button
                     type="button"
-                    aria-label={row.visible ? `Masquer ${title}` : `Afficher ${title}`}
-                    title={row.visible ? 'Masquer sur le site' : 'Afficher sur le site'}
+                    aria-label={row.visible ? L('Masquer {0}', title) : L('Afficher {0}', title)}
+                    title={row.visible ? L('Masquer sur le site') : L('Afficher sur le site')}
                     disabled={busy}
                     onClick={() => {
                       if (isLastRequired(row)) {
                         setSuccess('');
-                        setError('Le site a besoin d’au moins un élément visible dans cette liste.');
+                        setError(L('Le site a besoin d’au moins un élément visible dans cette liste.'));
                         return;
                       }
                       void run(
                         () => saveItems([{ ...row, visible: !row.visible }]),
                         row.visible
-                          ? `« ${title} » est masqué sur le site.`
-                          : `« ${title} » est de nouveau affiché sur le site.`,
+                          ? L('« {0} » est masqué sur le site.', title)
+                          : L('« {0} » est de nouveau affiché sur le site.', title),
                       );
                     }}
                     className={`mr-auto inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium disabled:opacity-40 ${
@@ -300,15 +301,15 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
                     ) : (
                       <EyeOff className="h-5 w-5" aria-hidden="true" />
                     )}
-                    {row.visible ? 'Visible' : 'Masqué'}
+                    {row.visible ? L('Visible') : L('Masqué')}
                   </button>
                   {search ? null : (
                     <>
-                      <IconButton label={`Monter ${title}`} disabled={busy || index === 0} onClick={() => move(index, -1)}>
+                      <IconButton label={L('Monter {0}', title)} disabled={busy || index === 0} onClick={() => move(index, -1)}>
                         <ArrowUp className="h-5 w-5" />
                       </IconButton>
                       <IconButton
-                        label={`Descendre ${title}`}
+                        label={L('Descendre {0}', title)}
                         disabled={busy || index === rows.length - 1}
                         onClick={() => move(index, 1)}
                       >
@@ -317,16 +318,16 @@ export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelPr
                     </>
                   )}
                   <IconButton
-                    label={`Supprimer ${title}`}
+                    label={L('Supprimer {0}', title)}
                     disabled={busy}
                     onClick={() => {
                       if (isLastRequired(row)) {
                         setSuccess('');
-                        setError('Le site a besoin d’au moins un élément visible dans cette liste.');
+                        setError(L('Le site a besoin d’au moins un élément visible dans cette liste.'));
                         return;
                       }
-                      if (!window.confirm(`Supprimer définitivement « ${title} » ?`)) return;
-                      void run(() => deleteItem(row.collection, row.id), `« ${title} » est supprimé.`);
+                      if (!window.confirm(L('Supprimer définitivement « {0} » ?', title))) return;
+                      void run(() => deleteItem(row.collection, row.id), L('« {0} » est supprimé.', title));
                     }}
                   >
                     <Trash2 className="h-5 w-5" />
@@ -390,7 +391,11 @@ function ItemForm({
   onSave: (data: ItemData) => Promise<void>;
 }) {
   const [data, setData] = useState<ItemData>(() => ({ ...BLANK_ITEMS[config.name], ...row.data }));
+  const [lang, setLang] = useState<'en' | 'fr'>('en');
   const [dirty, setDirty] = useState(false);
+  const translatable = TRANSLATABLE_FIELDS[config.name] as readonly string[];
+  const frenchFields = config.fields.filter((field) => translatable.includes(field.name));
+  const frenchData = (data.fr && typeof data.fr === 'object' ? data.fr : {}) as ItemData;
   const [uploads, setUploads] = useState(0);
   const [missing, setMissing] = useState('');
 
@@ -409,6 +414,20 @@ function ItemForm({
     setData((prev) => ({ ...prev, [name]: value }));
   };
 
+  const updateFrench = (name: string, value: unknown) => {
+    setDirty(true);
+    setData((prev) => {
+      const fr = (prev.fr && typeof prev.fr === 'object' ? prev.fr : {}) as ItemData;
+      return { ...prev, fr: { ...fr, [name]: value } };
+    });
+  };
+
+  /** What the French site shows while a field has no translation. */
+  const frenchFallback = (name: string): string => {
+    const value = frenchField(config.name, { ...data, fr: undefined, id: row.id }, name);
+    return Array.isArray(value) ? value.join('\n') : String(value ?? '');
+  };
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     const clean: ItemData = { ...data };
@@ -421,10 +440,22 @@ function ItemForm({
     }
     const empty = config.fields.filter((field) => field.required && !clean[field.name]);
     if (empty.length > 0) {
-      setMissing(`À compléter : ${empty.map((field) => field.label).join(', ')}.`);
+      setMissing(L('À compléter : {0}.', empty.map((field) => L(field.label)).join(', ')));
       return;
     }
     if ('imageAlt' in clean && !clean.imageAlt) clean.imageAlt = clean[config.titleField];
+    // Only the translated fields are kept: an empty one shows the fallback.
+    const fr: ItemData = {};
+    for (const [name, value] of Object.entries(frenchData)) {
+      if (Array.isArray(value)) {
+        const lines = value.map((line) => String(line).trim()).filter(Boolean);
+        if (lines.length) fr[name] = lines;
+      } else if (typeof value === 'string' && value.trim()) {
+        fr[name] = value.trim();
+      }
+    }
+    if (Object.keys(fr).length) clean.fr = fr;
+    else delete clean.fr;
     setMissing('');
     void onSave(clean);
   };
@@ -453,9 +484,9 @@ function ItemForm({
                 onChange={(event) => onChange(event.target.checked)}
                 className="h-5 w-5 accent-[#B07C16]"
               />
-              {field.label}
+              {L(field.label)}
             </label>
-            {field.hint ? <p className="mt-1 text-xs text-[#7A6332]">{field.hint}</p> : null}
+            {field.hint ? <p className="mt-1 text-xs text-[#7A6332]">{L(field.hint)}</p> : null}
           </div>
         );
       case 'lines':
@@ -471,15 +502,15 @@ function ItemForm({
       case 'icon':
         return (
           <FieldShell {...common}>
-            <div role="radiogroup" aria-label={field.label} className="flex flex-wrap gap-2">
+            <div role="radiogroup" aria-label={L(field.label)} className="flex flex-wrap gap-2">
               {(Object.keys(ICON_LABELS) as SiteIconKey[]).map((icon) => (
                 <button
                   key={icon}
                   type="button"
                   role="radio"
                   aria-checked={value === icon}
-                  aria-label={ICON_LABELS[icon]}
-                  title={ICON_LABELS[icon]}
+                  aria-label={L(ICON_LABELS[icon])}
+                  title={L(ICON_LABELS[icon])}
                   onClick={() => onChange(icon)}
                   className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border transition-colors ${
                     value === icon
@@ -523,7 +554,7 @@ function ItemForm({
   };
 
   const cancel = () => {
-    if (dirty && !window.confirm('Quitter sans enregistrer vos modifications ?')) return;
+    if (dirty && !window.confirm(L('Quitter sans enregistrer vos modifications ?'))) return;
     onCancel();
   };
 
@@ -535,21 +566,57 @@ function ItemForm({
         className="mb-4 inline-flex min-h-10 cursor-pointer items-center gap-2 text-sm text-[#5E4A22] hover:text-[#8A5A00]"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        {config.label}
+        {L(config.label)}
       </button>
       <PanelHeader title={isNew ? config.addLabel : text(row.data, config.titleField) || 'Modifier'} />
 
+      {frenchFields.length > 0 ? (
+        <div className="mb-6 space-y-3 border-b border-[#C9962E]/35 pb-6">
+          <Segmented
+            label="Langue du contenu"
+            value={lang}
+            options={[
+              { value: 'en', label: 'Anglais (originale)' },
+              { value: 'fr', label: 'Français' },
+            ]}
+            onChange={setLang}
+          />
+          {lang === 'fr' ? (
+            <p className="text-sm text-[#5E4A22]">
+              {L(
+                'Ce que les visiteurs voient quand ils choisissent FR sur le site. Un champ laissé vide affiche le texte grisé : la traduction prévue, ou le texte anglais. Les photos, prix et réglages sont communs aux deux langues.',
+              )}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
       <div className="space-y-5">
-        {config.fields.map((field) => (
-          <div key={field.name}>{renderField(field)}</div>
-        ))}
+        {lang === 'fr'
+          ? frenchFields.map((field) => {
+              const value = frenchData[field.name];
+              return (
+                <div key={`fr-${field.name}`}>
+                  <TextField
+                    label={field.label}
+                    hint={field.kind === 'lines' ? 'Un point par ligne.' : undefined}
+                    long={field.kind === 'long' || field.kind === 'lines'}
+                    max={field.kind === 'lines' ? 2000 : field.max}
+                    placeholder={frenchFallback(field.name)}
+                    value={Array.isArray(value) ? value.join('\n') : String(value ?? '')}
+                    onChange={(next) => updateFrench(field.name, field.kind === 'lines' ? next.split('\n') : next)}
+                  />
+                </div>
+              );
+            })
+          : config.fields.map((field) => <div key={field.name}>{renderField(field)}</div>)}
       </div>
 
       <SaveBar>
         {missing || error ? <Notice tone="error">{missing || error}</Notice> : null}
         <div className="flex flex-wrap gap-3">
           <Button type="submit" tone="primary" className="flex-1 sm:flex-none" disabled={saving || uploads > 0}>
-            {saving ? 'Enregistrement…' : 'Enregistrer'}
+            {saving ? L('Enregistrement…') : L('Enregistrer')}
           </Button>
           <Button onClick={cancel} disabled={saving}>
             Annuler

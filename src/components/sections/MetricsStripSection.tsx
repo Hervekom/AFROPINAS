@@ -1,5 +1,6 @@
 import { STUDIO_METRICS } from '../../data/brand';
 import { SiteIcon } from '../brand/SiteIcon';
+import { tr } from '../../lib/i18n';
 
 // Columns on large screens, by number of entries.
 const METRIC_COLUMNS = ['', 'lg:grid-cols-1', 'lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4'];
@@ -9,7 +10,7 @@ export function MetricsStripSection() {
 
   return (
     <section
-      aria-label="AFROPINAS studio highlights"
+      aria-label={tr('AFROPINAS studio highlights')}
       className="luxury-veined-band border-y border-[#D4AA56]/30"
     >
       <div className="mx-auto max-w-6xl px-5 py-7 sm:px-6 sm:py-9 lg:px-8">

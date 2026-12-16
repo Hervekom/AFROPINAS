@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import { t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
+import { tr } from '../../lib/i18n';
 
 interface AboutBranchesSplitSectionProps {
   onOpenBooking: (branchId?: string) => void;
@@ -23,7 +24,7 @@ export function AboutBranchesSplitSection({
                   loading="lazy"
                   decoding="async"
               src={t('image.about')}
-              alt="AFROPINAS luxury black-and-gold salon interior"
+              alt={tr('AFROPINAS luxury black-and-gold salon interior')}
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-center"
             />
@@ -67,7 +68,7 @@ export function AboutBranchesSplitSection({
                   loading="lazy"
                   decoding="async"
               src={t('image.studios')}
-              alt="AFROPINAS Barbershop tailored fade and grooming craft"
+              alt={tr('AFROPINAS Barbershop tailored fade and grooming craft')}
               referrerPolicy="no-referrer"
               className="pointer-events-none absolute inset-y-0 right-0 h-full w-3/4 object-cover object-top"
             />

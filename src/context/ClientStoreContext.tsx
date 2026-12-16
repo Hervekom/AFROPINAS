@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, type ProductItem } from '../data/brand';
 import { supabase } from '../lib/supabase';
+import { tr } from '../lib/i18n';
 
 export interface CartItem {
   productId: string;
@@ -89,9 +90,10 @@ interface ClientStoreContextValue {
 
 const GUEST_CART_KEY = 'afropinas_cart_guest_v1';
 const GUEST_RESERVATIONS_KEY = 'afropinas_reservations_guest_v1';
-const ACCOUNTS_UNAVAILABLE =
-  'Client accounts are temporarily unavailable. You can still book as a guest.';
-const GENERIC_ERROR = 'Something went wrong. Please check your connection and try again.';
+// Functions, so that the message follows the language chosen on the page.
+const ACCOUNTS_UNAVAILABLE = () =>
+  tr('Client accounts are temporarily unavailable. You can still book as a guest.');
+const GENERIC_ERROR = () => tr('Something went wrong. Please check your connection and try again.');
 
 const ClientStoreContext = createContext<ClientStoreContextValue | null>(null);
 
@@ -383,22 +385,22 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
       const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
       if (cleanName.length < 2) {
-        return { ok: false, error: 'Please enter your full name (at least 2 characters).' };
+        return { ok: false, error: tr('Please enter your full name (at least 2 characters).') };
       }
       if (!emailPattern.test(cleanEmail)) {
-        return { ok: false, error: 'Please enter a valid email address.' };
+        return { ok: false, error: tr('Please enter a valid email address.') };
       }
       if (digitsOnly.length < 10 || digitsOnly.length > 15) {
         return {
           ok: false,
-          error: 'Please enter a valid 10–15 digit phone or WhatsApp number.',
+          error: tr('Please enter a valid 10–15 digit phone or WhatsApp number.'),
         };
       }
       if (input.password.length < 6) {
-        return { ok: false, error: 'Password must be at least 6 characters.' };
+        return { ok: false, error: tr('Password must be at least 6 characters.') };
       }
 
-      if (!supabase) return { ok: false, error: ACCOUNTS_UNAVAILABLE };
+      if (!supabase) return { ok: false, error: ACCOUNTS_UNAVAILABLE() };
 
       const { data, error } = await supabase.auth.signUp({
         email: cleanEmail,
@@ -416,14 +418,14 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
         if (error.code === 'user_already_exists') {
           return {
             ok: false,
-            error: 'An account with this email already exists. Please sign in instead.',
+            error: tr('An account with this email already exists. Please sign in instead.'),
           };
         }
         if (error.code === 'weak_password') {
-          return { ok: false, error: 'Please choose a stronger password.' };
+          return { ok: false, error: tr('Please choose a stronger password.') };
         }
         console.error('Sign-up failed:', error.message);
-        return { ok: false, error: GENERIC_ERROR };
+        return { ok: false, error: GENERIC_ERROR() };
       }
       return { ok: true, needsEmailConfirmation: !data.session };
     },
@@ -434,10 +436,10 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
     async (input: LoginInput): Promise<ActionResult> => {
       const cleanEmail = input.email.trim().toLowerCase();
       if (!cleanEmail || !input.password) {
-        return { ok: false, error: 'Please enter both your email and password.' };
+        return { ok: false, error: tr('Please enter both your email and password.') };
       }
 
-      if (!supabase) return { ok: false, error: ACCOUNTS_UNAVAILABLE };
+      if (!supabase) return { ok: false, error: ACCOUNTS_UNAVAILABLE() };
 
       const { error } = await supabase.auth.signInWithPassword({
         email: cleanEmail,
@@ -445,13 +447,13 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
       });
       if (!error) return { ok: true };
       if (error.code === 'invalid_credentials') {
-        return { ok: false, error: 'Invalid email or password.' };
+        return { ok: false, error: tr('Invalid email or password.') };
       }
       if (error.code === 'email_not_confirmed') {
-        return { ok: false, error: 'Please confirm your email address first, then sign in.' };
+        return { ok: false, error: tr('Please confirm your email address first, then sign in.') };
       }
       console.error('Sign-in failed:', error.message);
-      return { ok: false, error: GENERIC_ERROR };
+      return { ok: false, error: GENERIC_ERROR() };
     },
     [],
   );
@@ -465,19 +467,19 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
   const updateProfile = useCallback(
     async (input: UpdateProfileInput): Promise<ActionResult> => {
       if (!supabase || !currentUser) {
-        return { ok: false, error: 'You must be signed in to update your profile.' };
+        return { ok: false, error: tr('You must be signed in to update your profile.') };
       }
       const cleanName = input.fullName.trim();
       const cleanPhone = input.phone.trim();
       const digitsOnly = cleanPhone.replace(/\D/g, '');
 
       if (cleanName.length < 2) {
-        return { ok: false, error: 'Please enter your full name (at least 2 characters).' };
+        return { ok: false, error: tr('Please enter your full name (at least 2 characters).') };
       }
       if (digitsOnly.length < 10 || digitsOnly.length > 15) {
         return {
           ok: false,
-          error: 'Please enter a valid 10–15 digit phone or WhatsApp number.',
+          error: tr('Please enter a valid 10–15 digit phone or WhatsApp number.'),
         };
       }
 
@@ -491,7 +493,7 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
         .eq('id', currentUser.id);
       if (error) {
         console.error('Could not save the profile:', error.message);
-        return { ok: false, error: GENERIC_ERROR };
+        return { ok: false, error: GENERIC_ERROR() };
       }
 
       setCurrentUser((prev) =>

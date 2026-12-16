@@ -31,6 +31,7 @@ import { JournalPanel } from './JournalPanel';
 import { ReviewsPanel } from './ReviewsPanel';
 import { TextsPanel } from './TextsPanel';
 import { countNew, db } from './api';
+import { getAdminLang, L, setAdminLang, type AdminLang } from './i18n';
 import { Badge, Button, Loading, Notice, PanelHeader, TextField } from './ui';
 
 type Access = 'checking' | 'signed-out' | 'not-admin' | 'not-ready' | 'admin';
@@ -130,7 +131,7 @@ export default function AdminApp() {
     return (
       <Centered>
         <Notice tone="error">
-          La base de données n’est pas configurée. L’espace admin ne peut pas fonctionner sans elle.
+          {L('La base de données n’est pas configurée. L’espace admin ne peut pas fonctionner sans elle.')}
         </Notice>
       </Centered>
     );
@@ -146,11 +147,11 @@ export default function AdminApp() {
   if (access === 'signed-out') return <SignInForm />;
   return (
     <Centered>
-      <h1 className="mb-4 font-display text-3xl text-[#2B1D06]">Accès refusé</h1>
+      <h1 className="mb-4 font-display text-3xl text-[#2B1D06]">{L('Accès refusé')}</h1>
       <Notice tone="error">
         {access === 'not-admin'
-          ? 'Ce compte n’est pas administrateur du site.'
-          : 'Vos droits n’ont pas pu être vérifiés. Vérifiez votre connexion et que la base de données est à jour, puis rechargez la page.'}
+          ? L('Ce compte n’est pas administrateur du site.')
+          : L('Vos droits n’ont pas pu être vérifiés. Vérifiez votre connexion et que la base de données est à jour, puis rechargez la page.')}
       </Notice>
       <Button className="mt-5" onClick={() => void db().auth.signOut({ scope: 'local' })}>
         Se connecter avec un autre compte
@@ -162,7 +163,12 @@ export default function AdminApp() {
 function Centered({ children }: { children: React.ReactNode }) {
   return (
     <main className="gold-header flex min-h-screen items-center justify-center px-4 py-10 text-[#2B1D06]">
-      <div className="w-full max-w-sm rounded-3xl bg-[#FFFFFF] p-6 shadow-[0_12px_40px_rgba(90,58,0,0.35)] sm:p-8">{children}</div>
+      <div className="w-full max-w-sm rounded-3xl bg-[#FFFFFF] p-6 shadow-[0_12px_40px_rgba(90,58,0,0.35)] sm:p-8">
+        <div className="mb-5 flex justify-end">
+          <AdminLanguageSwitch />
+        </div>
+        {children}
+      </div>
     </main>
   );
 }
@@ -176,7 +182,7 @@ function SignInForm() {
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (!email.trim() || !password) {
-      setError('Entrez votre e-mail et votre mot de passe.');
+      setError(L('Entrez votre e-mail et votre mot de passe.'));
       return;
     }
     setBusy(true);
@@ -188,17 +194,17 @@ function SignInForm() {
     if (!signInError) return;
     setBusy(false);
     if (signInError.code === 'invalid_credentials') {
-      setError('E-mail ou mot de passe incorrect.');
+      setError(L('E-mail ou mot de passe incorrect.'));
     } else {
       console.error('Sign-in failed:', signInError.message);
-      setError('La connexion a échoué. Vérifiez votre connexion internet, puis réessayez.');
+      setError(L('La connexion a échoué. Vérifiez votre connexion internet, puis réessayez.'));
     }
   };
 
   return (
     <Centered>
       <h1 className="font-display text-4xl font-medium text-[#8A5A00]">AFROPINAS</h1>
-      <p className="mt-1 mb-7 text-sm text-[#5E4A22]">Espace d’administration du site</p>
+      <p className="mt-1 mb-7 text-sm text-[#5E4A22]">{L('Espace d’administration du site')}</p>
       <form onSubmit={handleSubmit} className="space-y-4" noValidate>
         <TextField label="E-mail" type="email" autoComplete="username" value={email} onChange={setEmail} />
         <TextField
@@ -210,7 +216,7 @@ function SignInForm() {
         />
         {error ? <Notice tone="error">{error}</Notice> : null}
         <Button type="submit" tone="primary" className="w-full" disabled={busy}>
-          {busy ? 'Connexion…' : 'Se connecter'}
+          {busy ? L('Connexion…') : L('Se connecter')}
         </Button>
       </form>
     </Centered>
@@ -246,7 +252,7 @@ function Dashboard() {
   }, [dirty]);
 
   const canLeave = useCallback(
-    () => !dirty || window.confirm('Quitter sans enregistrer vos modifications ?'),
+    () => !dirty || window.confirm(L('Quitter sans enregistrer vos modifications ?')),
     [dirty],
   );
 
@@ -278,13 +284,19 @@ function Dashboard() {
     <div className="min-h-screen bg-[#FFF8E6] text-[#2B1D06] lg:grid lg:grid-cols-[250px_1fr]">
       <header className="gold-header sticky top-0 z-20 flex items-center justify-between gap-3 px-4 py-2 shadow-[0_2px_10px_rgba(138,90,0,0.3)] lg:hidden">
         <p className="font-display text-2xl font-semibold text-[#2B1D06]">AFROPINAS</p>
-        <SiteLink />
+        <div className="flex items-center gap-2">
+          <AdminLanguageSwitch canLeave={canLeave} />
+          <SiteLink />
+        </div>
       </header>
 
       <aside className="gold-header hidden lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:overflow-y-auto">
         <div className="px-5 pt-6 pb-4">
           <p className="mb-3 font-display text-3xl font-semibold text-[#2B1D06]">AFROPINAS</p>
-          <SiteLink />
+          <div className="flex flex-wrap items-center gap-2">
+            <SiteLink />
+            <AdminLanguageSwitch canLeave={canLeave} />
+          </div>
         </div>
         <nav aria-label="Administration" className="flex flex-1 flex-col gap-1 px-3 pb-6">
           {SIDEBAR.map((item) => (
@@ -300,7 +312,7 @@ function Dashboard() {
               }`}
             >
               <item.icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="flex-1">{item.label}</span>
+              <span className="flex-1">{L(item.label)}</span>
               <Badge count={badges[item.id]} />
             </button>
           ))}
@@ -310,7 +322,7 @@ function Dashboard() {
             className="mt-auto flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium text-[#2B1D06] hover:bg-[#FFFFFF]/40"
           >
             <LogOut className="h-5 w-5" aria-hidden="true" />
-            Déconnexion
+            {L('Déconnexion')}
           </button>
         </nav>
       </aside>
@@ -343,7 +355,7 @@ function Dashboard() {
       </main>
 
       <nav
-        aria-label="Menu principal"
+        aria-label={L('Menu principal')}
         className="fixed inset-x-0 bottom-0 z-20 grid h-17 grid-cols-5 border-t-2 border-[#C9962E] bg-[#FFFFFF] shadow-[0_-3px_12px_rgba(138,90,0,0.18)] lg:hidden"
       >
         {BOTTOM_BAR.map((item) => {
@@ -369,7 +381,7 @@ function Dashboard() {
                   <Badge count={badges[item.id]} />
                 </span>
               </span>
-              <span className="max-w-full truncate">{item.label}</span>
+              <span className="max-w-full truncate">{L(item.label)}</span>
             </button>
           );
         })}
@@ -387,7 +399,7 @@ function SiteLink() {
       className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#2B1D06] px-4 text-sm font-medium whitespace-nowrap text-[#F7DF9C] hover:bg-[#46300B]"
     >
       <ExternalLink className="h-4 w-4" aria-hidden="true" />
-      Voir le site
+      {L('Voir le site')}
     </a>
   );
 }
@@ -403,11 +415,11 @@ function PasswordPanel() {
     event.preventDefault();
     setSuccess(false);
     if (password.length < 10) {
-      setError('Choisissez un mot de passe d’au moins 10 caractères.');
+      setError(L('Choisissez un mot de passe d’au moins 10 caractères.'));
       return;
     }
     if (password !== again) {
-      setError('Les deux mots de passe sont différents.');
+      setError(L('Les deux mots de passe sont différents.'));
       return;
     }
     setBusy(true);
@@ -418,8 +430,8 @@ function PasswordPanel() {
       console.error('Could not change the password:', updateError.message);
       setError(
         updateError.code === 'same_password'
-          ? 'Ce mot de passe est déjà le vôtre. Choisissez-en un autre.'
-          : 'Le changement a échoué. Déconnectez-vous, reconnectez-vous, puis réessayez.',
+          ? L('Ce mot de passe est déjà le vôtre. Choisissez-en un autre.')
+          : L('Le changement a échoué. Déconnectez-vous, reconnectez-vous, puis réessayez.'),
       );
       return;
     }
@@ -449,8 +461,43 @@ function PasswordPanel() {
       {error ? <Notice tone="error">{error}</Notice> : null}
       {success ? <Notice tone="success">Votre mot de passe est changé.</Notice> : null}
       <Button type="submit" tone="primary" disabled={busy}>
-        {busy ? 'Enregistrement…' : 'Changer le mot de passe'}
+        {busy ? L('Enregistrement…') : L('Changer le mot de passe')}
       </Button>
     </form>
+  );
+}
+
+const ADMIN_LANGS: Array<{ lang: AdminLang; label: string; name: string }> = [
+  { lang: 'fr', label: 'FR', name: 'Français' },
+  { lang: 'en', label: 'EN', name: 'English' },
+];
+
+/** FR | EN buttons. The admin area is drawn again in the chosen language. */
+function AdminLanguageSwitch({ canLeave = () => true }: { canLeave?: () => boolean }) {
+  const current = getAdminLang();
+  return (
+    <div
+      role="group"
+      aria-label={L('Langue de l’administration')}
+      className="inline-flex min-h-11 items-center rounded-xl border border-[#2B1D06]/25 bg-[#FFFFFF]/60 p-1"
+    >
+      {ADMIN_LANGS.map((item) => (
+        <button
+          key={item.lang}
+          type="button"
+          lang={item.lang}
+          aria-pressed={item.lang === current}
+          title={item.name}
+          onClick={() => {
+            if (item.lang !== current && canLeave()) setAdminLang(item.lang);
+          }}
+          className={`inline-flex min-h-9 min-w-10 cursor-pointer items-center justify-center rounded-lg px-2 text-xs font-bold tracking-wide ${
+            item.lang === current ? 'bg-[#2B1D06] text-[#F7DF9C]' : 'text-[#2B1D06] hover:bg-[#FFFFFF]'
+          }`}
+        >
+          {item.label}
+        </button>
+      ))}
+    </div>
   );
 }

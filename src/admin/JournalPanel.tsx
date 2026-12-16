@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { SITE_TEXT_GROUPS, type SiteTextField } from '../data/siteTexts';
+import { FR_PREFIX, SITE_TEXT_GROUPS, type SiteTextField } from '../data/siteTexts';
 import { COLLECTION_CONFIGS } from './collections';
 import { STATUS_LABELS } from './InboxPanel';
 import { REVIEW_STATUS } from './ReviewsPanel';
 import { errorText, JOURNAL_PAGE, listJournal, listJournalActors, type JournalActor, type JournalRow } from './api';
 import { Button, Loading, Notice, PanelHeader, SelectField } from './ui';
+import { adminLocale, L } from './i18n';
 
 const ACTIONS: Record<JournalRow['action'], string> = {
   INSERT: 'a ajouté',
@@ -36,6 +37,7 @@ const COMMON_FIELDS: Record<string, string> = {
   service: 'Service',
   preferred_date: 'Date souhaitée',
   time_window: 'Moment souhaité',
+  fr: 'Version française',
 };
 
 // Technical values that mean nothing to the reader.
@@ -50,19 +52,26 @@ const TEXT_FIELDS = new Map<string, { group: string; field: SiteTextField }>(
 );
 
 function actorLabel(actor: JournalActor): string {
-  if (!actor.actor_id) return 'Tableau de bord Supabase';
+  if (!actor.actor_id) return L('Tableau de bord Supabase');
   if (actor.actor_name && actor.actor_email) return `${actor.actor_name} (${actor.actor_email})`;
-  return actor.actor_email ?? actor.actor_name ?? 'Compte supprimé';
+  return actor.actor_email ?? actor.actor_name ?? L('Compte supprimé');
+}
+
+/** A site text, or its French version stored under "fr:" + its key. */
+function textField(key: string): { group: string; field: SiteTextField; french: boolean } | undefined {
+  const french = key.startsWith(FR_PREFIX);
+  const text = TEXT_FIELDS.get(french ? key.slice(FR_PREFIX.length) : key);
+  return text ? { ...text, french } : undefined;
 }
 
 function fieldLabel(row: JournalRow, name: string): string {
   const config = COLLECTION_CONFIGS.find((item) => item.name === row.section);
-  return config?.fields.find((field) => field.name === name)?.label ?? COMMON_FIELDS[name] ?? name;
+  return L(config?.fields.find((field) => field.name === name)?.label ?? COMMON_FIELDS[name] ?? name);
 }
 
 function isImage(row: JournalRow, name: string): boolean {
   if (row.section === 'site_texts') {
-    return name === 'value' && TEXT_FIELDS.get(row.item_id)?.field.kind === 'image';
+    return name === 'value' && textField(row.item_id)?.field.kind === 'image';
   }
   const config = COLLECTION_CONFIGS.find((item) => item.name === row.section);
   return config?.fields.find((field) => field.name === name)?.kind === 'image';
@@ -73,28 +82,38 @@ function isEmpty(value: unknown): boolean {
 }
 
 function Value({ row, name, value }: { row: JournalRow; name: string; value: unknown }) {
-  if (isEmpty(value)) return <em className="text-[#7A6332]">vide</em>;
-  if (typeof value === 'boolean') return value ? 'Oui' : 'Non';
+  if (isEmpty(value)) return <em className="text-[#7A6332]">{L('vide')}</em>;
+  if (typeof value === 'boolean') return value ? L('Oui') : L('Non');
   if (isImage(row, name)) {
     return (
       <img src={String(value)} alt="" loading="lazy" className="h-16 w-20 rounded-lg border border-[#C9962E]/45 object-cover" />
     );
   }
-  if (name === 'status') return STATUSES[row.section]?.[String(value)] ?? String(value);
+  if (name === 'status') return L(STATUSES[row.section]?.[String(value)] ?? String(value));
   if (Array.isArray(value)) return value.join('\n');
+  // The French version of an entry: one line per translated field.
+  if (typeof value === 'object') {
+    return Object.entries(value as Record<string, unknown>)
+      .filter(([, part]) => !isEmpty(part))
+      .map(([field, part]) => `${fieldLabel(row, field)} : ${Array.isArray(part) ? part.join(', ') : String(part)}`)
+      .join('\n');
+  }
   return String(value);
 }
 
 function Entry({ row: saved }: { row: JournalRow }) {
-  const text = saved.section === 'site_texts' ? TEXT_FIELDS.get(saved.item_id) : undefined;
-  // The database only stores changed texts: without one, the website shows the original.
-  const original: JournalRow['new_values'] = text ? { value: text.field.value } : null;
+  const text = saved.section === 'site_texts' ? textField(saved.item_id) : undefined;
+  // The database only stores changed texts: without one, the website shows the original,
+  // or for a French text, the built-in translation.
+  const original: JournalRow['new_values'] = text && !text.french ? { value: text.field.value } : null;
   const row = {
     ...saved,
     old_values: saved.old_values ?? original,
     new_values: saved.new_values ?? original,
   };
-  const label = text ? `${text.group} : ${text.field.label}` : row.item_label || row.item_id;
+  const label = text
+    ? `${L(text.group)} : ${L(text.field.label)}${text.french ? ` (${L('français')})` : ''}`
+    : row.item_label || row.item_id;
   const names = [
     ...new Set([...Object.keys(row.old_values ?? {}), ...Object.keys(row.new_values ?? {})]),
   ].filter(
@@ -103,24 +122,32 @@ function Entry({ row: saved }: { row: JournalRow }) {
       !(isEmpty(row.old_values?.[name]) && isEmpty(row.new_values?.[name])),
   );
   // Saving a text for the first time replaces the original one, it adds nothing.
-  const action = !text || row.action === 'UPDATE' ? ACTIONS[row.action] : row.action === 'INSERT' ? ACTIONS.UPDATE : 'a remis la version d’origine de';
+  const action = L(
+    !text || row.action === 'UPDATE'
+      ? ACTIONS[row.action]
+      : row.action === 'INSERT'
+        ? ACTIONS.UPDATE
+        : text.french
+          ? 'a effacé la traduction de'
+          : 'a remis la version d’origine de',
+  );
 
   return (
     <li className="rounded-2xl border border-[#C9962E]/35 bg-[#FFFFFF] p-4 shadow-[0_2px_8px_rgba(138,90,0,0.08)]">
       <p className="text-xs text-[#7A6332]">
         <time dateTime={row.created_at}>
-          {new Date(row.created_at).toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'medium' })}
+          {new Date(row.created_at).toLocaleString(adminLocale(), { dateStyle: 'full', timeStyle: 'medium' })}
         </time>
       </p>
       <p className="mt-1 text-sm break-words text-[#2B1D06]">
         <strong className="font-semibold">{actorLabel(row)}</strong> {action}{' '}
         <strong className="font-semibold">« {label} »</strong>
       </p>
-      <p className="mt-0.5 text-xs font-medium text-[#8A5A00]">{SECTIONS[row.section] ?? row.section}</p>
+      <p className="mt-0.5 text-xs font-medium text-[#8A5A00]">{L(SECTIONS[row.section] ?? row.section)}</p>
       {names.length > 0 ? (
         <details className="mt-2">
           <summary className="flex min-h-11 w-fit cursor-pointer items-center text-sm font-medium text-[#6B4500] underline">
-            Voir le détail
+            {L('Voir le détail')}
           </summary>
           <dl className="space-y-3 border-t border-[#C9962E]/30 pt-3 text-sm">
             {names.map((name) => (
@@ -129,13 +156,13 @@ function Entry({ row: saved }: { row: JournalRow }) {
                 <dd className="mt-1 grid gap-2 break-words whitespace-pre-wrap text-[#2B1D06] sm:grid-cols-2">
                   {row.old_values ? (
                     <div className="min-w-0 rounded-lg bg-[#FDECE8] p-2.5">
-                      <span className="block text-xs text-[#8C1D13]">Avant</span>
+                      <span className="block text-xs text-[#8C1D13]">{L('Avant')}</span>
                       <Value row={row} name={name} value={row.old_values?.[name]} />
                     </div>
                   ) : null}
                   {row.new_values ? (
                     <div className="min-w-0 rounded-lg bg-[#EAF6E6] p-2.5">
-                      <span className="block text-xs text-[#22571D]">Après</span>
+                      <span className="block text-xs text-[#22571D]">{L('Après')}</span>
                       <Value row={row} name={name} value={row.new_values?.[name]} />
                     </div>
                   ) : null}
@@ -214,7 +241,7 @@ export function JournalPanel() {
       </div>
       {rows?.length === 0 ? (
         <p className="rounded-xl border border-dashed border-[#C9962E]/60 px-5 py-10 text-center text-sm text-[#5E4A22]">
-          Aucune action enregistrée pour le moment.
+          {L('Aucune action enregistrée pour le moment.')}
         </p>
       ) : null}
       {rows ? (
@@ -233,7 +260,7 @@ export function JournalPanel() {
       ) : null}
       {rows && !complete ? (
         <Button className="mt-5 w-full" disabled={busy} onClick={() => void showMore()}>
-          {busy ? 'Chargement…' : 'Afficher les actions plus anciennes'}
+          {busy ? L('Chargement…') : L('Afficher les actions plus anciennes')}
         </Button>
       ) : null}
     </section>

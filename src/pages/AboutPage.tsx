@@ -8,6 +8,7 @@ import { TeamSection } from '../components/sections/TeamSection';
 import { BranchHours } from '../components/brand/BranchHours';
 import { BRANCH_LOCATIONS } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
+import { tr } from '../lib/i18n';
 
 interface AboutPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
@@ -60,7 +61,7 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
       {/* Dedicated Pasig & Taguig Locations Grid */}
       <TeamSection />
 
-      <section id="locations" aria-label="AFROPINAS locations" className="bg-[#050403] pb-14 sm:pb-18">
+      <section id="locations" aria-label={tr('AFROPINAS locations')} className="bg-[#050403] pb-14 sm:pb-18">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="text-[11px] font-medium tracking-[0.24em] text-[#D4AA56] uppercase">
@@ -121,7 +122,7 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
                       className="inline-flex items-center gap-1.5 hover:text-[#E8C97E]"
                     >
                       <Mail className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
-                      <span>Email</span>
+                      <span>{tr('Email')}</span>
                     </a>
                   </div>
 

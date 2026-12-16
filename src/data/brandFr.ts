@@ -1,0 +1,336 @@
+// Built-in French version of the default entries of brand.ts, by list and id.
+// A French text typed in the admin area replaces them; a field whose English
+// text was changed in the admin area is shown in English until it is translated.
+
+type Translations = Record<string, Record<string, Record<string, string | string[]>>>;
+
+export const BRAND_FR: Translations = {
+  trust: {
+    products: { topLabel: 'PRODUITS', bottomLabel: 'DE QUALITÉ' },
+    stylists: { topLabel: 'EXPERTS', bottomLabel: 'PROFESSIONNELS' },
+    hygiene: { topLabel: 'HYGIÈNE', bottomLabel: '& SÉCURITÉ' },
+    craft: { topLabel: 'SAVOIR-FAIRE', bottomLabel: 'AFRICAIN & PHILIPPIN' },
+    clients: { bottomLabel: 'CLIENTS RAVIS' },
+  },
+  showcase: {
+    'hair-styling': {
+      shortTitleTop: 'SOINS',
+      shortTitleBottom: '& COIFFURE',
+      imageAlt: 'Coloration, gloss et soins réparateurs au salon AFROPINAS',
+    },
+    'african-braids': {
+      shortTitleTop: 'COIFFURES',
+      shortTitleBottom: 'AFRICAINES',
+      imageAlt: 'Tresses sans nœuds soignées réalisées chez AFROPINAS',
+    },
+    'makeup-beauty': {
+      shortTitleTop: 'MAQUILLAGE',
+      shortTitleBottom: '& BEAUTÉ',
+      imageAlt: 'Maquillage éditorial de luxe chez AFROPINAS',
+    },
+    'nail-art': {
+      shortTitleTop: 'NAIL ART',
+      shortTitleBottom: '& EXTENSIONS',
+      imageAlt: 'Ongles sculptés bordeaux et chrome doré champagne',
+    },
+    'body-spa': {
+      shortTitleTop: 'SPA CORPS',
+      shortTitleBottom: '& VISAGE',
+      imageAlt: 'Massage spa à la bougie et gommage botanique du corps',
+    },
+    'barber-studio': {
+      shortTitleTop: 'BARBIER &',
+      shortTitleBottom: 'STUDIO PHOTO',
+      imageAlt: 'Dégradés précis et soins de barbe au barbier AFROPINAS',
+    },
+  },
+  branches: {
+    pasig: {
+      name: 'AFROPINAS, salon phare',
+      address: 'ACM Building, rez-de-chaussée, De Castro, Pasig',
+      specialty: 'Salon complet, coiffures africaines, ongles, maquillage, spa et studio photo',
+      availabilityNote: 'Sur rendez-vous ou sans rendez-vous',
+    },
+    taguig: {
+      specialty: 'Dégradés précis, soins de barbe, tresses et coiffure homme',
+      availabilityNote: 'Sur rendez-vous ou sans rendez-vous',
+    },
+  },
+  metrics: {
+    clients: { label: 'Clients ravis' },
+    disciplines: { label: 'Disciplines' },
+    pillars: { label: 'Univers' },
+    branches: { label: 'Studios à Manille' },
+    satisfaction: { label: 'Soins sur mesure' },
+  },
+  testimonials: {
+    'review-1': {
+      quote:
+        'Les meilleures tresses sans nœuds que j’ai eues à Manille. Raies nettes, aucune tension, et le salon de Pasig est calme et raffiné du début à la fin.',
+      service: 'Coiffures africaines · Pasig',
+    },
+    'review-2': {
+      quote:
+        'Le dégradé et la taille de barbe les plus nets de Taguig. Les barbiers prennent leur temps et maîtrisent les cheveux afro sans effort.',
+      service: 'Barbier · Taguig',
+    },
+    'review-3': {
+      quote:
+        'Maquillage d’anniversaire, ongles en gel sculptés et portrait en studio en un seul après-midi. Passer directement de la coiffure au studio photo, c’était parfait.',
+      service: 'Maquillage, ongles et studio · Pasig',
+    },
+    'review-4': {
+      quote:
+        'Leur gommage et leur soin du visage ont complètement transformé ma peau. Lumière des bougies, praticiennes attentives et accueil vraiment apaisant.',
+      service: 'Spa et soin du visage · Pasig',
+    },
+    'review-5': {
+      quote:
+        'Une qualité constante à chaque visite, que j’amène ma compagne pour ses ongles ou que je prenne une coupe rapide avant un shooting.',
+      service: 'Coupe et ongles · Taguig',
+    },
+    'review-6': {
+      quote:
+        'Enfin une maison de beauté aux Philippines qui célèbre à la fois l’héritage capillaire africain et les finitions des salons de luxe modernes.',
+      service: 'Coloration et coiffure · Pasig',
+    },
+  },
+  services: {
+    'haircuts-hairstyling': {
+      title: 'Coupes et coiffures',
+      category: 'Cheveux & barbier',
+      eyebrow: 'Barbier de précision et coupes de salon',
+      description:
+        'Coupes sur mesure, dégradés nets, barbe sculptée et brushings soignés, adaptés à la texture de vos cheveux, à la forme de votre tête et à votre routine.',
+      craftFocus: [
+        'Dégradés, tapers et contours au rasoir',
+        'Taille, finitions de barbe et serviette chaude',
+        'Coupes femme dégradées, lissages soyeux et brushings signature',
+      ],
+      branchNote: 'Salon de Pasig et barbier de Taguig',
+      imageAlt: 'Dégradé sur mesure et soin de barbe au barbier AFROPINAS',
+    },
+    'african-hairstyles': {
+      title: 'Coiffures africaines',
+      category: 'Cheveux & barbier',
+      eyebrow: 'Tresses protectrices et art des cheveux texturés',
+      description:
+        'Tresses authentiques et coiffures protectrices aux raies géométriques nettes, à la tension maîtrisée et aux finitions raffinées, sur cheveux naturels ou avec rajouts.',
+      craftFocus: [
+        'Box braids sans nœuds, tresses bohèmes et goddess braids',
+        'Nattes collées précises, stitch braids et feed-in',
+        'Entretien des locks, twists, tissages et extensions invisibles',
+      ],
+      branchNote: 'Salon de Pasig et barbier de Taguig',
+      imageAlt: 'Coiffeuse réalisant des tresses sans nœuds chez AFROPINAS',
+    },
+    'hair-color-treatments': {
+      title: 'Coloration et soins',
+      category: 'Cheveux & barbier',
+      eyebrow: 'Couleurs nuancées et soins réparateurs',
+      description:
+        'Couleur formulée sur mesure, associée à des soins profonds et des rituels pour le cuir chevelu, qui préservent l’éclat, l’élasticité et la force des cheveux texturés comme lisses.',
+      craftFocus: [
+        'Colorations riches, gloss et reflets nuancés',
+        'Reconstruction protéinée et masques hydratants',
+        'Détox apaisante du cuir chevelu et soin définition des boucles',
+      ],
+      branchNote: 'Salon phare de Pasig',
+      imageAlt: 'Coiffeuse appliquant un gloss couleur miel et bronze chez AFROPINAS',
+    },
+    nails: {
+      title: 'Ongles',
+      category: 'Beauté & ongles',
+      eyebrow: 'Extensions sculptées et gel',
+      description:
+        'Soin minutieux des cuticules, renforcement des ongles et finitions brillantes, des nudes intemporels aux tons velours profonds et aux touches de chrome doré.',
+      craftFocus: [
+        'Extensions en gel souple, acrylique sculpté et gainage naturel',
+        'Nail art sur mesure, effet œil-de-chat et touches chromées',
+        'Manucure et pédicure spa réparatrices',
+      ],
+      branchNote: 'Salon phare de Pasig',
+      imageAlt: 'Ongles amande sculptés bordeaux et doré champagne chez AFROPINAS',
+    },
+    'makeup-beauty': {
+      title: 'Maquillage et beauté',
+      category: 'Beauté & ongles',
+      eyebrow: 'Teint parfait et maquillage d’événement',
+      description:
+        'Maquillage éditorial, de mariée ou de soirée, pensé pour sublimer chaque carnation et chaque sous-ton avec un éclat lumineux, parfait devant l’objectif.',
+      craftFocus: [
+        'Teint mat ou lumineux assorti à toutes les carnations',
+        'Mise en beauté de mariée, tapis rouge et éditoriale',
+        'Restructuration des sourcils et pose de cils sur mesure',
+      ],
+      branchNote: 'Salon phare de Pasig',
+      imageAlt: 'Maquillage éditorial de luxe aux reflets dorés',
+    },
+    'body-scrub-massage': {
+      title: 'Gommage et massage',
+      category: 'Bien-être & studio',
+      eyebrow: 'Exfoliation botanique et soins du corps',
+      description:
+        'Des rituels spa sans précipitation, qui associent exfoliation botanique parfumée et massage apaisant du corps entier pour dénouer les tensions et adoucir la peau.',
+      craftFocus: [
+        'Massage relaxant du corps entier et massage profond ciblé',
+        'Gommages botaniques pour une peau éclatante',
+        'Rituels à l’huile chaude parfumée dans des cabines paisibles',
+      ],
+      branchNote: 'Salon phare de Pasig',
+      imageAlt: 'Massage du dos aux huiles à la bougie et gommage botanique',
+    },
+    'facial-treatment': {
+      title: 'Soin du visage',
+      category: 'Bien-être & studio',
+      eyebrow: 'Rituels éclat et hydratation',
+      description:
+        'Des soins du visage personnalisés : purification douce, nutrition de la barrière cutanée et drainage apaisant, pour une peau équilibrée et reposée.',
+      craftFocus: [
+        'Nettoyage profond des pores et exfoliation douce',
+        'Masques hydratants apaisants et sérums réparateurs',
+        'Massage relaxant du visage pour un éclat naturel',
+      ],
+      branchNote: 'Salon phare de Pasig',
+      imageAlt: 'Soin du visage à la bougie dans l’espace bien-être AFROPINAS',
+    },
+    'photography-studio': {
+      title: 'Photo et studio',
+      category: 'Bien-être & studio',
+      eyebrow: 'Séances portrait éditoriales sur place',
+      description:
+        'Passez directement du fauteuil de coiffure à notre studio éclairé pour des portraits beauté contrastés, des séances d’image personnelle et des lookbooks de mode.',
+      craftFocus: [
+        'Séances portrait beauté, mode et lifestyle',
+        'Pose guidée et éclairage studio doré champagne',
+        'Shootings juste après la mise en beauté, pour vos événements',
+      ],
+      branchNote: 'Salon phare de Pasig',
+      imageAlt: 'Studio photo AFROPINAS à la lumière chaude',
+    },
+  },
+  products: {
+    'revitalize-hair-serum': {
+      name: 'Élixir soin cheveux et cuir chevelu',
+      category: 'Cheveux & cuir chevelu',
+      subtitle: 'Sérum de salon et masque hydratant intense',
+      description:
+        'Élixir capillaire et masque hydratant sélectionnés par le salon pour garder les cheveux texturés et coiffés doux, faciles à coiffer et nourris entre deux rendez-vous.',
+      keyNotes: ['Cuir chevelu', 'Hydratation quotidienne', 'Cheveux naturels et coiffés'],
+      branchAvailability: 'Sur demande à Pasig et Taguig',
+      imageAlt: 'Flacon de sérum noir mat et doré et pot de masque hydratant',
+    },
+    'braid-sheen-edge-kit': {
+      name: 'Brume brillance tresses et gel contours',
+      category: 'Tresses & coiffage',
+      subtitle: 'Soin des coiffures protectrices et foulard en satin',
+      description:
+        'Pommade légère pour les contours, associée à une brume de finition pour tresses et à un foulard en satin, pour garder des coiffures protectrices nettes à la maison.',
+      keyNotes: ['Contours', 'Soin protecteur', 'Foulard en satin'],
+      branchAvailability: 'Sur demande à Pasig et Taguig',
+      imageAlt: 'Spray brillance pour tresses, pot de gel contours et foulard en satin noir sur marbre sombre',
+    },
+    'gentleman-beard-ritual': {
+      name: 'Huile à barbe et baume sculptant signature',
+      category: 'Barbe & rasage',
+      subtitle: 'Huile soin, baume et brosse à barbe',
+      description:
+        'Trio du barbier : huile soin pour la barbe, baume sculptant et brosse à poils fermes, pour une barbe nette au quotidien.',
+      keyNotes: ['Soin de la barbe', 'Contours nets', 'Entretien quotidien'],
+      branchAvailability: 'Sur demande à Taguig et Pasig',
+      imageAlt: 'Flacon d’huile à barbe noir et or, boîte de baume et brosse en bois',
+    },
+    'botanical-body-scrub-serum': {
+      name: 'Rituel gommage corps et éclat du visage',
+      category: 'Peau & corps',
+      subtitle: 'Gommage corps, sérum visage et beurre corporel',
+      description:
+        'Coffret spa à la maison inspiré des gommages et soins du visage AFROPINAS, qui associe exfoliation douce et hydratation riche.',
+      keyNotes: ['Exfoliation du corps', 'Soin du visage', 'Hydratation riche'],
+      branchAvailability: 'Sur demande au salon de Pasig',
+      imageAlt: 'Pot de gommage corps noir et or, sérum visage et beurre corporel fouetté',
+    },
+    'color-lock-gloss-care': {
+      name: 'Gloss soin couleur et brume soyeuse',
+      category: 'Cheveux & cuir chevelu',
+      subtitle: 'Soin après coloration et coiffage',
+      description:
+        'Pensé pour prolonger les colorations et brushings du salon, il aide à garder une texture lisse et une brillance soignée au quotidien.',
+      keyNotes: ['Soin couleur', 'Fini lisse', 'Coiffage de salon'],
+      branchAvailability: 'Sur demande au salon de Pasig',
+      imageAlt: 'Gloss couleur de salon et rituel de soin protecteur',
+    },
+    'cuticle-velvet-nail-care': {
+      name: 'Élixir soin cuticules et mains',
+      category: 'Peau & corps',
+      subtitle: 'Nutrition des cuticules et routine ongles',
+      description:
+        'Huile soin légère et soin des mains pour des cuticules nettes et une manucure ou des extensions qui durent.',
+      keyNotes: ['Cuticules', 'Entretien de la manucure', 'Fini lisse'],
+      branchAvailability: 'Sur demande au salon de Pasig',
+      imageAlt: 'Ongles amande brillants soignés avec l’élixir pour cuticules',
+    },
+  },
+  gallery: {
+    'gallery-waves': {
+      title: 'Brushing volume',
+      category: 'Cheveux & tresses',
+      caption: 'Ondulations lumineuses et reflets champagne réalisés dans notre salon phare de Pasig.',
+      imageAlt: 'Portrait AFROPINAS, coiffure ondulée pleine de volume',
+    },
+    'gallery-braids': {
+      title: 'Tresses sans nœuds précises',
+      category: 'Cheveux & tresses',
+      caption: 'Raies géométriques nettes et tresses à la tension maîtrisée.',
+      imageAlt: 'Coiffeuse réalisant des box braids sans nœuds chez AFROPINAS',
+    },
+    'gallery-color': {
+      title: 'Gloss nuancé et hydratation',
+      category: 'Cheveux & tresses',
+      caption: 'Coloration chaude et riche, associée à un soin réparateur.',
+      imageAlt: 'Coiffeuse appliquant un gloss couleur miel et bronze',
+    },
+    'gallery-barber': {
+      title: 'Dégradé et barbe soignés',
+      category: 'Barbier & dégradés',
+      caption: 'Contours nets au rasoir et barbe parfaitement symétrique au barbier AFROPINAS.',
+      imageAlt: 'Dégradé sur mesure et barbe sculptée à Taguig',
+    },
+    'gallery-makeup': {
+      title: 'Glamour champagne éditorial',
+      category: 'Ongles & maquillage',
+      caption: 'Teint lumineux et reflets dorés, adaptés à chaque carnation.',
+      imageAlt: 'Fard doré champagne et portrait maquillage éditorial',
+    },
+    'gallery-nails': {
+      title: 'Ongles bordeaux velours et chrome',
+      category: 'Ongles & maquillage',
+      caption: 'Extensions amande sculptées, gloss bordeaux profond et chrome champagne.',
+      imageAlt: 'Ongles amande sculptés bordeaux et doré champagne',
+    },
+    'gallery-massage': {
+      title: 'Gommage et massage à la bougie',
+      category: 'Bien-être & studio',
+      caption: 'Exfoliation botanique et soin du corps sans précipitation, dans des cabines paisibles.',
+      imageAlt: 'Massage réparateur à la bougie et gommage botanique',
+    },
+    'gallery-facial': {
+      title: 'Rituel visage purifiant',
+      category: 'Bien-être & studio',
+      caption: 'Nettoyage doux et soin hydratant pour un éclat calme et équilibré.',
+      imageAlt: 'Soin du visage à la bougie chez AFROPINAS',
+    },
+    'gallery-studio': {
+      title: 'Studio photo sur place',
+      category: 'Bien-être & studio',
+      caption: 'Éclairage studio et direction de pose, juste après la mise en beauté.',
+      imageAlt: 'Séance portrait au studio photo AFROPINAS',
+    },
+    'gallery-lounge': {
+      title: 'Le salon phare de Pasig',
+      category: 'Bien-être & studio',
+      caption: 'Miroirs en arche rétroéclairés et marbre obsidienne dans notre salon de De Castro.',
+      imageAlt: 'Intérieur noir et or du salon de luxe AFROPINAS',
+    },
+  },
+};

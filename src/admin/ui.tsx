@@ -1,9 +1,15 @@
 import { Camera, ImagePlus, Loader2, type LucideIcon } from 'lucide-react';
 import { useId, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { errorText, uploadImage } from './api';
+import { L } from './i18n';
+
+/** Texts given to these components are translated here, so that callers can pass the French text. */
+function text(node: ReactNode): ReactNode {
+  return typeof node === 'string' ? L(node) : node;
+}
 
 export const INPUT_CLASS =
-  'w-full rounded-xl border border-[#C9962E]/55 bg-[#FFFFFF] min-h-12 px-3.5 py-2.5 text-base text-[#2B1D06] placeholder:text-[#7A6332] focus:border-[#B07C16] focus:ring-2 focus:ring-[#E5C57B] focus:outline-none';
+  'w-full rounded-xl border border-[#C9962E]/55 bg-[#FFFFFF] min-h-12 px-3.5 py-2.5 text-base text-[#2B1D06] placeholder:text-[#7A6332] placeholder:italic focus:border-[#B07C16] focus:ring-2 focus:ring-[#E5C57B] focus:outline-none';
 
 type ButtonTone = 'primary' | 'secondary' | 'danger';
 
@@ -23,7 +29,9 @@ export function Button({
       type="button"
       className={`inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${TONES[tone]} ${className}`}
       {...props}
-    />
+    >
+      {text(props.children)}
+    </button>
   );
 }
 
@@ -37,7 +45,7 @@ export function Notice({ tone, children }: { tone: 'error' | 'success'; children
           : 'border-[#4F9A48]/50 bg-[#EAF6E6] text-[#22571D]'
       }`}
     >
-      {children}
+      {text(children)}
     </p>
   );
 }
@@ -54,8 +62,8 @@ export function PanelHeader({
   return (
     <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
       <div className="max-w-2xl">
-        <h1 className="font-display text-3xl font-semibold text-[#2B1D06]">{title}</h1>
-        {intro ? <p className="mt-1 text-sm text-[#5E4A22]">{intro}</p> : null}
+        <h1 className="font-display text-3xl font-semibold text-[#2B1D06]">{L(title)}</h1>
+        {intro ? <p className="mt-1 text-sm text-[#5E4A22]">{L(intro)}</p> : null}
       </div>
       {action}
     </div>
@@ -66,7 +74,7 @@ export function Loading() {
   return (
     <p role="status" className="flex items-center gap-2 py-10 text-sm text-[#5E4A22]">
       <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-      Chargement…
+      {L('Chargement…')}
     </p>
   );
 }
@@ -87,11 +95,11 @@ export function FieldShell({
   return (
     <div>
       <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-medium text-[#2B1D06]">
-        {label}
+        {L(label)}
         {required ? <span className="text-[#8A5A00]"> *</span> : null}
       </label>
       {children}
-      {hint ? <p className="mt-1 text-xs text-[#7A6332]">{hint}</p> : null}
+      {hint ? <p className="mt-1 text-xs text-[#7A6332]">{L(hint)}</p> : null}
     </div>
   );
 }
@@ -107,6 +115,7 @@ export function TextField({
   type = 'text',
   suggestions,
   autoComplete,
+  placeholder,
 }: {
   label: string;
   hint?: string;
@@ -118,6 +127,8 @@ export function TextField({
   type?: string;
   suggestions?: string[];
   autoComplete?: string;
+  /** Shown while the field is empty, such as the text used in its place. */
+  placeholder?: string;
 }) {
   const id = useId();
   return (
@@ -128,6 +139,7 @@ export function TextField({
           rows={4}
           value={value}
           maxLength={max}
+          placeholder={placeholder}
           onChange={(event) => onChange(event.target.value)}
           className={INPUT_CLASS}
         />
@@ -138,6 +150,7 @@ export function TextField({
           value={value}
           maxLength={max}
           autoComplete={autoComplete}
+          placeholder={placeholder}
           list={suggestions ? `${id}-list` : undefined}
           onChange={(event) => onChange(event.target.value)}
           className={INPUT_CLASS}
@@ -179,11 +192,11 @@ export function SelectField({
         className={INPUT_CLASS}
       >
         {options.some((option) => option.value === value) ? null : (
-          <option value={value}>Choisir…</option>
+          <option value={value}>{L('Choisir…')}</option>
         )}
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.label}
+            {L(option.label)}
           </option>
         ))}
       </select>
@@ -222,7 +235,7 @@ function PhotoButton({
       ) : (
         <Icon className="h-5 w-5" aria-hidden="true" />
       )}
-      {busy ? 'Envoi…' : children}
+      {busy ? L('Envoi…') : children}
       <input
         id={id}
         type="file"
@@ -284,17 +297,17 @@ export function ImageField({
           />
         ) : (
           <div className="flex h-28 w-36 items-center justify-center rounded-xl border border-dashed border-[#C9962E]/60 text-xs text-[#7A6332]">
-            Aucune photo
+            {L('Aucune photo')}
           </div>
         )}
         <div className="flex flex-wrap gap-2">
           <PhotoButton id={id} icon={ImagePlus} busy={busy} onFile={handleFile}>
-            <span className="pointer-coarse:hidden">{value ? 'Changer la photo' : 'Choisir une photo'}</span>
-            <span className="hidden pointer-coarse:inline">Choisir dans la galerie</span>
+            <span className="pointer-coarse:hidden">{value ? L('Changer la photo') : L('Choisir une photo')}</span>
+            <span className="hidden pointer-coarse:inline">{L('Choisir dans la galerie')}</span>
           </PhotoButton>
           <div className="hidden pointer-coarse:block">
             <PhotoButton id={`${id}-camera`} icon={Camera} busy={busy} fromCamera onFile={handleFile}>
-              Prendre une photo
+              {L('Prendre une photo')}
             </PhotoButton>
           </div>
           {value && !required ? <Button onClick={() => onChange('')}>Retirer</Button> : null}
@@ -302,7 +315,7 @@ export function ImageField({
       </div>
       {error ? (
         <p role="alert" className="mt-2 text-sm text-[#B3261E]">
-          {error}
+          {L(error)}
         </p>
       ) : null}
     </FieldShell>
@@ -324,7 +337,41 @@ export function Badge({ count }: { count: number | undefined }) {
   return (
     <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#B3261E] px-1.5 text-[11px] font-bold tabular-nums text-[#FFFFFF]">
       {count}
-      <span className="sr-only"> à traiter</span>
+      <span className="sr-only"> {L('à traiter')}</span>
     </span>
+  );
+}
+
+/** Two or more choices side by side, such as the language of the content being edited. */
+export function Segmented<T extends string>({
+  label,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  options: Array<{ value: T; label: string }>;
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div>
+      <p className="mb-1.5 block text-sm font-medium text-[#2B1D06]">{L(label)}</p>
+      <div role="group" aria-label={L(label)} className="inline-flex flex-wrap gap-1 rounded-xl border border-[#C9962E]/55 bg-[#FFFFFF] p-1">
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={option.value === value}
+            onClick={() => onChange(option.value)}
+            className={`min-h-10 cursor-pointer rounded-lg px-4 text-sm font-medium transition-colors ${
+              option.value === value ? 'btn-gold-metallic font-semibold' : 'text-[#5E4A22] hover:bg-[#FBEFCF]'
+            }`}
+          >
+            {L(option.label)}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

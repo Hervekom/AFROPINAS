@@ -6,6 +6,7 @@ import { ConversionBannerSection } from '../components/sections/ConversionBanner
 import { useClientStore } from '../context/ClientStoreContext';
 import { BEAUTY_PRODUCTS, type ProductItem } from '../data/brand';
 import { t } from '../data/siteTexts';
+import { tr } from '../lib/i18n';
 
 interface ProductsPageProps {
   onInquireProduct: (productName: string, defaultBranchId?: string) => void;
@@ -95,7 +96,7 @@ export function ProductsPage({
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-4 sm:flex-row sm:px-6 lg:px-8">
             <div
               role="tablist"
-              aria-label="Filter beauty products"
+              aria-label={tr('Filter beauty products')}
               className="flex flex-wrap items-center justify-center gap-2"
             >
               {categories.map((category) => {
@@ -113,7 +114,7 @@ export function ProductsPage({
                         : 'border-[#D4AA56]/35 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
                     }`}
                   >
-                    {category}
+                    {category === 'All' ? tr('All') : category}
                   </button>
                 );
               })}
@@ -139,7 +140,7 @@ export function ProductsPage({
       </section>
 
       {/* 3-Column Luxury Product Grid */}
-      <section aria-label="AFROPINAS beauty products" className="bg-[#050403] py-14 lg:py-20">
+      <section aria-label={tr('AFROPINAS beauty products')} className="bg-[#050403] py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleProducts.map((product) => {
@@ -203,7 +204,7 @@ export function ProductsPage({
                         {justAdded ? (
                           <>
                             <Check className="h-3.5 w-3.5 text-[#E8C97E]" aria-hidden="true" />
-                            Added
+                            {tr('Added')}
                           </>
                         ) : bagQuantity > 0 ? (
                           <>

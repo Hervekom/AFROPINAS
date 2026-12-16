@@ -5,9 +5,15 @@
 // Lines that cannot be read are still shown as typed, but are left out of the
 // "open now" status and of the data given to Google.
 
+import { getLang, tr } from './i18n';
+
 const DAY_NAMES = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const SCHEMA_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const SHORT_DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const SHORT_DAYS_FR = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+const DAY_WORDS_FR: Record<string, string> = {
+  sun: 'Dim', mon: 'Lun', tue: 'Mar', wed: 'Mer', thu: 'Jeu', fri: 'Ven', sat: 'Sam',
+};
 const TIME_ZONE = 'Asia/Manila';
 
 export interface HoursRule {
@@ -98,6 +104,7 @@ function nowInManila(date: Date): { day: number; minutes: number } {
 export function formatMinutes(minutes: number): string {
   const hours = Math.floor(minutes / 60) % 24;
   const rest = minutes % 60;
+  if (getLang() === 'fr') return `${hours} h${rest ? ` ${String(rest).padStart(2, '0')}` : ''}`;
   const suffix = hours < 12 ? 'AM' : 'PM';
   const twelve = hours % 12 === 0 ? 12 : hours % 12;
   return `${twelve}${rest ? `:${String(rest).padStart(2, '0')}` : ''} ${suffix}`;
@@ -122,21 +129,21 @@ export function openStatus(lines: readonly string[], date = new Date()): OpenSta
   if (today && today.opens !== null && today.closes !== null) {
     const closes = today.closes <= today.opens ? today.closes + 24 * 60 : today.closes;
     if (minutes >= today.opens && minutes < closes) {
-      return { open: true, label: `Open now · closes ${formatMinutes(today.closes)}` };
+      return { open: true, label: tr('Open now · closes {0}', formatMinutes(today.closes)) };
     }
     if (minutes < today.opens) {
-      return { open: false, label: `Closed · opens ${formatMinutes(today.opens)}` };
+      return { open: false, label: tr('Closed · opens {0}', formatMinutes(today.opens)) };
     }
   }
   for (let offset = 1; offset <= 7; offset += 1) {
     const next = (day + offset) % 7;
     const rule = ruleFor(rules, next);
     if (rule && rule.opens !== null) {
-      const when = offset === 1 ? 'tomorrow' : SHORT_DAYS[next];
-      return { open: false, label: `Closed · opens ${when} ${formatMinutes(rule.opens)}` };
+      const when = offset === 1 ? tr('tomorrow') : (getLang() === 'fr' ? SHORT_DAYS_FR : SHORT_DAYS)[next];
+      return { open: false, label: tr('Closed · opens {0} {1}', when, formatMinutes(rule.opens)) };
     }
   }
-  return { open: false, label: 'Closed' };
+  return { open: false, label: tr('Closed') };
 }
 
 function hhmm(minutes: number): string {
@@ -154,4 +161,14 @@ export function schemaOpeningHours(lines: readonly string[]) {
       opens: hhmm(rule.opens as number),
       closes: hhmm(rule.closes as number),
     }));
+}
+
+/** Opening hours as typed in English, with their day names and "closed" in French when needed. */
+export function displayHours(text: string): string {
+  if (getLang() !== 'fr') return text;
+  return text
+    .replace(/\b(daily|every ?day)\b/gi, 'Tous les jours')
+    .replace(/\b(closed|close)\b/gi, 'Fermé')
+    .replace(/\bto\b/gi, 'à')
+    .replace(/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\.?/gi, (word) => DAY_WORDS_FR[word.slice(0, 3).toLowerCase()] ?? word);
 }

@@ -1,12 +1,13 @@
 import { BRANCH_LOCATIONS, TEAM_MEMBERS } from '../../data/brand';
 import { t } from '../../data/siteTexts';
 import { SectionHeading } from '../brand/SectionHeading';
+import { tr } from '../../lib/i18n';
 
 /** The team, as entered in the admin area. Hidden while nobody has been added. */
 export function TeamSection() {
   if (TEAM_MEMBERS.length === 0) return null;
   return (
-    <section id="team" aria-label="AFROPINAS team" className="bg-[#050403] py-12 sm:py-16">
+    <section id="team" aria-label={tr('AFROPINAS team')} className="bg-[#050403] py-12 sm:py-16">
       <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
         <SectionHeading eyebrow={t('team.eyebrow')} title={t('team.title')} align="center" />
         {t('team.text') ? (

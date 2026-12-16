@@ -4,6 +4,7 @@ import { useClientStore } from '../../context/ClientStoreContext';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../../data/brand';
 import { CONTACT, t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
+import { tr } from '../../lib/i18n';
 
 export type InquiryMode = 'appointment' | 'product';
 
@@ -103,20 +104,20 @@ export function BookingDrawerModal({
     const digitsOnly = cleanPhone.replace(/\D/g, '');
 
     if (cleanName.length < 2) {
-      setError('Please enter your full name (at least 2 characters).');
+      setError(tr('Please enter your full name (at least 2 characters).'));
       return;
     }
     if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-      setError('Please enter a valid mobile or WhatsApp number (10–15 digits, e.g. +63 9XX XXX XXXX).');
+      setError(tr('Please enter a valid mobile or WhatsApp number (10–15 digits, e.g. +63 9XX XXX XXXX).'));
       return;
     }
     if (!isProductMode) {
       if (!preferredDate) {
-        setError('Please select a preferred appointment date.');
+        setError(tr('Please select a preferred appointment date.'));
         return;
       }
       if (preferredDate < todayIso) {
-        setError('Preferred appointment date cannot be in the past.');
+        setError(tr('Preferred appointment date cannot be in the past.'));
         return;
       }
     }
@@ -142,13 +143,10 @@ export function BookingDrawerModal({
     setSubmitted(true);
   };
 
+  const notesPart = notes.trim() ? tr(', Notes: {0}', notes.trim()) : '';
   const whatsappSummary = isProductMode
-    ? `Hello AFROPINAS, I would like to reserve "${productName}" for pickup at ${selectedBranch.name}. Name: ${guestName.trim()}, Contact: ${phone.trim()}${
-        notes.trim() ? `, Notes: ${notes.trim()}` : ''
-      }`
-    : `Hello AFROPINAS, I would like to book ${service} at ${selectedBranch.name} on ${preferredDate} (${timeWindow}). Name: ${guestName.trim()}, Contact: ${phone.trim()}${
-        notes.trim() ? `, Notes: ${notes.trim()}` : ''
-      }`;
+    ? tr('Hello AFROPINAS, I would like to reserve "{0}" for pickup at {1}. Name: {2}, Contact: {3}', productName, selectedBranch.name, guestName.trim(), phone.trim()) + notesPart
+    : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', service, selectedBranch.name, preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
 
   return (
     <div
@@ -175,7 +173,7 @@ export function BookingDrawerModal({
 
           <button
             type="button"
-            aria-label="Close concierge dialog"
+            aria-label={tr('Close concierge dialog')}
             onClick={resetAndClose}
             className="inline-flex h-10 w-10 items-center justify-center rounded-[2px] border border-[#FAF6EE]/15 text-[#D0C8BC] transition-colors hover:border-[#E8C97E] hover:text-[#E8C97E] cursor-pointer"
           >
@@ -188,23 +186,23 @@ export function BookingDrawerModal({
             <CheckCircle2 className="mx-auto h-9 w-9 text-[#D4AA56]" aria-hidden="true" />
             <h3 className="mt-4 font-display text-2xl text-[#FFFFFF]">
               {isProductMode
-                ? `Reservation Request ${saved ? 'Received' : 'Ready'} for ${selectedBranch.city}`
-                : `Appointment Request ${saved ? 'Received' : 'Ready'} for ${selectedBranch.city}`}
+                ? tr(saved ? 'Reservation Request Received for {0}' : 'Reservation Request Ready for {0}', selectedBranch.city)
+                : tr(saved ? 'Appointment Request Received for {0}' : 'Appointment Request Ready for {0}', selectedBranch.city)}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#D0C8BC]">
-              Thank you, {guestName.trim()}.{' '}
-              {saved ? 'We have received your request for' : 'To complete your request for'}{' '}
-              <span className="text-[#FFFFFF]">{subjectLabel}</span> at{' '}
+              {tr('Thank you, {0}.', guestName.trim())}{' '}
+              {saved ? tr('We have received your request for') : tr('To complete your request for')}{' '}
+              <span className="text-[#FFFFFF]">{subjectLabel}</span> {tr('at')}{' '}
               <span className="text-[#FFFFFF]">{selectedBranch.name}</span>
               {!isProductMode ? (
                 <>
                   {' '}
-                  on <span className="tabular-nums text-[#FFFFFF]">{preferredDate}</span> ({timeWindow})
+                  {tr('on')} <span className="tabular-nums text-[#FFFFFF]">{preferredDate}</span> ({timeWindow})
                 </>
               ) : null}
               {saved
-                ? '. Our team will contact you to confirm it. You can also message us on WhatsApp.'
-                : ', send your details directly to our concierge via WhatsApp.'}
+                ? tr('. Our team will contact you to confirm it. You can also message us on WhatsApp.')
+                : tr(', send your details directly to our concierge via WhatsApp.')}
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <LuxuryButton
@@ -216,10 +214,10 @@ export function BookingDrawerModal({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Send via WhatsApp
+                {tr('Send via WhatsApp')}
               </LuxuryButton>
               <LuxuryButton variant="secondary" size="md" onClick={resetAndClose}>
-                Done
+                {tr('Done')}
               </LuxuryButton>
             </div>
           </div>
@@ -227,7 +225,7 @@ export function BookingDrawerModal({
           <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
             <div>
               <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
-                {isProductMode ? 'Pickup Branch' : 'Preferred Studio'}
+                {isProductMode ? tr('Pickup Branch') : tr('Preferred Studio')}
               </label>
               <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                 {BRANCH_LOCATIONS.map((branch) => {
@@ -259,7 +257,7 @@ export function BookingDrawerModal({
                   htmlFor="concierge-product"
                   className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                 >
-                  Beauty Product
+                  {tr('Beauty Product')}
                 </label>
                 <select
                   id="concierge-product"
@@ -281,7 +279,7 @@ export function BookingDrawerModal({
                     htmlFor="concierge-service"
                     className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                   >
-                    Service Discipline
+                    {tr('Service Discipline')}
                   </label>
                   <select
                     id="concierge-service"
@@ -303,7 +301,7 @@ export function BookingDrawerModal({
                       htmlFor="concierge-date"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Preferred Date
+                      {tr('Preferred Date')}
                     </label>
                     <input
                       id="concierge-date"
@@ -320,7 +318,7 @@ export function BookingDrawerModal({
                       htmlFor="concierge-time"
                       className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                     >
-                      Time Preference
+                      {tr('Time Preference')}
                     </label>
                     <select
                       id="concierge-time"
@@ -345,14 +343,14 @@ export function BookingDrawerModal({
                   htmlFor="concierge-name"
                   className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                 >
-                  Full Name
+                  {tr('Full Name')}
                 </label>
                 <input
                   id="concierge-name"
                   type="text"
                   value={guestName}
                   onChange={(e) => setGuestName(e.target.value)}
-                  placeholder="Your full name"
+                  placeholder={tr('Your full name')}
                   className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 />
               </div>
@@ -362,14 +360,14 @@ export function BookingDrawerModal({
                   htmlFor="concierge-phone"
                   className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
                 >
-                  Phone / WhatsApp
+                  {tr('Phone / WhatsApp')}
                 </label>
                 <input
                   id="concierge-phone"
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="+63 9XX XXX XXXX"
+                  placeholder={tr('+63 9XX XXX XXXX')}
                   className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] tabular-nums focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                 />
               </div>
@@ -380,7 +378,7 @@ export function BookingDrawerModal({
                 htmlFor="concierge-notes"
                 className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
               >
-                Notes (Optional)
+                {tr('Notes (Optional)')}
               </label>
               <input
                 id="concierge-notes"
@@ -389,8 +387,8 @@ export function BookingDrawerModal({
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={
                   isProductMode
-                    ? 'Any pickup note or question'
-                    : 'Preferred style, length, or request'
+                    ? tr('Any pickup note or question')
+                    : tr('Preferred style, length, or request')
                 }
                 className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
               />
@@ -404,14 +402,14 @@ export function BookingDrawerModal({
 
             <div className="flex items-center justify-end gap-3 pt-2">
               <LuxuryButton variant="ghost" size="md" onClick={resetAndClose}>
-                Cancel
+                {tr('Cancel')}
               </LuxuryButton>
               <LuxuryButton type="submit" variant="primary" size="md" disabled={submitting}>
                 {submitting
-                  ? 'Sending...'
+                  ? tr('Sending...')
                   : isProductMode
-                    ? 'Confirm Reservation'
-                    : 'Confirm Inquiry'}
+                    ? tr('Confirm Reservation')
+                    : tr('Confirm Inquiry')}
               </LuxuryButton>
             </div>
           </form>

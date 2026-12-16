@@ -5,6 +5,7 @@ import { CONTACT, t } from '../../data/siteTexts';
 import { OpenNowBadge } from '../brand/BranchHours';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { SiteIcon } from '../brand/SiteIcon';
+import { tr } from '../../lib/i18n';
 
 interface HeroSectionProps {
   onOpenBooking: () => void;
@@ -49,7 +50,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
         <div className="absolute inset-y-0 right-0 hidden w-[56%] lg:block">
           <img
             src={t('image.hero')}
-            alt="AFROPINAS editorial beauty portrait"
+            alt={tr('AFROPINAS editorial beauty portrait')}
             fetchPriority="high"
             decoding="async"
             onError={() => setHeroImgError(true)}
@@ -160,7 +161,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
                   decoding="async"
                       key={avatar.alt}
                       src={t(avatar.key)}
-                      alt={avatar.alt}
+                      alt={tr(avatar.alt)}
                       referrerPolicy="no-referrer"
                       className={`h-10 w-10 rounded-full border border-[#D4AA56]/80 object-cover object-top bg-[#120E0A] ${zClasses[index] ?? 'z-0'}`}
                     />
@@ -173,7 +174,7 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
                   <span className="tabular-nums text-[#E8C97E]">{t('hero.trust.number')}</span>{' '}
                   {t('hero.trust.after')}
                 </p>
-                <div className="mt-1 flex items-center gap-1" aria-label="5 out of 5 stars">
+                <div className="mt-1 flex items-center gap-1" aria-label={tr('5 out of 5 stars')}>
                   {[0, 1, 2, 3, 4].map((star) => (
                     <Star
                       key={star}

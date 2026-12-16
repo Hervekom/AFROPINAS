@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase';
 import type { CollectionName } from '../data/siteContent';
+import { L } from './i18n';
 
 export type ItemData = Record<string, unknown>;
 
@@ -275,5 +276,5 @@ export async function uploadImage(file: File): Promise<string> {
 }
 
 export function errorText(error: unknown): string {
-  return error instanceof Error ? error.message : 'Une erreur est survenue. Réessayez.';
+  return L(error instanceof Error ? error.message : 'Une erreur est survenue. Réessayez.');
 }
