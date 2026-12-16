@@ -1,5 +1,6 @@
 import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { BranchHours } from '../components/brand/BranchHours';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
@@ -196,6 +197,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                     <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
                       {branch.specialty}
                     </p>
+                    <BranchHours hours={branch.hours} className="mt-4" />
 
                     <div className="mt-4 pt-4 border-t border-[#FAF6EE]/10">
                       <LuxuryButton

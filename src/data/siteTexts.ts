@@ -1,3 +1,4 @@
+import { preferWebp } from '../lib/images';
 import { BRAND_IMAGES } from './brand';
 
 // Every text and single image of the website that can be changed in the admin
@@ -35,7 +36,8 @@ export const SITE_TEXT_GROUPS = [
     id: 'images',
     label: 'Logo et grandes photos',
     fields: [
-      { key: 'image.logo', label: 'Logo (aussi utilisé en fond des pages)', value: BRAND_IMAGES.officialLogo, kind: 'image' },
+      { key: 'image.emblem', label: 'Emblème du logo (en-tête et bas de page)', value: '/emblem.webp', kind: 'image', hint: 'L’emblème seul, sur fond transparent (PNG ou WebP). Le nom AFROPINAS est écrit à côté.' },
+      { key: 'image.logo', label: 'Logo complet (fond des pages)', value: BRAND_IMAGES.officialLogo, kind: 'image' },
       { key: 'image.hero', label: 'Grande photo de l’accueil', value: BRAND_IMAGES.heroPortrait, kind: 'image' },
       { key: 'image.about', label: 'Photo du bloc « About Us »', value: BRAND_IMAGES.interior, kind: 'image' },
       { key: 'image.studios', label: 'Photo du bloc « Studios »', value: BRAND_IMAGES.barber, kind: 'image' },
@@ -89,6 +91,9 @@ export const SITE_TEXT_GROUPS = [
       { key: 'about.title', label: 'Titre', value: 'About AFROPINAS', max: 40 },
       { key: 'about.subtitle', label: 'Sous-titre', value: 'Barbershop · Fashion · Wellness · Studio', max: 42 },
       { key: 'about.text', label: 'Texte', kind: 'long', value: 'Born in the Philippines, AFROPINAS bridges African beauty culture and modern Filipino salon craftsmanship—offering haircare, protective braiding, barbering, nails, makeup, wellness rituals, and studio photography under one roof.' },
+      { key: 'team.eyebrow', label: 'Équipe, petit titre', value: 'The Artists', max: 40 },
+      { key: 'team.title', label: 'Équipe, titre', value: 'Meet the AFROPINAS Team', max: 60 },
+      { key: 'team.text', label: 'Équipe, texte', kind: 'long', max: 300, value: 'The stylists, barbers and artists who will take care of you in Pasig and Taguig.' },
       { key: 'about.locations.eyebrow', label: 'Adresses, petit titre', value: 'Visit Us', max: 40 },
       { key: 'about.locations.title', label: 'Adresses, titre', value: 'Pasig & Taguig Locations', max: 60 },
     ],
@@ -171,6 +176,15 @@ export const SITE_TEXT_GROUPS = [
     ],
   },
   {
+    id: 'mobileBar',
+    label: 'Barre d’actions sur téléphone',
+    fields: [
+      { key: 'mobileBar.book', label: 'Bouton réserver', value: 'Book', max: 12 },
+      { key: 'mobileBar.call', label: 'Bouton appeler', value: 'Call', max: 12 },
+      { key: 'mobileBar.directions', label: 'Bouton itinéraire', value: 'Directions', max: 12 },
+    ],
+  },
+  {
     id: 'booking',
     label: 'Formulaire de réservation',
     fields: [
@@ -200,6 +214,22 @@ export const SITE_TEXT_GROUPS = [
       { key: 'seo.description', label: 'Description sur Google', kind: 'long', max: 220, value: 'AFROPINAS — Luxury beauty salon, barbershop, wellness sanctuary, and photography studio in the Philippines, uniting African beauty heritage with modern Filipino craftsmanship.' },
     ],
   },
+  {
+    id: 'seoPages',
+    label: 'Google : titre de chaque page',
+    fields: [
+      { key: 'seo.about.title', label: 'About Us : titre', value: 'About AFROPINAS | African Hair Salon & Barbershop in Pasig and Taguig', max: 70 },
+      { key: 'seo.about.description', label: 'About Us : description', kind: 'long', max: 220, value: 'Meet AFROPINAS: an African and Filipino beauty house with a flagship lounge in Pasig and a barbershop in Taguig, Metro Manila.' },
+      { key: 'seo.services.title', label: 'Services : titre', value: 'Braids, Fades, Nails & Spa in Pasig and Taguig | AFROPINAS', max: 70 },
+      { key: 'seo.services.description', label: 'Services : description', kind: 'long', max: 220, value: 'Knotless braids, cornrows, locs, skin fades, hair color, nails, makeup, massage, facials and studio photography. Book online or on WhatsApp.' },
+      { key: 'seo.products.title', label: 'Products : titre', value: 'Hair, Beard & Skin Care Products | AFROPINAS Pasig & Taguig', max: 70 },
+      { key: 'seo.products.description', label: 'Products : description', kind: 'long', max: 220, value: 'Salon-grade hair elixirs, braid and edge care, beard grooming kits and body care, for pickup at our Pasig and Taguig studios.' },
+      { key: 'seo.gallery.title', label: 'Gallery : titre', value: 'Gallery: Braids, Fades, Nails & Glam | AFROPINAS', max: 70 },
+      { key: 'seo.gallery.description', label: 'Gallery : description', kind: 'long', max: 220, value: 'Real looks from AFROPINAS: braids, skin fades, nail art, makeup and spa sessions at our Pasig and Taguig studios.' },
+      { key: 'seo.contact.title', label: 'Contact : titre', value: 'Contact & Opening Hours | AFROPINAS Pasig and Taguig', max: 70 },
+      { key: 'seo.contact.description', label: 'Contact : description', kind: 'long', max: 220, value: 'Call, WhatsApp or email AFROPINAS. Addresses and opening hours of our Pasig flagship lounge and Taguig barbershop.' },
+    ],
+  },
 ] as const satisfies readonly SiteTextGroup[];
 
 export type SiteTextKey = (typeof SITE_TEXT_GROUPS)[number]['fields'][number]['key'];
@@ -226,7 +256,7 @@ export function applySiteTexts(rows: Array<{ key: string; value: string }>): voi
     for (const field of group.fields) texts.set(field.key, field.value);
   }
   for (const row of rows) {
-    if (texts.has(row.key)) texts.set(row.key, row.value);
+    if (texts.has(row.key)) texts.set(row.key, preferWebp(row.value));
   }
 }
 

@@ -1,4 +1,4 @@
-import { Calendar, Check, MapPin } from 'lucide-react';
+import { Calendar, Check, ChevronDown, Clock, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { DETAILED_SERVICE_CATALOG, getServiceNumber } from '../data/brand';
 import { t } from '../data/siteTexts';
@@ -59,6 +59,98 @@ function ServiceMediaFrame({
   );
 }
 
+/** "From ₱350 · 45 min", from what is typed in the admin area. Nothing when both are empty. */
+export function ServicePriceLine({
+  priceFrom,
+  duration,
+  className = '',
+}: {
+  priceFrom?: string;
+  duration?: string;
+  className?: string;
+}) {
+  const price = priceFrom?.trim();
+  const time = duration?.trim();
+  if (!price && !time) return null;
+  return (
+    <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${className}`}>
+      {price ? (
+        <span className="font-semibold text-[#E8C97E]">
+          <span className="font-normal text-[#9A9082]">From </span>
+          {price}
+        </span>
+      ) : null}
+      {price && time ? <span aria-hidden="true" className="text-[#5A4A30]">·</span> : null}
+      {time ? (
+        <span className="inline-flex items-center gap-1 text-[#D0C8BC]">
+          <Clock className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
+          {time}
+        </span>
+      ) : null}
+    </p>
+  );
+}
+
+function CompactServiceCard({
+  service,
+  onBook,
+}: {
+  service: (typeof DETAILED_SERVICE_CATALOG)[number];
+  onBook: () => void;
+}) {
+  return (
+    <div className="lg:hidden">
+      <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 p-3">
+        <img
+          src={service.imageSrc}
+          alt={service.imageAlt}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className={`h-24 w-24 rounded-[6px] object-cover ${service.isPortrait ? 'object-top' : 'object-center'}`}
+        />
+        <div className="flex min-w-0 flex-col justify-between">
+          <div>
+            <p className="text-[11px] font-medium text-[#D4AA56]">
+              {service.category}
+              {service.branchNote ? <span className="text-[#9A9082]"> · {service.branchNote}</span> : null}
+            </p>
+            <h2 className="mt-0.5 font-display text-[22px] leading-tight text-[#FFFFFF]">{service.title}</h2>
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
+            <button
+              type="button"
+              onClick={onBook}
+              className="btn-gold-metallic ml-auto inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-semibold"
+            >
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              Book
+            </button>
+          </div>
+        </div>
+      </div>
+      <details className="group border-t border-[#D4AA56]/20">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-xs font-medium text-[#D0C8BC] [&::-webkit-details-marker]:hidden">
+          Details
+          <ChevronDown className="h-4 w-4 text-[#D4AA56] transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="px-4 pb-4">
+          <p className="text-sm leading-relaxed text-[#E5DDD0]">{service.description}</p>
+          <ul className="mt-3 space-y-2">
+            {service.craftFocus.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-xs text-[#FAF6EE]">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
+    </div>
+  );
+}
+
 export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const categories = ['All', ...new Set(DETAILED_SERVICE_CATALOG.map((item) => item.category))];
@@ -97,12 +189,14 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         </div>
 
         {/* Category Filter & Quick Navigation Strip */}
-        <div className="luxury-veined-band border-y border-[#D4AA56]/30">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-4 sm:flex-row sm:px-6 lg:px-8">
+      </section>
+
+      <div className="luxury-veined-band sticky top-18 z-20 border-y border-[#D4AA56]/30 bg-[#050403]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3 sm:px-6 lg:px-8 lg:py-4">
             <div
               role="tablist"
               aria-label="Filter service categories"
-              className="flex flex-wrap items-center justify-center gap-2"
+              className="flex items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-0 lg:flex-wrap"
             >
               {categories.map((category) => {
                 const active = selectedCategory === category;
@@ -125,16 +219,15 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               })}
             </div>
 
-            <span className="text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums">
+            <span className="hidden text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums sm:inline">
               {visibleServices.length} of {DETAILED_SERVICE_CATALOG.length} Disciplines
             </span>
           </div>
-        </div>
-      </section>
+      </div>
 
       {/* 3. Eight Premium Visual Service Sections */}
-      <section aria-label="AFROPINAS service catalog" className="bg-[#050403] py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl space-y-8 px-6 lg:px-8">
+      <section aria-label="AFROPINAS service catalog" className="bg-[#050403] py-6 lg:py-20">
+        <div className="mx-auto max-w-6xl space-y-3 px-4 sm:px-6 lg:space-y-8 lg:px-8">
           {visibleServices.map((service, index) => {
             const reverseDesktop = index % 2 === 1;
 
@@ -142,9 +235,13 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               <article
                 key={service.id}
                 id={service.id}
-                className="overflow-hidden rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806]"
+                className="scroll-mt-36 overflow-hidden rounded-[8px] border border-[#D4AA56]/38 bg-[#0A0806] lg:rounded-[2px]"
               >
-                <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
+                <CompactServiceCard
+                  service={service}
+                  onBook={() => onOpenBooking(service.branchId, service.title)}
+                />
+                <div className="hidden items-stretch lg:grid lg:grid-cols-12">
                   <ServiceMediaFrame
                     src={service.imageSrc}
                     alt={service.imageAlt}
@@ -176,6 +273,12 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                       <h2 className="mt-5 font-display text-3xl font-medium tracking-tight text-[#FFFFFF] sm:text-[34px]">
                         {service.title}
                       </h2>
+
+                      <ServicePriceLine
+                        priceFrom={service.priceFrom}
+                        duration={service.duration}
+                        className="mt-2"
+                      />
 
                       <p className="mt-3 text-sm leading-relaxed text-[#E5DDD0]">
                         {service.description}

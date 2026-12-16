@@ -2,6 +2,7 @@ import { MapPin, Navigation } from 'lucide-react';
 import { useState } from 'react';
 import { BRANCH_LOCATIONS, type BranchLocation } from '../../data/brand';
 import { t } from '../../data/siteTexts';
+import { OpenNowBadge } from '../brand/BranchHours';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
 
@@ -44,6 +45,7 @@ export function StudioMapSection() {
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D4AA56]" aria-hidden="true" />
                     {item.address}
                   </span>
+                  <OpenNowBadge hours={item.hours} className="mt-2" />
                 </button>
               );
             })}

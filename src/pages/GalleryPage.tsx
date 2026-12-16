@@ -1,4 +1,4 @@
-import { Calendar, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { Calendar, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
@@ -25,6 +25,8 @@ function GalleryMedia({ item }: { item: GalleryItem }) {
     <img
       src={item.imageSrc}
       alt={item.imageAlt}
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
@@ -116,13 +118,15 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
           </p>
         </div>
 
-        {/* Category Filter Bar */}
-        <div className="luxury-veined-band border-y border-[#D4AA56]/30">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-4 sm:flex-row sm:px-6 lg:px-8">
+      </section>
+
+      {/* Category Filter Bar */}
+      <div className="luxury-veined-band sticky top-18 z-20 border-y border-[#D4AA56]/30 bg-[#050403]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3 sm:px-6 lg:px-8 lg:py-4">
             <div
               role="tablist"
               aria-label="Filter gallery categories"
-              className="flex flex-wrap items-center justify-center gap-2"
+              className="flex items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-0 lg:flex-wrap"
             >
               {categories.map((category) => {
                 const active = selectedCategory === category;
@@ -145,43 +149,43 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
               })}
             </div>
 
-            <span className="text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums">
+            <span className="hidden text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums sm:inline">
               {visibleItems.length} Editorial Frames
             </span>
           </div>
-        </div>
-      </section>
+      </div>
 
       {/* Gallery Grid */}
-      <section aria-label="AFROPINAS photo gallery" className="bg-[#050403] py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-label="AFROPINAS photo gallery" className="bg-[#050403] py-4 sm:py-10 lg:py-16">
+        <div className="mx-auto max-w-6xl px-3 sm:px-6 lg:px-8">
+          {/* Mosaic: two columns on phones, more on wider screens. Titles are in the lightbox. */}
+          <div className="columns-2 gap-2 sm:columns-3 sm:gap-3 lg:columns-4 lg:gap-4">
             {visibleItems.map((item, idx) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className="group flex flex-col overflow-hidden rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806] text-left transition-transform duration-200 hover:-translate-y-0.5 hover:border-[#E8C97E] cursor-pointer"
+                className="group relative mb-2 block w-full cursor-pointer break-inside-avoid overflow-hidden rounded-[8px] border border-[#D4AA56]/25 bg-[#0A0806] text-left transition-colors hover:border-[#E8C97E] sm:mb-3 lg:mb-4"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#120E0A]">
+                <div
+                  className={`relative w-full overflow-hidden bg-[#120E0A] ${
+                    item.isPortrait || idx % 3 === 0 ? 'aspect-[3/4]' : 'aspect-square'
+                  }`}
+                >
                   <GalleryMedia item={item} />
                   <span
                     aria-hidden="true"
-                    className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#D4AA56]/45 bg-[#050403]/80 text-[#E8C97E] opacity-85 transition-opacity group-hover:opacity-100"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 hidden bg-gradient-to-t from-[#050403]/90 to-transparent px-3 pt-8 pb-2.5 opacity-0 transition-opacity group-hover:opacity-100 lg:block"
                   >
-                    <Expand className="h-3.5 w-3.5" />
+                    <span className="block text-[10px] font-medium tracking-[0.16em] text-[#D4AA56] uppercase">
+                      {item.category}
+                    </span>
+                    <span className="block font-display text-lg text-[#FFFFFF]">{item.title}</span>
                   </span>
                 </div>
-
-                <div className="p-5">
-                  <p className="text-[11px] font-medium tracking-[0.18em] text-[#D4AA56] uppercase">
-                    {item.category}
-                  </p>
-                  <h2 className="mt-1.5 font-display text-2xl font-medium text-[#FFFFFF]">
-                    {item.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#D0C8BC]">{item.caption}</p>
-                </div>
+                <h2 className="sr-only">
+                  {item.title}, {item.category}
+                </h2>
               </button>
             ))}
           </div>
@@ -224,6 +228,8 @@ export function GalleryPage({ onOpenBooking }: GalleryPageProps) {
 
             <div className="relative flex max-h-[65vh] items-center justify-center bg-[#050403] p-4">
               <img
+                  loading="lazy"
+                  decoding="async"
                 src={activeItem.imageSrc}
                 alt={activeItem.imageAlt}
                 referrerPolicy="no-referrer"

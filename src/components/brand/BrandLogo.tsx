@@ -9,31 +9,44 @@ interface BrandLogoProps {
 }
 
 /**
- * Preserves the original AFROPINAS official emblem and wordmark asset untouched.
- * Feathers the dark background edges cleanly into #050403 without boxy borders.
+ * The gold emblem on a transparent background, with the name set in the site's
+ * display font, so that it stays sharp at any size. Both can be changed in the
+ * admin area (image.emblem).
  */
 export function BrandLogo({ variant = 'header', onClick, className = '' }: BrandLogoProps) {
   const [imageError, setImageError] = useState(false);
-
-  const frameClass = variant === 'header' ? 'h-14 w-28 lg:w-36 xl:w-40' : 'h-24 w-56';
+  const header = variant === 'header';
 
   const content = (
-    <div className={`relative overflow-hidden bg-[#050403] ${frameClass} ${className}`}>
+    <div className={`flex items-center ${header ? 'gap-2 sm:gap-2.5' : 'gap-3'} ${className}`}>
       {!imageError ? (
         <img
-          src={t('image.logo')}
-          alt={BRAND_IDENTITY.officialLogoAlt}
+          src={t('image.emblem')}
+          alt=""
+          width={header ? 52 : 72}
+          height={header ? 40 : 56}
+          decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
-          className="logo-edge-feather h-full w-full scale-[1.22] object-cover object-center"
+          className={`${header ? 'h-9 sm:h-10' : 'h-14'} w-auto shrink-0 object-contain`}
         />
-      ) : (
-        <div className="flex h-full w-full flex-col items-center justify-center px-2 text-center">
-          <span className="font-display text-base font-semibold tracking-[0.18em] text-[#E8C97E]">
-            {BRAND_IDENTITY.name}
-          </span>
-        </div>
-      )}
+      ) : null}
+      <span className={`flex flex-col leading-none ${header ? 'md:max-xl:hidden' : ''}`}>
+        <span
+          className={`font-display font-semibold tracking-[0.14em] text-[#E8C97E] ${
+            header ? 'text-lg sm:text-xl xl:text-lg 2xl:text-xl' : 'text-2xl'
+          }`}
+        >
+          {BRAND_IDENTITY.name}
+        </span>
+        <span
+          className={`mt-1 whitespace-nowrap tracking-[0.12em] text-[#A8916A] uppercase ${
+            header ? 'hidden text-[8px] min-[400px]:block md:hidden 2xl:block' : 'text-[9px]'
+          }`}
+        >
+          Barbershop · Wellness · Studio
+        </span>
+      </span>
     </div>
   );
 

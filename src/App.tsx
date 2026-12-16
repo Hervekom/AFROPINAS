@@ -1,6 +1,6 @@
-import { House } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Footer } from './components/layout/Footer';
+import { MobileActionBar } from './components/layout/MobileActionBar';
 import { Navbar, type AppPage } from './components/layout/Navbar';
 import { AboutBranchesSplitSection } from './components/sections/AboutBranchesSplitSection';
 import { AccountDrawerModal } from './components/sections/AccountDrawerModal';
@@ -13,7 +13,7 @@ import { MetricsStripSection } from './components/sections/MetricsStripSection';
 import { ServicesShowcaseSection } from './components/sections/ServicesShowcaseSection';
 import { StudioMapSection } from './components/sections/StudioMapSection';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from './data/brand';
-import { t } from './data/siteTexts';
+import { applyPageSeo, applyStructuredData } from './lib/seo';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
@@ -49,6 +49,14 @@ export default function App() {
   const [selectedBranchId, setSelectedBranchId] = useState(BRANCH_LOCATIONS[0].id);
   const [selectedServiceTitle, setSelectedServiceTitle] = useState(DETAILED_SERVICE_CATALOG[0].title);
   const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0]?.name ?? '');
+
+  useEffect(() => {
+    applyPageSeo(currentPage);
+  }, [currentPage]);
+
+  useEffect(() => {
+    applyStructuredData();
+  }, []);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -118,7 +126,7 @@ export default function App() {
   };
 
   return (
-    <div id="top" className={`min-h-screen bg-[#050403] text-[#FAF6EE] ${currentPage !== 'home' ? 'max-lg:pb-20' : ''}`}>
+    <div id="top" className="min-h-screen bg-[#050403] text-[#FAF6EE] max-lg:pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
@@ -170,19 +178,7 @@ export default function App() {
 
       <Footer onNavigate={handleNavigate} />
 
-      {currentPage !== 'home' ? (
-        <a
-          href="/"
-          onClick={(event) => {
-            event.preventDefault();
-            handleNavigate('home');
-          }}
-          className="home-button btn-gold-metallic fixed bottom-4 left-4 z-30 inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-[0_4px_18px_rgba(0,0,0,0.6)] lg:hidden"
-        >
-          <House className="h-5 w-5" aria-hidden="true" />
-          {t('nav.home')}
-        </a>
-      ) : null}
+      <MobileActionBar onOpenBooking={() => handleOpenBooking()} />
 
       <BookingDrawerModal
         open={bookingOpen}

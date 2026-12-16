@@ -347,6 +347,8 @@ export function CartDrawerModal({
                     className="flex items-center gap-3 rounded-[2px] border border-[#FAF6EE]/12 bg-[#050403] p-3"
                   >
                     <img
+                  loading="lazy"
+                  decoding="async"
                       src={item.imageSrc}
                       alt={item.name}
                       referrerPolicy="no-referrer"

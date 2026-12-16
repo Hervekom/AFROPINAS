@@ -108,7 +108,7 @@ export function Navbar({
               setMobileOpen(false);
               onOpenAccount();
             }}
-            className={`inline-flex h-10 items-center justify-center gap-1.5 rounded-[2px] border px-2.5 text-[11px] font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+            className={`hidden h-10 items-center justify-center gap-1.5 rounded-[2px] border px-2.5 text-[11px] sm:inline-flex font-medium tracking-[0.08em] uppercase transition-colors cursor-pointer ${
               currentUser
                 ? 'border-[#D4AA56]/60 bg-[#14100B] text-[#E8C97E] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
                 : 'border-[#D4AA56]/30 bg-[#0A0806] text-[#FAF6EE] hover:border-[#E8C97E] hover:text-[#E8C97E]'
@@ -137,8 +137,8 @@ export function Navbar({
             ) : null}
           </button>
 
-          {/* The narrowest phones have no room for it. It is also in their menu. */}
-          <div className="hidden min-[360px]:block">
+          {/* Phones book from the quick actions bar at the bottom, and from their menu. */}
+          <div className="hidden sm:block">
             <LuxuryButton
               variant="primary"
               size="md"

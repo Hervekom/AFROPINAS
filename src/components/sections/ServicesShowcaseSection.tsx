@@ -48,6 +48,8 @@ export function ServicesShowcaseSection({
                 {/* Crisp, Vivid Flush Bottom Photography Frame */}
                 <div className="relative h-28 w-full overflow-hidden bg-[#120E0A] sm:h-38">
                   <img
+                  loading="lazy"
+                  decoding="async"
                     src={card.imageSrc}
                     alt={card.imageAlt}
                     referrerPolicy="no-referrer"
