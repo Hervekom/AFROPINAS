@@ -110,6 +110,18 @@ export interface TeamMember {
   photoSrc: string;
 }
 
+/** One style of a service, such as a braid style, shown with its photo on the service's category page. */
+export interface StyleItem {
+  id: string;
+  name: string;
+  /** The service it belongs to, such as african-hairstyles. */
+  serviceId: string;
+  imageSrc: string;
+  imageAlt: string;
+  /** Short note, optional. */
+  description: string;
+}
+
 export interface VideoClip {
   id: string;
   title: string;
@@ -949,3 +961,6 @@ export function getServiceGroup(service: DetailedServiceItem): DetailedServiceIt
   if (!group) return [service];
   return DETAILED_SERVICE_CATALOG.filter((item) => item.group?.trim() === group);
 }
+
+// Styles of each service, with their photos. Added from Admin › Styles.
+export const STYLE_ITEMS: StyleItem[] = [];

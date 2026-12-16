@@ -261,3 +261,19 @@ export const ICON_LABELS: Record<SiteIconKey, string> = {
   award: 'Médaille',
   map: 'Repère de carte',
 };
+
+COLLECTION_CONFIGS.push({
+  name: 'styles',
+  label: 'Styles',
+  addLabel: 'Ajouter un style',
+  intro: 'Les styles de chaque service, avec leur photo : par exemple les coiffures (knotless braids, cornrows, rebond…). Ils s’affichent sur la page de la catégorie du service. Rien n’est affiché tant que la liste est vide.',
+  titleField: 'name',
+  imageField: 'imageSrc',
+  fields: [
+    { name: 'name', label: 'Nom du style', required: true, max: 60 },
+    { name: 'serviceId', label: 'Service', kind: 'service', required: true, hint: 'Le style apparaît sous ce service. Par exemple African Hairstyles.' },
+    { name: 'imageSrc', label: 'Photo', kind: 'image', required: true, hint: 'De préférence en hauteur.' },
+    { name: 'description', label: 'Petite description', kind: 'long', max: 200 },
+    IMAGE_ALT,
+  ],
+});
