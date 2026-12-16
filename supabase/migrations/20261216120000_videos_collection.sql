@@ -1,5 +1,6 @@
 -- Lets the admin area manage the short videos of the "Behind the Scenes"
--- section of the home page, and lets it upload video files.
+-- section of the home page, lets it upload video files, and adds the makeup
+-- products seen in the salon videos.
 -- Run once in the Supabase SQL editor, like the earlier scripts. It also
 -- includes the team list of 20261216090000_team_collection.sql, so running
 -- this one is enough.
@@ -28,4 +29,15 @@ insert into public.content_items (collection, id, position, data) values
   ('videos', 'chrome-finish', 1, '{"title": "Chrome Almond Finish", "videoSrc": "/videos/chrome-finish.mp4", "posterSrc": "/videos/chrome-finish.webp"}'),
   ('videos', 'makeup-kit', 2, '{"title": "Our Makeup Kit", "videoSrc": "/videos/makeup-kit.mp4", "posterSrc": "/videos/makeup-kit.webp"}'),
   ('videos', 'nail-artistry', 3, '{"title": "Nail Artistry", "videoSrc": "/videos/nail-artistry.mp4", "posterSrc": "/videos/nail-artistry.webp"}')
+on conflict (collection, id) do nothing;
+
+-- Makeup products seen in the salon videos. Prices stay empty (nothing is
+-- displayed) until they are typed in the admin area.
+insert into public.content_items (collection, id, position, data) values
+  ('products', 'makeup-foundations', 100, $seed${"name": "Professional Foundations", "category": "Makeup", "price": "", "subtitle": "Estée Lauder Double Wear & NARS Foundations", "description": "The long-wear liquid foundations of our makeup studio, in a wide range of shades for every skin tone. Ask our artists to find your match.", "keyNotes": ["Long Wear", "Wide Shade Range", "Shade Matching"], "branchAvailability": "", "branchId": "pasig", "imageSrc": "/src/assets/images/product_makeup_foundations.webp", "imageAlt": "Estée Lauder Double Wear and NARS foundation bottles on the AFROPINAS makeup table"}$seed$),
+  ('products', 'makeup-eyeshadow-palettes', 101, $seed${"name": "Eyeshadow Palettes", "category": "Makeup", "price": "", "subtitle": "Too Faced Born This Way The Natural Nudes & e.l.f. Palette", "description": "Warm nudes for everyday looks and bold colors for editorial and event makeup.", "keyNotes": ["Nude Tones", "Bold Colors", "Event Makeup"], "branchAvailability": "", "branchId": "pasig", "imageSrc": "/src/assets/images/product_makeup_palettes.webp", "imageAlt": "Too Faced Born This Way The Natural Nudes and e.l.f. eyeshadow palettes"}$seed$),
+  ('products', 'makeup-dior-backstage', 102, $seed${"name": "Dior Backstage Collection", "category": "Makeup", "price": "", "subtitle": "Eye Palette, Face Glow Palette & Rosy Glow Blush", "description": "Dior Backstage eye and face palettes with the Rosy Glow blush, for a radiant finish.", "keyNotes": ["Eyes", "Highlight", "Blush"], "branchAvailability": "", "branchId": "pasig", "imageSrc": "/src/assets/images/product_makeup_dior_backstage.webp", "imageAlt": "Dior Backstage eye palette, face glow palette and Rosy Glow blush"}$seed$),
+  ('products', 'makeup-setting-powders', 103, $seed${"name": "Setting Powders", "category": "Makeup", "price": "", "subtitle": "Anastasia Beverly Hills & Loose Setting Powders", "description": "Loose and pressed powders to set makeup and keep it in place all day.", "keyNotes": ["Setting", "Matte Finish", "All-Day Hold"], "branchAvailability": "", "branchId": "pasig", "imageSrc": "/src/assets/images/product_makeup_powders.webp", "imageAlt": "Anastasia Beverly Hills and loose setting powders on the AFROPINAS makeup table"}$seed$),
+  ('products', 'makeup-mascara-lips', 104, $seed${"name": "Mascaras & Lip Gloss", "category": "Makeup", "price": "", "subtitle": "Maybelline Hyper Curl, Teviant & Dior Lip Maximizer", "description": "Curling and volumizing mascaras with glossy lip care to finish the look.", "keyNotes": ["Curl", "Volume", "Glossy Lips"], "branchAvailability": "", "branchId": "pasig", "imageSrc": "/src/assets/images/product_makeup_lips.webp", "imageAlt": "Maybelline Hyper Curl and Teviant mascaras with lip glosses and Dior Lip Maximizer"}$seed$),
+  ('products', 'makeup-lashes-brushes', 105, $seed${"name": "False Lashes & Brushes", "category": "Makeup", "price": "", "subtitle": "Strip Lash Sets, Brushes & Pencils", "description": "Strip lash sets in several styles, with the brushes and pencils of our makeup artists.", "keyNotes": ["Natural to Dramatic", "Brushes", "Pencils"], "branchAvailability": "", "branchId": "pasig", "imageSrc": "/src/assets/images/product_makeup_lashes_tools.webp", "imageAlt": "False lash sets, makeup brushes and pencils at AFROPINAS"}$seed$)
 on conflict (collection, id) do nothing;
