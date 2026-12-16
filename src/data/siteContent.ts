@@ -11,6 +11,7 @@ import {
   TEAM_MEMBERS,
   TRUST_PILLARS,
   VIDEO_CLIPS,
+  STYLE_ITEMS,
   type BranchLocation,
   type ClientTestimonial,
   type DetailedServiceItem,
@@ -21,6 +22,7 @@ import {
   type TeamMember,
   type TrustPillar,
   type VideoClip,
+  type StyleItem,
 } from './brand';
 import { getLang } from '../lib/i18n';
 import { preferWebp } from '../lib/images';
@@ -38,6 +40,7 @@ export interface CollectionItems {
   metrics: StudioMetric;
   team: TeamMember;
   videos: VideoClip;
+  styles: StyleItem;
 }
 
 export type CollectionName = keyof CollectionItems;
@@ -54,6 +57,7 @@ export const COLLECTIONS: { [K in CollectionName]: CollectionItems[K][] } = {
   metrics: STUDIO_METRICS,
   team: TEAM_MEMBERS,
   videos: VIDEO_CLIPS,
+  styles: STYLE_ITEMS,
 };
 
 /**
@@ -71,6 +75,7 @@ export const TRANSLATABLE_FIELDS: { [K in CollectionName]: ReadonlyArray<keyof C
   metrics: ['label'],
   team: ['role', 'bio'],
   videos: ['title'],
+  styles: ['name', 'description', 'imageAlt'],
 };
 
 /** The booking forms need at least one entry in these lists. */
@@ -131,6 +136,7 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
   metrics: { value: '', label: '', iconKey: 'sparkles' },
   team: { name: '', role: '', branchId: '', bio: '', photoSrc: '' },
   videos: { title: '', videoSrc: '', posterSrc: '' },
+  styles: { name: '', serviceId: '', imageSrc: '', imageAlt: '', description: '' },
 };
 
 interface SiteContent {

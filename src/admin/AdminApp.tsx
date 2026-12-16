@@ -18,6 +18,7 @@ import {
   Star,
   Type,
   Users,
+  Palette,
   Video,
   type LucideIcon,
 } from 'lucide-react';
@@ -55,6 +56,7 @@ const COLLECTION_TABS: Record<CollectionName, Pick<Tab, 'icon' | 'description'>>
   metrics: { icon: ChartColumn, description: 'Clients, années…' },
   team: { icon: Users, description: 'Portraits de l’équipe' },
   videos: { icon: Video, description: 'Vos vidéos du salon' },
+  styles: { icon: Palette, description: 'Les styles de vos services, en photos' },
 };
 
 const HOME: Tab = { id: 'home', label: 'Accueil', icon: House, description: '' };
