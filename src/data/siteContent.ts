@@ -8,6 +8,7 @@ import {
   GALLERY_ITEMS,
   SERVICE_SHOWCASE_CARDS,
   STUDIO_METRICS,
+  TEAM_MEMBERS,
   TRUST_PILLARS,
   type BranchLocation,
   type ClientTestimonial,
@@ -16,8 +17,10 @@ import {
   type ProductItem,
   type ServiceShowcaseCard,
   type StudioMetric,
+  type TeamMember,
   type TrustPillar,
 } from './brand';
+import { preferWebp } from '../lib/images';
 import { applySiteTexts } from './siteTexts';
 
 export interface CollectionItems {
@@ -29,6 +32,7 @@ export interface CollectionItems {
   showcase: ServiceShowcaseCard;
   trust: TrustPillar;
   metrics: StudioMetric;
+  team: TeamMember;
 }
 
 export type CollectionName = keyof CollectionItems;
@@ -43,6 +47,7 @@ export const COLLECTIONS: { [K in CollectionName]: CollectionItems[K][] } = {
   showcase: SERVICE_SHOWCASE_CARDS,
   trust: TRUST_PILLARS,
   metrics: STUDIO_METRICS,
+  team: TEAM_MEMBERS,
 };
 
 /** The booking forms need at least one entry in these lists. */
@@ -73,6 +78,8 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     imageSrc: '',
     imageAlt: '',
     isPortrait: false,
+    priceFrom: '',
+    duration: '',
   },
   gallery: {
     title: '',
@@ -85,7 +92,7 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     isPortrait: false,
   },
   testimonials: { quote: '', author: '', service: '', avatarSrc: '' },
-  branches: { city: '', name: '', address: '', mapPlace: '', specialty: '', availabilityNote: '' },
+  branches: { city: '', name: '', address: '', mapPlace: '', specialty: '', availabilityNote: '', hours: [] },
   showcase: {
     shortTitleTop: '',
     shortTitleBottom: '',
@@ -97,6 +104,7 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
   },
   trust: { topLabel: '', bottomLabel: '', iconKey: 'sparkles' },
   metrics: { value: '', label: '', iconKey: 'sparkles' },
+  team: { name: '', role: '', branchId: '', bio: '', photoSrc: '' },
 };
 
 interface SiteContent {
@@ -135,7 +143,7 @@ function applySiteContent(content: SiteContent): void {
   for (const name of Object.keys(COLLECTIONS) as CollectionName[]) {
     const items = content.items
       .filter((row) => row.collection === name)
-      .map((row) => ({ ...BLANK_ITEMS[name], ...DEFAULT_ITEMS.get(`${name}/${row.id}`), ...row.data, id: row.id }));
+      .map((row) => ({ ...BLANK_ITEMS[name], ...DEFAULT_ITEMS.get(`${name}/${row.id}`), ...preferWebp(row.data), id: row.id }));
     if (items.length === 0 && REQUIRED_COLLECTIONS.includes(name)) continue;
     const target = COLLECTIONS[name] as unknown[];
     target.splice(0, target.length, ...items);

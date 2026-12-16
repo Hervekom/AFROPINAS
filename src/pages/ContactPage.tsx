@@ -1,6 +1,8 @@
-import { CheckCircle2, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { Calendar, CheckCircle2, Mail, MapPin, MessageCircle, Navigation, Phone, Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
+import { BranchHours } from '../components/brand/BranchHours';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
+import { placeOf } from '../components/sections/StudioMapSection';
 import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { saveContactMessage } from '../lib/supabase';
@@ -184,7 +186,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                           active ? 'text-[#E8C97E]' : 'text-[#9A9082] hover:text-[#FFFFFF]'
                         }`}
                       >
-                        {active ? 'Selected for Form' : 'Select Branch'}
+                        {active ? 'Selected · on map' : 'Show on map'}
                       </button>
                     </div>
 
@@ -196,14 +198,22 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
                     <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
                       {branch.specialty}
                     </p>
+                    <BranchHours hours={branch.hours} className="mt-4" />
 
-                    <div className="mt-4 pt-4 border-t border-[#FAF6EE]/10">
+                    <div className="mt-4 flex flex-wrap gap-2.5 border-t border-[#FAF6EE]/10 pt-4">
+                      <LuxuryButton variant="primary" size="md" onClick={() => onOpenBooking(branch.id)}>
+                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                        Book in {branch.city.replace(/\s*City$/i, '')}
+                      </LuxuryButton>
                       <LuxuryButton
                         variant="secondary"
                         size="md"
-                        onClick={() => onOpenBooking(branch.id)}
+                        href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeOf(branch))}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                       >
-                        Book Appointment in {branch.city.replace(' City', '')}
+                        <Navigation className="h-3.5 w-3.5" aria-hidden="true" />
+                        {t('map.button')}
                       </LuxuryButton>
                     </div>
                   </div>
@@ -211,8 +221,21 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
               })}
             </div>
 
+            {/* Map of the selected studio, beside the studio cards. */}
+            <div id="map" className="scroll-mt-24 lg:col-span-7">
+              <iframe
+                key={selectedBranch.id}
+                title={`Map of ${selectedBranch.name}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(placeOf(selectedBranch))}&z=16&hl=en&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="h-80 w-full rounded-[2px] border border-[#D4AA56]/38 bg-[#14100B] sm:h-96 lg:sticky lg:top-24 lg:h-[560px]"
+              />
+            </div>
+
             {/* Validated Contact Form */}
-            <div className="rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806] p-7 sm:p-9 lg:col-span-7">
+            <div className="rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806] p-7 sm:p-9 lg:col-span-12 lg:mx-auto lg:w-full lg:max-w-3xl">
               <p className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
                 {t('contactPage.form.eyebrow')}
               </p>

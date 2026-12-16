@@ -47,6 +47,8 @@ export interface BranchLocation {
   mapPlace: string;
   specialty: string;
   availabilityNote: string;
+  /** Opening hours, one line per day or group of days, e.g. "Mon-Fri 10:00-20:00". */
+  hours?: string[];
 }
 
 export interface ClientTestimonial {
@@ -70,6 +72,10 @@ export interface DetailedServiceItem {
   imageSrc: string;
   imageAlt: string;
   isPortrait: boolean;
+  /** Starting price shown on the card, e.g. "₱350". Hidden when empty. */
+  priceFrom?: string;
+  /** Usual length, e.g. "45 min". Hidden when empty. */
+  duration?: string;
 }
 
 export interface ProductItem {
@@ -86,6 +92,15 @@ export interface ProductItem {
   branchId: string;
   imageSrc: string;
   imageAlt: string;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  branchId: string;
+  bio: string;
+  photoSrc: string;
 }
 
 export interface GalleryItem {
@@ -106,20 +121,20 @@ export interface GalleryItem {
 
 export const BRAND_IMAGES = {
   officialLogo: '/assets/aistudio/43526adda7791b6593575ea523ff2bc_893d1659.jpg',
-  heroPortrait: '/src/assets/images/hero_afropinas_portrait_1797300365775.jpg',
-  braids: '/src/assets/images/service_african_braids_1797300366508.jpg',
-  barber: '/src/assets/images/service_barber_grooming_1797300367675.jpg',
-  hairColor: '/src/assets/images/service_hair_color_1797300638250.jpg',
-  nails: '/src/assets/images/service_nail_artistry_1797300367434.jpg',
-  makeup: '/src/assets/images/service_makeup_glam_1797300637786.jpg',
-  bodyMassage: '/src/assets/images/service_body_massage_1797300638703.jpg',
-  spa: '/src/assets/images/service_spa_wellness_1797300365154.jpg',
-  photoStudio: '/src/assets/images/service_photo_studio_1797300641103.jpg',
-  interior: '/src/assets/images/salon_luxury_interior_1797300368049.jpg',
-  productHairElixir: '/src/assets/images/product_hair_elixir_1797301595735.jpg',
-  productBraidCare: '/src/assets/images/product_braid_care_1797301597161.jpg',
-  productBeardKit: '/src/assets/images/product_beard_kit_1797301596665.jpg',
-  productBodyRitual: '/src/assets/images/product_body_ritual_1797301598562.jpg',
+  heroPortrait: '/src/assets/images/hero_afropinas_portrait_1797300365775.webp',
+  braids: '/src/assets/images/service_african_braids_1797300366508.webp',
+  barber: '/src/assets/images/service_barber_grooming_1797300367675.webp',
+  hairColor: '/src/assets/images/service_hair_color_1797300638250.webp',
+  nails: '/src/assets/images/service_nail_artistry_1797300367434.webp',
+  makeup: '/src/assets/images/service_makeup_glam_1797300637786.webp',
+  bodyMassage: '/src/assets/images/service_body_massage_1797300638703.webp',
+  spa: '/src/assets/images/service_spa_wellness_1797300365154.webp',
+  photoStudio: '/src/assets/images/service_photo_studio_1797300641103.webp',
+  interior: '/src/assets/images/salon_luxury_interior_1797300368049.webp',
+  productHairElixir: '/src/assets/images/product_hair_elixir_1797301595735.webp',
+  productBraidCare: '/src/assets/images/product_braid_care_1797301597161.webp',
+  productBeardKit: '/src/assets/images/product_beard_kit_1797301596665.webp',
+  productBodyRitual: '/src/assets/images/product_body_ritual_1797301598562.webp',
 } as const;
 
 export const BRAND_IDENTITY = {
@@ -664,3 +679,6 @@ export function getServiceNumber(serviceId: string): string {
   const index = DETAILED_SERVICE_CATALOG.findIndex((item) => item.id === serviceId);
   return String(index + 1).padStart(2, '0');
 }
+
+// Filled from the admin area. The team section stays hidden while it is empty.
+export const TEAM_MEMBERS: TeamMember[] = [];

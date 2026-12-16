@@ -22,48 +22,40 @@ export function ServicesShowcaseSection({
           align="center"
         />
 
-        {/* 6-Column Vertical Showcase Grid with Crisp Bright Bottom Photography */}
+        {/* Photo tiles: the picture fills the card, the title sits on a dark fade. */}
         <div className="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-3.5 lg:grid-cols-3 xl:grid-cols-6">
-          {SERVICE_SHOWCASE_CARDS.map((card) => {
-            return (
-              <button
-                key={card.id}
-                type="button"
-                onClick={() => onSelectServiceForBooking(getServiceTitle(card.serviceId))}
-                className="group flex flex-col justify-between overflow-hidden rounded-[2px] border border-[#D4AA56]/40 bg-[#0A0806] text-center transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E8C97E] cursor-pointer"
-              >
-                <div className="flex flex-col items-center justify-center px-2.5 pt-5 pb-4 sm:px-3 sm:pt-7 sm:pb-6">
-                  <div className="transition-transform duration-200 group-hover:scale-105">
-                    <SiteIcon
-                      iconKey={card.iconKey}
-                      className="h-8 w-8 text-[#D4AA56] stroke-[1.2]"
-                    />
-                  </div>
-                  <p className="mt-3 text-[10px] font-semibold leading-snug tracking-[0.1em] text-[#FFFFFF] uppercase sm:mt-4 sm:text-[11px] sm:tracking-[0.13em]">
-                    <span className="block">{card.shortTitleTop}</span>
-                    <span className="block text-[#E5DDD0]">{card.shortTitleBottom}</span>
-                  </p>
-                </div>
-
-                {/* Crisp, Vivid Flush Bottom Photography Frame */}
-                <div className="relative h-28 w-full overflow-hidden bg-[#120E0A] sm:h-38">
-                  <img
-                    src={card.imageSrc}
-                    alt={card.imageAlt}
-                    referrerPolicy="no-referrer"
-                    className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                      card.isPortrait ? 'object-top' : 'object-center'
-                    }`}
-                  />
-                  {/* Subtle thin top-seam transition only; leaves photograph vivid */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-[#0A0806] to-transparent"
-                  />
-                </div>
-              </button>
-            );
-          })}
+          {SERVICE_SHOWCASE_CARDS.map((card) => (
+            <button
+              key={card.id}
+              type="button"
+              onClick={() => onSelectServiceForBooking(getServiceTitle(card.serviceId))}
+              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] xl:aspect-[2/3]"
+            >
+              <img
+                loading="lazy"
+                decoding="async"
+                src={card.imageSrc}
+                alt={card.imageAlt}
+                referrerPolicy="no-referrer"
+                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
+                  card.isPortrait ? 'object-top' : 'object-center'
+                }`}
+              />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0)_40%,rgba(5,4,3,0.94)_100%)]"
+              />
+              <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
+                <SiteIcon iconKey={card.iconKey} className="mb-2 h-5 w-5 text-[#D4AA56] stroke-[1.4]" />
+                <span className="block font-display text-xl leading-tight text-[#FFFFFF] sm:text-2xl">
+                  {card.shortTitleTop} {card.shortTitleBottom}
+                </span>
+                <span className="mt-1.5 block text-xs font-semibold text-[#E8C97E]">
+                  {t('mobileBar.book')} <span aria-hidden="true">→</span>
+                </span>
+              </span>
+            </button>
+          ))}
         </div>
 
         <div className="mt-9 flex justify-center">

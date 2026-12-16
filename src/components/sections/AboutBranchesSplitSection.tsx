@@ -20,6 +20,8 @@ export function AboutBranchesSplitSection({
           {/* Left Card: About Us with Vivid Right Salon Interior Photo */}
           <article className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[2px] border border-[#D4AA56]/40 bg-[#080605] p-6 sm:min-h-[340px] sm:p-9">
             <img
+                  loading="lazy"
+                  decoding="async"
               src={t('image.about')}
               alt="AFROPINAS luxury black-and-gold salon interior"
               referrerPolicy="no-referrer"
@@ -62,6 +64,8 @@ export function AboutBranchesSplitSection({
           {/* Right Card: Pasig & Taguig Studios with Vivid Right Barber Studio Photo */}
           <article className="relative flex min-h-[320px] flex-col justify-between overflow-hidden rounded-[2px] border border-[#D4AA56]/40 bg-[#080605] p-6 sm:min-h-[340px] sm:p-9">
             <img
+                  loading="lazy"
+                  decoding="async"
               src={t('image.studios')}
               alt="AFROPINAS Barbershop tailored fade and grooming craft"
               referrerPolicy="no-referrer"

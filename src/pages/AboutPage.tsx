@@ -4,6 +4,8 @@ import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { AboutBranchesSplitSection } from '../components/sections/AboutBranchesSplitSection';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { MetricsStripSection } from '../components/sections/MetricsStripSection';
+import { TeamSection } from '../components/sections/TeamSection';
+import { BranchHours } from '../components/brand/BranchHours';
 import { BRANCH_LOCATIONS } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 
@@ -56,6 +58,8 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
       </div>
 
       {/* Dedicated Pasig & Taguig Locations Grid */}
+      <TeamSection />
+
       <section id="locations" aria-label="AFROPINAS locations" className="bg-[#050403] pb-14 sm:pb-18">
         <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -91,6 +95,7 @@ export function AboutPage({ onOpenBooking, onExploreServices }: AboutPageProps) 
                   </p>
 
                   <p className="mt-3 text-xs leading-relaxed text-[#D0C8BC]">{branch.specialty}</p>
+                  <BranchHours hours={branch.hours} className="mt-4" />
                 </div>
 
                 <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF6EE]/10 pt-5">

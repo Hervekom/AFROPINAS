@@ -17,6 +17,7 @@ import {
   Sparkles,
   Star,
   Type,
+  Users,
   type LucideIcon,
 } from 'lucide-react';
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
@@ -50,6 +51,7 @@ const COLLECTION_TABS: Record<CollectionName, Pick<Tab, 'icon' | 'description'>>
   showcase: { icon: LayoutGrid, description: 'Les six cartes' },
   trust: { icon: Sparkles, description: 'La bande dorée' },
   metrics: { icon: ChartColumn, description: 'Clients, années…' },
+  team: { icon: Users, description: 'Portraits de l’équipe' },
 };
 
 const HOME: Tab = { id: 'home', label: 'Accueil', icon: House, description: '' };

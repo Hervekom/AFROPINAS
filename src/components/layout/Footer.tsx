@@ -1,6 +1,7 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../../data/brand';
+import { OpenNowBadge } from '../brand/BranchHours';
 import { CONTACT, t } from '../../data/siteTexts';
 import { BrandLogo } from '../brand/BrandLogo';
 import type { AppPage } from './Navbar';
@@ -149,6 +150,7 @@ export function Footer({ onNavigate }: FooterProps) {
               {BRANCH_LOCATIONS.map((branch) => (
                 <li key={branch.id} className="flex items-start gap-2">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                  <span className="flex flex-col">
                   <a
                     href="/about#locations"
                     onClick={(e) => handleNav(e, 'about', 'locations')}
@@ -156,6 +158,8 @@ export function Footer({ onNavigate }: FooterProps) {
                   >
                     {branch.address}
                   </a>
+                  <OpenNowBadge hours={branch.hours} className="mt-1 text-[11px]! font-medium!" />
+                  </span>
                 </li>
               ))}
               <li className="flex items-center gap-2 tabular-nums">

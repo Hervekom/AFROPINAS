@@ -88,6 +88,8 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
       { name: 'eyebrow', label: 'Petit titre', max: 80 },
       { name: 'description', label: 'Description', kind: 'long', max: 800 },
       { name: 'craftFocus', label: 'Détail des prestations', kind: 'lines', hint: 'Une prestation par ligne.' },
+      { name: 'priceFrom', label: 'Prix de départ', hint: 'Affiché « From ₱350 ». Par exemple ₱350. Laissez vide pour ne rien afficher.', max: 30 },
+      { name: 'duration', label: 'Durée', hint: 'Par exemple 45 min ou 2–3 h. Laissez vide pour ne rien afficher.', max: 30 },
       { name: 'branchNote', label: 'Où est-il proposé ?', hint: 'Par exemple : Pasig Lounge & Taguig Barbershop.', max: 80 },
       { name: 'branchId', label: 'Adresse proposée en premier', kind: 'branch' },
       IMAGE_ALT,
@@ -145,7 +147,13 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
         max: 200,
       },
       { name: 'specialty', label: 'Spécialités', kind: 'long', max: 300 },
-      { name: 'availabilityNote', label: 'Accueil', hint: 'Par exemple vos horaires.', max: 80 },
+      {
+        name: 'hours',
+        label: 'Horaires d’ouverture',
+        kind: 'lines',
+        hint: 'Un jour ou groupe de jours par ligne, en anglais comme le site. Par exemple : « Mon-Fri 10:00-20:00 », « Sat 9am-9pm », « Sun closed ». Le site affiche alors « Open now » ou « Closed » à l’heure de Manille. Laissez vide pour ne rien afficher.',
+      },
+      { name: 'availabilityNote', label: 'Accueil', hint: 'Par exemple : Appointments & Walk-In Inquiries.', max: 80 },
     ],
   },
   {
@@ -193,6 +201,23 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
     ],
   },
 ];
+
+COLLECTION_CONFIGS.push({
+  name: 'team',
+  label: 'Équipe',
+  addLabel: 'Ajouter une personne',
+  intro: 'Les membres de l’équipe, présentés sur la page About Us. La section reste cachée tant que la liste est vide.',
+  titleField: 'name',
+  subtitleField: 'role',
+  imageField: 'photoSrc',
+  fields: [
+    { name: 'name', label: 'Prénom', required: true, max: 60 },
+    { name: 'role', label: 'Spécialité', required: true, hint: 'Par exemple : Braids & Locs, Barber, Nail Artist.', max: 60 },
+    { name: 'photoSrc', label: 'Portrait', kind: 'image', required: true, hint: 'De préférence en hauteur, même fond pour tout le monde.' },
+    { name: 'branchId', label: 'Salon', kind: 'branch' },
+    { name: 'bio', label: 'Petite présentation', kind: 'long', max: 300 },
+  ],
+});
 
 export const ICON_LABELS: Record<SiteIconKey, string> = {
   sparkles: 'Étincelles',

@@ -1,12 +1,55 @@
 import { Star } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useClientStore } from '../../context/ClientStoreContext';
-import { CLIENT_TESTIMONIALS } from '../../data/brand';
+import { BRANCH_LOCATIONS, CLIENT_TESTIMONIALS } from '../../data/brand';
 import { t } from '../../data/siteTexts';
 import { loadReviews, type ClientReview } from '../../lib/reviews';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
 import { ReviewForm } from './ReviewForm';
+
+// The summary appears once clients have sent enough reviews to mean something.
+const MIN_REVIEWS_FOR_SUMMARY = 3;
+
+function RatingSummary({ reviews }: { reviews: ClientReview[] }) {
+  const count = reviews.length;
+  const average = reviews.reduce((sum, review) => sum + review.rating, 0) / count;
+  const rounded = Math.round(average * 10) / 10;
+  return (
+    <div className="mx-auto mt-8 grid max-w-xl grid-cols-[auto_minmax(0,1fr)] lg:mt-0 items-center gap-6 rounded-[8px] border border-[#D4AA56]/32 bg-[#0A0806] p-5 sm:p-6">
+      <div className="text-center">
+        <p className="font-display text-5xl leading-none text-[#E8C97E] tabular-nums">
+          {rounded.toFixed(1)}
+        </p>
+        <div className="mt-1.5 flex justify-center gap-0.5" role="img" aria-label={`Average ${rounded} out of 5 stars`}>
+          {[1, 2, 3, 4, 5].map((star) => (
+            <Star
+              key={star}
+              aria-hidden="true"
+              className={`h-3.5 w-3.5 text-[#D4AA56] ${star <= Math.round(average) ? 'fill-[#D4AA56]' : ''}`}
+            />
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs text-[#9A9082]">
+          {count} client review{count > 1 ? 's' : ''}
+        </p>
+      </div>
+      <div className="space-y-1.5">
+        {[5, 4, 3, 2, 1].map((stars) => {
+          const share = reviews.filter((review) => review.rating === stars).length / count;
+          return (
+            <div key={stars} className="flex items-center gap-2 text-[11px] text-[#9A9082]">
+              <span className="w-2 tabular-nums">{stars}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#2A2114]">
+                <span className="block h-full rounded-full bg-[#D4AA56]" style={{ width: `${share * 100}%` }} />
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
 
 export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: () => void }) {
   const { currentUser } = useClientStore();
@@ -14,10 +57,16 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
   const [clientReviews, setClientReviews] = useState<ClientReview[] | null>(null);
   const [writing, setWriting] = useState(false);
   const [sent, setSent] = useState(false);
-  const reviews = [
+  const [branchFilter, setBranchFilter] = useState('');
+  const showSummary = (clientReviews?.length ?? 0) >= MIN_REVIEWS_FOR_SUMMARY;
+  const branchWords = BRANCH_LOCATIONS.map((branch) => branch.city.replace(/\s*City$/i, ''));
+  const allReviews = [
     ...(clientReviews ?? []).map((review) => ({ ...review, avatarSrc: '' })),
     ...CLIENT_TESTIMONIALS.map((review) => ({ ...review, rating: 5 })),
   ];
+  const reviews = branchFilter
+    ? allReviews.filter((review) => review.service.toLowerCase().includes(branchFilter.toLowerCase()))
+    : allReviews;
 
   useEffect(() => {
     let cancelled = false;
@@ -30,14 +79,14 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
   }, []);
 
   const [pageIndex, setPageIndex] = useState(0);
-  const pageSize = 3;
+  const pageSize = showSummary ? 4 : 3;
   const totalPages = Math.ceil(reviews.length / pageSize);
   const visibleReviews = reviews.slice(
     pageIndex * pageSize,
     pageIndex * pageSize + pageSize,
   );
 
-  if (reviews.length === 0 && !clientReviews) return null;
+  if (allReviews.length === 0 && !clientReviews) return null;
 
   return (
     <section id="reviews" className="bg-[#050403] py-14 sm:py-18">
@@ -55,7 +104,72 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
           <span className="h-px w-8 bg-[#D4AA56]/45" />
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-3">
+        <div className={showSummary ? 'lg:mt-4 lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12' : 'flex flex-col'}>
+        {/* Without a summary, the review button stays under the reviews, as before. */}
+        <div className={showSummary ? 'lg:sticky lg:top-24' : 'order-2'}>
+        {showSummary && clientReviews ? (
+          <>
+            <RatingSummary reviews={clientReviews} />
+            {branchWords.length > 1 ? (
+              <div role="tablist" aria-label="Filter reviews by studio" className="mt-5 flex flex-wrap justify-center gap-2">
+                {['', ...branchWords].map((word) => {
+                  const active = branchFilter === word;
+                  return (
+                    <button
+                      key={word || 'all'}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => {
+                        setBranchFilter(word);
+                        setPageIndex(0);
+                      }}
+                      className={`min-h-10 cursor-pointer rounded-full border px-4 text-xs font-medium transition-colors ${
+                        active
+                          ? 'border-[#E8C97E] bg-[#E8C97E] text-[#1A1206]'
+                          : 'border-[#D4AA56]/35 text-[#D0C8BC] hover:border-[#E8C97E]'
+                      }`}
+                    >
+                      {word || 'All'}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </>
+        ) : null}
+        {clientReviews ? (
+          <div className="mt-6 text-center">
+            {sent ? (
+              <p role="status" className="text-sm text-[#E8C97E]">
+                Thank you! Your review will appear here once our team has approved it.
+              </p>
+            ) : !currentUser ? (
+              <>
+                <p className="mb-3 text-sm text-[#D0C8BC]">You need a client account to leave a review.</p>
+                <LuxuryButton variant="secondary" size="md" onClick={onOpenAccount}>
+                  Sign in to leave a review
+                </LuxuryButton>
+              </>
+            ) : writing ? (
+              <ReviewForm
+                initialName={currentUser.fullName}
+                onCancel={() => setWriting(false)}
+                onSent={() => {
+                  setWriting(false);
+                  setSent(true);
+                }}
+              />
+            ) : (
+              <LuxuryButton variant="secondary" size="md" onClick={() => setWriting(true)}>
+                Leave a review
+              </LuxuryButton>
+            )}
+          </div>
+        ) : null}
+        </div>
+        <div className={showSummary ? '' : 'order-1'}>
+        <div className={`mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 ${showSummary ? 'md:grid-cols-2 lg:mt-0' : 'md:grid-cols-3'}`}>
           {visibleReviews.map((review) => (
             <article
               key={review.id}
@@ -63,6 +177,8 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
             >
               {review.avatarSrc ? (
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={review.avatarSrc}
                   alt={review.author}
                   referrerPolicy="no-referrer"
@@ -84,7 +200,7 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
                 >
                   “
                 </span>
-                <p className="-mt-1 text-xs leading-relaxed break-words text-[#EFE9DF]">{review.quote}</p>
+                <p className="-mt-1 text-sm leading-relaxed break-words text-[#EFE9DF] lg:text-base">{review.quote}</p>
 
                 <div className="mt-3 flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
                   {[0, 1, 2, 3, 4].map((star) => (
@@ -131,35 +247,8 @@ export function ClientTestimonialsSection({ onOpenAccount }: { onOpenAccount: ()
           })}
         </div>
 
-        {clientReviews ? (
-          <div className="mt-6 text-center">
-            {sent ? (
-              <p role="status" className="text-sm text-[#E8C97E]">
-                Thank you! Your review will appear here once our team has approved it.
-              </p>
-            ) : !currentUser ? (
-              <>
-                <p className="mb-3 text-sm text-[#D0C8BC]">You need a client account to leave a review.</p>
-                <LuxuryButton variant="secondary" size="md" onClick={onOpenAccount}>
-                  Sign in to leave a review
-                </LuxuryButton>
-              </>
-            ) : writing ? (
-              <ReviewForm
-                initialName={currentUser.fullName}
-                onCancel={() => setWriting(false)}
-                onSent={() => {
-                  setWriting(false);
-                  setSent(true);
-                }}
-              />
-            ) : (
-              <LuxuryButton variant="secondary" size="md" onClick={() => setWriting(true)}>
-                Leave a review
-              </LuxuryButton>
-            )}
-          </div>
-        ) : null}
+        </div>
+        </div>
       </div>
     </section>
   );

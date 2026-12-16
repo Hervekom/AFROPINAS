@@ -193,7 +193,7 @@ input[type="date"] {
   }
 }
 
-/* The floating Home button never covers a field in use. */
-body:has(input:focus, textarea:focus, select:focus) .home-button {
+/* The quick actions bar never covers a field in use. */
+body:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
   display: none;
 }

@@ -9,6 +9,8 @@ export function PageHeroBackdrop() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <img
+                  loading="lazy"
+                  decoding="async"
         src={t('image.logo')}
         alt=""
         referrerPolicy="no-referrer"

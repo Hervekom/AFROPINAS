@@ -1,7 +1,7 @@
-import { Calendar, Check, MapPin } from 'lucide-react';
+import { Calendar, Check, ChevronDown, Clock, MessageCircle } from 'lucide-react';
 import { useState } from 'react';
-import { DETAILED_SERVICE_CATALOG, getServiceNumber } from '../data/brand';
-import { t } from '../data/siteTexts';
+import { DETAILED_SERVICE_CATALOG } from '../data/brand';
+import { CONTACT, t } from '../data/siteTexts';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
@@ -10,51 +10,94 @@ interface ServicesPageProps {
   onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
 }
 
-function ServiceMediaFrame({
-  src,
-  alt,
-  title,
-  isPortrait,
-  reverseDesktop,
+/** "From ₱350 · 45 min", from what is typed in the admin area. Nothing when both are empty. */
+export function ServicePriceLine({
+  priceFrom,
+  duration,
+  className = '',
 }: {
-  src: string;
-  alt: string;
-  title: string;
-  isPortrait: boolean;
-  reverseDesktop: boolean;
+  priceFrom?: string;
+  duration?: string;
+  className?: string;
 }) {
-  const [hasError, setHasError] = useState(false);
-
+  const price = priceFrom?.trim();
+  const time = duration?.trim();
+  if (!price && !time) return null;
   return (
-    <div
-      className={`relative min-h-[260px] bg-[#120E0A] sm:min-h-[320px] lg:col-span-5 ${
-        reverseDesktop ? 'lg:order-2' : 'lg:order-1'
-      }`}
-    >
-      {!hasError ? (
+    <p className={`flex flex-wrap items-center gap-x-2 gap-y-1 text-sm ${className}`}>
+      {price ? (
+        <span className="font-semibold text-[#E8C97E]">
+          <span className="font-normal text-[#9A9082]">From </span>
+          {price}
+        </span>
+      ) : null}
+      {price && time ? <span aria-hidden="true" className="text-[#5A4A30]">·</span> : null}
+      {time ? (
+        <span className="inline-flex items-center gap-1 text-[#D0C8BC]">
+          <Clock className="h-3.5 w-3.5 text-[#D4AA56]" aria-hidden="true" />
+          {time}
+        </span>
+      ) : null}
+    </p>
+  );
+}
+
+function CompactServiceCard({
+  service,
+  onBook,
+}: {
+  service: (typeof DETAILED_SERVICE_CATALOG)[number];
+  onBook: () => void;
+}) {
+  return (
+    <div className="flex h-full flex-col">
+      <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 p-3 lg:grid-cols-[136px_minmax(0,1fr)] lg:gap-4">
         <img
-          src={src}
-          alt={alt}
+          src={service.imageSrc}
+          alt={service.imageAlt}
+          loading="lazy"
+          decoding="async"
           referrerPolicy="no-referrer"
-          onError={() => setHasError(true)}
-          className={`h-full w-full object-cover lg:absolute lg:inset-0 ${
-            isPortrait ? 'object-top' : 'object-center'
-          }`}
+          className={`h-24 w-24 rounded-[6px] object-cover lg:h-34 lg:w-34 ${service.isPortrait ? 'object-top' : 'object-center'}`}
         />
-      ) : (
-        <div className="flex h-full w-full items-center justify-center bg-[#120E0A] p-8 text-center lg:absolute lg:inset-0">
-          <span className="font-display text-2xl text-[#E8C97E]">{title}</span>
+        <div className="flex min-w-0 flex-col justify-between">
+          <div>
+            <p className="text-[11px] font-medium text-[#D4AA56]">
+              {service.category}
+              {service.branchNote ? <span className="text-[#9A9082]"> · {service.branchNote}</span> : null}
+            </p>
+            <h2 className="mt-0.5 font-display text-[22px] leading-tight text-[#FFFFFF] lg:text-[26px]">{service.title}</h2>
+          </div>
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
+            <button
+              type="button"
+              onClick={onBook}
+              className="btn-gold-metallic ml-auto inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-semibold"
+            >
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+              Book
+            </button>
+          </div>
         </div>
-      )}
-      {/* Minimal inner-edge seam transition only, leaving photography bright and sharp */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 hidden w-12 lg:block ${
-          reverseDesktop
-            ? 'left-0 bg-gradient-to-r from-[#0A0806] to-transparent'
-            : 'right-0 bg-gradient-to-l from-[#0A0806] to-transparent'
-        }`}
-      />
+      </div>
+      <details className="group border-t border-[#D4AA56]/20">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-xs font-medium text-[#D0C8BC] [&::-webkit-details-marker]:hidden">
+          Details
+          <ChevronDown className="h-4 w-4 text-[#D4AA56] transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="px-4 pb-4">
+          <p className="text-sm leading-relaxed text-[#E5DDD0]">{service.description}</p>
+          <ul className="mt-3 space-y-2">
+            {service.craftFocus.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-xs text-[#FAF6EE]">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </details>
     </div>
   );
 }
@@ -97,12 +140,14 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         </div>
 
         {/* Category Filter & Quick Navigation Strip */}
-        <div className="luxury-veined-band border-y border-[#D4AA56]/30">
-          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-4 sm:flex-row sm:px-6 lg:px-8">
+      </section>
+
+      <div className="luxury-veined-band sticky top-18 z-20 lg:hidden border-y border-[#D4AA56]/30 bg-[#050403]/95 backdrop-blur-md">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 py-3 sm:px-6 lg:px-8 lg:py-4">
             <div
               role="tablist"
               aria-label="Filter service categories"
-              className="flex flex-wrap items-center justify-center gap-2"
+              className="flex items-center gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:px-0 lg:flex-wrap"
             >
               {categories.map((category) => {
                 const active = selectedCategory === category;
@@ -125,95 +170,76 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
               })}
             </div>
 
-            <span className="text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums">
+            <span className="hidden text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums sm:inline">
               {visibleServices.length} of {DETAILED_SERVICE_CATALOG.length} Disciplines
             </span>
           </div>
-        </div>
-      </section>
+      </div>
 
       {/* 3. Eight Premium Visual Service Sections */}
-      <section aria-label="AFROPINAS service catalog" className="bg-[#050403] py-14 lg:py-20">
-        <div className="mx-auto max-w-6xl space-y-8 px-6 lg:px-8">
-          {visibleServices.map((service, index) => {
-            const reverseDesktop = index % 2 === 1;
+      <section aria-label="AFROPINAS service catalog" className="bg-[#050403] py-6 lg:py-14">
+        <div className="mx-auto max-w-6xl gap-10 px-4 sm:px-6 lg:grid lg:grid-cols-[240px_minmax(0,1fr)] lg:px-8">
+          {/* Large screens: filters and help stay beside the list. */}
+          <aside className="hidden lg:block">
+            <div className="sticky top-24 space-y-6">
+              <div role="tablist" aria-label="Filter service categories" className="flex flex-col gap-2">
+                {categories.map((category) => {
+                  const active = selectedCategory === category;
+                  const count =
+                    category === 'All'
+                      ? DETAILED_SERVICE_CATALOG.length
+                      : DETAILED_SERVICE_CATALOG.filter((item) => item.category === category).length;
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSelectedCategory(category)}
+                      className={`flex min-h-11 cursor-pointer items-center justify-between rounded-full border px-4 text-sm transition-colors ${
+                        active
+                          ? 'border-[#E8C97E] bg-[#E8C97E] font-semibold text-[#1A1206]'
+                          : 'border-[#D4AA56]/30 bg-[#0A0806] text-[#D0C8BC] hover:border-[#E8C97E]'
+                      }`}
+                    >
+                      <span>{category}</span>
+                      <span className="tabular-nums opacity-70">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="rounded-[8px] border border-[#D4AA56]/30 bg-[#0A0806] p-4">
+                <p className="text-sm font-semibold text-[#FFFFFF]">Need advice?</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#D0C8BC]">Message our team on WhatsApp before booking.</p>
+                <a
+                  href={CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-[6px] border border-[#D4AA56]/60 text-xs font-semibold text-[#F5DFAC] hover:bg-[#D4AA56]/10"
+                >
+                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </aside>
+          <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:gap-4">
+          {visibleServices.map((service) => {
 
             return (
               <article
                 key={service.id}
                 id={service.id}
-                className="overflow-hidden rounded-[2px] border border-[#D4AA56]/38 bg-[#0A0806]"
+                className="scroll-mt-36 overflow-hidden rounded-[8px] border border-[#D4AA56]/38 bg-[#0A0806]"
               >
-                <div className="grid grid-cols-1 items-stretch lg:grid-cols-12">
-                  <ServiceMediaFrame
-                    src={service.imageSrc}
-                    alt={service.imageAlt}
-                    title={service.title}
-                    isPortrait={service.isPortrait}
-                    reverseDesktop={reverseDesktop}
-                  />
-
-                  <div
-                    className={`flex flex-col justify-between p-7 sm:p-9 lg:col-span-7 ${
-                      reverseDesktop ? 'lg:order-1' : 'lg:order-2'
-                    }`}
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#D4AA56]/20 pb-4">
-                        <div className="flex items-baseline gap-3">
-                          <span className="font-display text-2xl font-medium text-[#D4AA56] tabular-nums">
-                            {getServiceNumber(service.id)}.
-                          </span>
-                          <span className="text-[11px] font-medium tracking-[0.2em] text-[#D4AA56] uppercase">
-                            {service.eyebrow}
-                          </span>
-                        </div>
-                        <span className="text-[11px] tracking-[0.14em] text-[#9A9082] uppercase">
-                          {service.category}
-                        </span>
-                      </div>
-
-                      <h2 className="mt-5 font-display text-3xl font-medium tracking-tight text-[#FFFFFF] sm:text-[34px]">
-                        {service.title}
-                      </h2>
-
-                      <p className="mt-3 text-sm leading-relaxed text-[#E5DDD0]">
-                        {service.description}
-                      </p>
-
-                      <ul className="mt-5 space-y-2.5">
-                        {service.craftFocus.map((point) => (
-                          <li key={point} className="flex items-start gap-2.5 text-xs text-[#FAF6EE]">
-                            <Check
-                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]"
-                              aria-hidden="true"
-                            />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF6EE]/10 pt-5">
-                      <p className="flex items-center gap-2 text-xs text-[#D0C8BC]">
-                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                        <span>{service.branchNote}</span>
-                      </p>
-
-                      <LuxuryButton
-                        variant="primary"
-                        size="md"
-                        onClick={() => onOpenBooking(service.branchId, service.title)}
-                      >
-                        <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-                        Book {service.title}
-                      </LuxuryButton>
-                    </div>
-                  </div>
-                </div>
+                <CompactServiceCard
+                  service={service}
+                  onBook={() => onOpenBooking(service.branchId, service.title)}
+                />
               </article>
             );
           })}
+          </div>
         </div>
       </section>
 
