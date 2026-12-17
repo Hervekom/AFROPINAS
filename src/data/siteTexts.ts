@@ -109,7 +109,7 @@ export const SITE_TEXT_GROUPS = [
     fields: [
       { key: 'services.eyebrow', label: 'Petit titre', value: 'AFROPINAS House Menu', max: 50 },
       { key: 'services.title', label: 'Titre', value: 'Our Services', max: 40 },
-      { key: 'services.subtitle', label: 'Sous-titre', value: 'Salon · Barber · Wellness · Studio', max: 42 },
+      { key: 'services.subtitle', label: 'Sous-titre', value: 'Barbershop - Fashion - Wellness - Photography', max: 50 },
       { key: 'services.text', label: 'Texte', kind: 'long', value: 'AFROPINAS unites African hair heritage and modern Filipino salon artistry across eight dedicated disciplines. Every appointment is tailored to your texture, style, and personal rhythm across our Pasig and Taguig studios.' },
     ],
   },

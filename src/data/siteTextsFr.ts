@@ -45,7 +45,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
 
   'services.eyebrow': 'La carte AFROPINAS',
   'services.title': 'Nos services',
-  'services.subtitle': 'Salon · Barbier · Bien-être · Studio',
+  'services.subtitle': 'Barbier - Mode - Bien-être - Photographie',
   'services.text':
     'AFROPINAS unit l’héritage capillaire africain et l’art des salons philippins modernes dans huit disciplines. Chaque rendez-vous s’adapte à votre texture, à votre style et à votre rythme, dans nos studios de Pasig et Taguig.',
 
