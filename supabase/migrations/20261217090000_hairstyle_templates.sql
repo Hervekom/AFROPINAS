@@ -14,8 +14,7 @@
 --    category, and the body scrub, the facial and the massages (formerly the
 --    "Massage" category) form the "Wellness" category, under the sections
 --    "Body & Face Care" and "Massages". Prices are not changed.
--- 5. Adds 8 Studio session styles with a provisional picture
---    (/styles/placeholder-studio.svg), editable in Admin › Styles.
+-- 5. (Removed: the Studio sessions are now services, see 8.)
 --
 -- Safe to run more than once.
 
@@ -137,17 +136,6 @@ where collection = 'services'
   and data ? 'fr'
   and data->'fr'->>'category' in ('Bien-être & studio', 'Massage');
 
-insert into public.content_items (collection, id, position, data) values
-  ('styles', 'studio-beauty-portrait', 100, $seed${"name": "Beauty Portrait", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Beauty Portrait: photo coming soon", "description": "Close-up beauty portraits right after your hair and makeup.", "fr": {"name": "Portrait beauté", "description": "Des portraits beauté en gros plan, juste après coiffure et maquillage.", "imageAlt": "Portrait beauté : photo à venir"}}$seed$),
-  ('styles', 'studio-personal-branding', 101, $seed${"name": "Personal Branding", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Personal Branding: photo coming soon", "description": "Professional photos for your profile, business or social media.", "fr": {"name": "Image de marque personnelle", "description": "Des photos professionnelles pour votre profil, votre activité ou vos réseaux.", "imageAlt": "Image de marque personnelle : photo à venir"}}$seed$),
-  ('styles', 'studio-fashion-lookbook', 102, $seed${"name": "Fashion Lookbook", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Fashion Lookbook: photo coming soon", "description": "Full-length looks and outfits for designers, models and creators.", "fr": {"name": "Lookbook mode", "description": "Des looks et tenues en pied pour créateurs, mannequins et influenceurs.", "imageAlt": "Lookbook mode : photo à venir"}}$seed$),
-  ('styles', 'studio-couple-family', 103, $seed${"name": "Couple & Family", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Couple & Family: photo coming soon", "description": "Relaxed sessions for couples, families and friends.", "fr": {"name": "Couple & famille", "description": "Des séances détendues pour couples, familles et amis.", "imageAlt": "Couple & famille : photo à venir"}}$seed$),
-  ('styles', 'studio-birthday-milestones', 104, $seed${"name": "Birthday & Milestones", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Birthday & Milestones: photo coming soon", "description": "Photos for birthdays, debuts and other big moments.", "fr": {"name": "Anniversaires & grands moments", "description": "Des photos pour anniversaires, débuts et autres grands moments.", "imageAlt": "Anniversaires & grands moments : photo à venir"}}$seed$),
-  ('styles', 'studio-graduation', 105, $seed${"name": "Graduation", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Graduation: photo coming soon", "description": "Graduation portraits with or without toga.", "fr": {"name": "Remise de diplôme", "description": "Des portraits de remise de diplôme, avec ou sans toge.", "imageAlt": "Remise de diplôme : photo à venir"}}$seed$),
-  ('styles', 'studio-maternity', 106, $seed${"name": "Maternity", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Maternity: photo coming soon", "description": "Soft, elegant portraits to celebrate pregnancy.", "fr": {"name": "Grossesse", "description": "Des portraits doux et élégants pour célébrer la grossesse.", "imageAlt": "Grossesse : photo à venir"}}$seed$),
-  ('styles', 'studio-makeover-shoot', 107, $seed${"name": "Makeover & Photoshoot", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Makeover & Photoshoot: photo coming soon", "description": "Hair, makeup and a studio shoot in one visit.", "fr": {"name": "Relooking & séance photo", "description": "Coiffure, maquillage et séance studio en une seule visite.", "imageAlt": "Relooking & séance photo : photo à venir"}}$seed$)
-on conflict (collection, id) do nothing;
-
 -- 6. Wellness gets three sections: Scrubs, Massages and Facials. "Body Scrub &
 --    Massage" becomes "Scrub & Massage" and "Facial Treatment" becomes "Deep
 --    Cleansing Facial", and 9 scrub and facial types are added, each with
@@ -198,3 +186,26 @@ insert into public.content_items (collection, id, position, data) values
   ('services', 'lash-extensions', 53, $seed${"title": "Lash Extensions", "category": "Beauty & Nails", "section": "Makeup & Beauty", "eyebrow": "Longer, fuller lashes", "description": "Individual lash extensions, from natural classic to full volume.", "craftFocus": ["1 hour 30 minutes · ₱1,200 (classic)", "2 hours · ₱1,800 (volume)"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_makeup_glam_1797300637786.webp", "imageAlt": "Lash Extensions at AFROPINAS", "isPortrait": true, "priceFrom": "₱1,200", "duration": "1 h 30 – 2 h"}$seed$),
   ('services', 'lash-lift-tint', 54, $seed${"title": "Lash Lift & Tint", "category": "Beauty & Nails", "section": "Makeup & Beauty", "eyebrow": "Natural curl, no extensions", "description": "Lifts and tints your own lashes for a curled look that lasts weeks.", "craftFocus": ["45 minutes · ₱800", "1 hour · ₱1,000"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_makeup_glam_1797300637786.webp", "imageAlt": "Lash Lift & Tint at AFROPINAS", "isPortrait": true, "priceFrom": "₱800", "duration": "45 min – 1 h"}$seed$)
 on conflict (collection, id) do nothing;
+
+-- 8. Studio gets 6 session types: Individual Portrait (formerly Photography &
+--    Studio), Family Memories, Group Photo Shoot, Weddings, Birthdays and
+--    Special Events, each with length or package · price choices. These
+--    prices are PROVISIONAL, to be confirmed by the salon and changed in
+--    Admin › Services if needed. Studio session styles from a test version
+--    are removed.
+update public.content_items
+set data = (data - 'fr') || $seed${"title": "Individual Portrait", "category": "Studio", "eyebrow": "Portraits of you, in our studio", "description": "A studio portrait session with guided posing and professional lighting, ideal after your hair and makeup.", "craftFocus": ["30 minutes · ₱1,500 (10 edited photos)", "1 hour · ₱2,500 (20 edited photos)"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_photo_studio_1797300641103.webp", "imageAlt": "Individual Portrait at the AFROPINAS photo studio", "isPortrait": false, "priceFrom": "₱1,500"}$seed$::jsonb
+where collection = 'services' and id = 'photography-studio'
+  and coalesce(data->>'title', '') <> 'Individual Portrait'
+  and coalesce(data->'craftFocus'->>0, '') not like '%·%';
+
+insert into public.content_items (collection, id, position, data) values
+  ('services', 'family-memories', 200, $seed${"title": "Family Memories", "category": "Studio", "eyebrow": "Moments to keep together", "description": "A relaxed family session in our studio, with parents, children and grandparents.", "craftFocus": ["1 hour · ₱3,000 (up to 5 people)", "1 hour 30 minutes · ₱4,500 (up to 10 people)"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_photo_studio_1797300641103.webp", "imageAlt": "Family Memories at the AFROPINAS photo studio", "isPortrait": false, "priceFrom": "₱3,000"}$seed$),
+  ('services', 'group-photo-shoot', 201, $seed${"title": "Group Photo Shoot", "category": "Studio", "eyebrow": "Friends, teams & classes", "description": "Group photos for friends, teams, classes or companies, with the studio set up for everyone.", "craftFocus": ["1 hour · ₱4,000 (up to 10 people)", "2 hours · ₱6,500 (up to 20 people)"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_photo_studio_1797300641103.webp", "imageAlt": "Group Photo Shoot at the AFROPINAS photo studio", "isPortrait": false, "priceFrom": "₱4,000"}$seed$),
+  ('services', 'weddings', 202, $seed${"title": "Weddings", "category": "Studio", "eyebrow": "Your day, beautifully captured", "description": "Wedding photography from getting ready to the celebration, with edited photos delivered after the event.", "craftFocus": ["Half day · ₱15,000", "Full day · ₱25,000"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_photo_studio_1797300641103.webp", "imageAlt": "Weddings at the AFROPINAS photo studio", "isPortrait": false, "priceFrom": "₱15,000"}$seed$),
+  ('services', 'birthdays', 203, $seed${"title": "Birthdays", "category": "Studio", "eyebrow": "Celebrate & remember", "description": "Photos of your birthday party or debut, at our studio or at your venue.", "craftFocus": ["2 hours · ₱5,000", "4 hours · ₱8,000"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_photo_studio_1797300641103.webp", "imageAlt": "Birthdays at the AFROPINAS photo studio", "isPortrait": false, "priceFrom": "₱5,000"}$seed$),
+  ('services', 'special-events', 204, $seed${"title": "Special Events", "category": "Studio", "eyebrow": "Launches, parties & ceremonies", "description": "Photo coverage for launches, graduations, ceremonies and other special events.", "craftFocus": ["2 hours · ₱6,000", "4 hours · ₱10,000"], "branchNote": "Pasig Flagship Lounge", "branchId": "pasig", "imageSrc": "/src/assets/images/service_photo_studio_1797300641103.webp", "imageAlt": "Special Events at the AFROPINAS photo studio", "isPortrait": false, "priceFrom": "₱6,000"}$seed$)
+on conflict (collection, id) do nothing;
+
+delete from public.content_items
+where collection = 'styles' and id like 'studio-%';

@@ -945,21 +945,93 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   },
   {
     id: 'photography-studio',
-    title: 'Photography & Studio',
+    title: "Individual Portrait",
     category: 'Studio',
-    eyebrow: 'In-House Editorial Portrait Sessions',
-    description:
-      'Step directly from the styling chair into our dedicated lighting studio for high-contrast beauty portraits, personal branding sessions, and fashion lookbooks.',
-    craftFocus: [
-      'Beauty, fashion, and lifestyle portrait sessions',
-      'Guided posing and sculpted champagne-gold studio lighting',
-      'Seamless post-styling shoots for events and milestones',
-    ],
+    eyebrow: "Portraits of you, in our studio",
+    description: "A studio portrait session with guided posing and professional lighting, ideal after your hair and makeup.",
+    // Provisional prices, to be confirmed by the salon in the admin area.
+    craftFocus: ["30 minutes · ₱1,500 (10 edited photos)", "1 hour · ₱2,500 (20 edited photos)"],
     branchNote: 'Pasig Flagship Lounge',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.photoStudio,
-    imageAlt: 'AFROPINAS in-house photography studio with warm studio lighting',
+    imageAlt: "Individual Portrait at the AFROPINAS photo studio",
     isPortrait: false,
+    priceFrom: '₱1,500',
+  },
+  {
+    id: 'family-memories',
+    title: "Family Memories",
+    category: 'Studio',
+    eyebrow: "Moments to keep together",
+    description: "A relaxed family session in our studio, with parents, children and grandparents.",
+    // Provisional prices, to be confirmed by the salon in the admin area.
+    craftFocus: ["1 hour · ₱3,000 (up to 5 people)", "1 hour 30 minutes · ₱4,500 (up to 10 people)"],
+    branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
+    imageSrc: BRAND_IMAGES.photoStudio,
+    imageAlt: "Family Memories at the AFROPINAS photo studio",
+    isPortrait: false,
+    priceFrom: '₱3,000',
+  },
+  {
+    id: 'group-photo-shoot',
+    title: "Group Photo Shoot",
+    category: 'Studio',
+    eyebrow: "Friends, teams & classes",
+    description: "Group photos for friends, teams, classes or companies, with the studio set up for everyone.",
+    // Provisional prices, to be confirmed by the salon in the admin area.
+    craftFocus: ["1 hour · ₱4,000 (up to 10 people)", "2 hours · ₱6,500 (up to 20 people)"],
+    branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
+    imageSrc: BRAND_IMAGES.photoStudio,
+    imageAlt: "Group Photo Shoot at the AFROPINAS photo studio",
+    isPortrait: false,
+    priceFrom: '₱4,000',
+  },
+  {
+    id: 'weddings',
+    title: "Weddings",
+    category: 'Studio',
+    eyebrow: "Your day, beautifully captured",
+    description: "Wedding photography from getting ready to the celebration, with edited photos delivered after the event.",
+    // Provisional prices, to be confirmed by the salon in the admin area.
+    craftFocus: ["Half day · ₱15,000", "Full day · ₱25,000"],
+    branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
+    imageSrc: BRAND_IMAGES.photoStudio,
+    imageAlt: "Weddings at the AFROPINAS photo studio",
+    isPortrait: false,
+    priceFrom: '₱15,000',
+  },
+  {
+    id: 'birthdays',
+    title: "Birthdays",
+    category: 'Studio',
+    eyebrow: "Celebrate & remember",
+    description: "Photos of your birthday party or debut, at our studio or at your venue.",
+    // Provisional prices, to be confirmed by the salon in the admin area.
+    craftFocus: ["2 hours · ₱5,000", "4 hours · ₱8,000"],
+    branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
+    imageSrc: BRAND_IMAGES.photoStudio,
+    imageAlt: "Birthdays at the AFROPINAS photo studio",
+    isPortrait: false,
+    priceFrom: '₱5,000',
+  },
+  {
+    id: 'special-events',
+    title: "Special Events",
+    category: 'Studio',
+    eyebrow: "Launches, parties & ceremonies",
+    description: "Photo coverage for launches, graduations, ceremonies and other special events.",
+    // Provisional prices, to be confirmed by the salon in the admin area.
+    craftFocus: ["2 hours · ₱6,000", "4 hours · ₱10,000"],
+    branchNote: 'Pasig Flagship Lounge',
+    branchId: 'pasig',
+    imageSrc: BRAND_IMAGES.photoStudio,
+    imageAlt: "Special Events at the AFROPINAS photo studio",
+    isPortrait: false,
+    priceFrom: '₱6,000',
   },
 ];
 
@@ -1279,7 +1351,6 @@ export function getServiceGroup(service: DetailedServiceItem): DetailedServiceIt
 // in the admin area. The SQL script 20261217090000_hairstyle_templates.sql
 // copies them there.
 export const PLACEHOLDER_STYLE_IMAGE = '/styles/placeholder.svg';
-export const PLACEHOLDER_STUDIO_IMAGE = '/styles/placeholder-studio.svg';
 
 export const STYLE_ITEMS: StyleItem[] = [
   { id: "knotless-box-braids", name: "Knotless Box Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Knotless Box Braids: photo coming soon", description: "Lightweight box braids started without a knot at the root, gentle on the scalp." },
@@ -1317,12 +1388,4 @@ export const STYLE_ITEMS: StyleItem[] = [
   { id: "filipino-men-beard", name: "Beard Trim & Shaping", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Beard Trim & Shaping: photo coming soon", description: "Beard and moustache trimmed and shaped to suit your face." },
   { id: "filipino-men-beard-care", name: "Hot-Towel Beard Care", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hot-Towel Beard Care: photo coming soon", description: "Hot towel, oil and balm to soften and care for the beard." },
   { id: "filipino-men-treatment", name: "Hair Color & Scalp Care", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Color & Scalp Care: photo coming soon", description: "Men’s color, grey coverage and scalp treatment." },
-  { id: "studio-beauty-portrait", name: "Beauty Portrait", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Beauty Portrait: photo coming soon", description: "Close-up beauty portraits right after your hair and makeup." },
-  { id: "studio-personal-branding", name: "Personal Branding", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Personal Branding: photo coming soon", description: "Professional photos for your profile, business or social media." },
-  { id: "studio-fashion-lookbook", name: "Fashion Lookbook", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Fashion Lookbook: photo coming soon", description: "Full-length looks and outfits for designers, models and creators." },
-  { id: "studio-couple-family", name: "Couple & Family", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Couple & Family: photo coming soon", description: "Relaxed sessions for couples, families and friends." },
-  { id: "studio-birthday-milestones", name: "Birthday & Milestones", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Birthday & Milestones: photo coming soon", description: "Photos for birthdays, debuts and other big moments." },
-  { id: "studio-graduation", name: "Graduation", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Graduation: photo coming soon", description: "Graduation portraits with or without toga." },
-  { id: "studio-maternity", name: "Maternity", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Maternity: photo coming soon", description: "Soft, elegant portraits to celebrate pregnancy." },
-  { id: "studio-makeover-shoot", name: "Makeover & Photoshoot", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Makeover & Photoshoot: photo coming soon", description: "Hair, makeup and a studio shoot in one visit." },
 ];
