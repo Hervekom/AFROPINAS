@@ -11,42 +11,52 @@ interface BrandLogoProps {
 
 /**
  * The gold emblem on a transparent background, with the name set in the site's
- * display font, so that it stays sharp at any size. Both can be changed in the
- * admin area (image.emblem).
+ * display font and the slogan in spaced capitals below it, as on the official
+ * logo, so that it stays sharp at any size. The emblem (image.emblem) and the
+ * slogan (brand.tagline) can be changed in the admin area.
  */
 export function BrandLogo({ variant = 'header', onClick, className = '' }: BrandLogoProps) {
   const [imageError, setImageError] = useState(false);
   const header = variant === 'header';
+  const tagline = t('brand.tagline');
 
   const content = (
-    <div className={`flex items-center ${header ? 'gap-2 sm:gap-2.5' : 'gap-3'} ${className}`}>
+    <div
+      className={`flex ${header ? 'items-center gap-2 sm:gap-2.5' : 'flex-col items-center gap-2'} ${className}`}
+    >
       {!imageError ? (
         <img
           src={t('image.emblem')}
           alt=""
-          width={header ? 52 : 72}
-          height={header ? 40 : 56}
+          width={header ? 52 : 92}
+          height={header ? 40 : 72}
           decoding="async"
           referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
-          className={`${header ? 'h-9 sm:h-10' : 'h-14'} w-auto shrink-0 object-contain`}
+          className={`${header ? 'h-9 sm:h-10' : 'h-[72px]'} w-auto shrink-0 object-contain`}
         />
       ) : null}
-      <span className={`flex flex-col leading-none ${header ? 'md:max-xl:hidden' : ''}`}>
+      <span
+        className={`inline-flex flex-col items-stretch leading-none ${header ? 'md:max-xl:hidden' : ''}`}
+      >
         <span
-          className={`font-display font-semibold tracking-[0.14em] text-[#E8C97E] ${
-            header ? 'text-lg sm:text-xl xl:text-lg 2xl:text-xl' : 'text-2xl'
+          className={`text-champagne-gradient font-display font-semibold tracking-[0.08em] whitespace-nowrap ${
+            header ? 'text-[22px] sm:text-2xl xl:text-[22px] 2xl:text-2xl' : 'text-[36px]'
           }`}
         >
           {BRAND_IDENTITY.name}
         </span>
-        <span
-          className={`mt-1 whitespace-nowrap tracking-[0.12em] text-[#A8916A] uppercase ${
-            header ? 'hidden text-[8px] min-[400px]:block md:hidden 2xl:block' : 'text-[9px]'
-          }`}
-        >
-          {tr('Barbershop · Wellness · Studio')}
-        </span>
+        {tagline ? (
+          <span
+            className={`mt-1 font-sans font-normal whitespace-nowrap text-[#F5F0E8] uppercase [text-align-last:justify] ${
+              header
+                ? 'hidden text-[5.5px] tracking-[0.06em] min-[400px]:block md:hidden 2xl:block'
+                : 'text-[8px] tracking-[0.08em]'
+            }`}
+          >
+            {tagline}
+          </span>
+        ) : null}
       </span>
     </div>
   );

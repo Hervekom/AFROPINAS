@@ -145,7 +145,6 @@ export const FR_UI: Record<string, string> = {
   "Message our team on WhatsApp before booking.": "Écrivez à notre équipe sur WhatsApp avant de réserver.",
   "You need a client account to leave a review.": "Il faut un compte client pour laisser un avis.",
   "Your rating": "Votre note",
-  "Barbershop · Wellness · Studio": "Barbier · Bien-être · Studio",
   "Done": "Terminé",
   "Beauty Product": "Produit de beauté",
   "Service Discipline": "Service",

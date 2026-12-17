@@ -249,6 +249,8 @@ export const ADMIN_EN: Record<string, string> = {
   "Logo et grandes photos": "Logo and large photos",
   "Lue aux personnes malvoyantes et par Google. Si elle est vide, le titre est utilisé.": "Read to visually impaired people and by Google. If empty, the title is used.",
   "Légende": "Caption",
+  "Slogan sous le nom AFROPINAS": "Slogan under the AFROPINAS name",
+  "Écrit en capitales espacées sous le nom, comme sur le logo (en-tête, bas de page, page About Us).": "Written in spaced capitals under the name, as on the logo (header, footer, About Us page).",
   "L’emblème seul, sur fond transparent (PNG ou WebP). Le nom AFROPINAS est écrit à côté.": "The emblem alone, on a transparent background (PNG or WebP). The AFROPINAS name is written next to it.",
   "L’enregistrement a échoué. Vérifiez votre connexion, puis réessayez.": "Saving failed. Check your connection, then try again.",
   "L’envoi de la photo a échoué. Réessayez.": "The photo upload failed. Try again.",

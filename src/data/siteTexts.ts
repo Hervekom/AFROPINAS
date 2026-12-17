@@ -39,6 +39,7 @@ export const SITE_TEXT_GROUPS = [
     label: 'Logo et grandes photos',
     fields: [
       { key: 'image.emblem', label: 'Emblème du logo (en-tête et bas de page)', value: '/emblem.webp', kind: 'image', hint: 'L’emblème seul, sur fond transparent (PNG ou WebP). Le nom AFROPINAS est écrit à côté.' },
+      { key: 'brand.tagline', label: 'Slogan sous le nom AFROPINAS', value: 'Barbershop - Fashion - Wellness - Photography', max: 50, hint: 'Écrit en capitales espacées sous le nom, comme sur le logo (en-tête, bas de page, page About Us).' },
       { key: 'image.logo', label: 'Logo complet (fond des pages)', value: BRAND_IMAGES.officialLogo, kind: 'image' },
       { key: 'image.hero', label: 'Grande photo de l’accueil', value: BRAND_IMAGES.heroPortrait, kind: 'image' },
       { key: 'image.about', label: 'Photo du bloc « About Us »', value: BRAND_IMAGES.team, kind: 'image' },
@@ -93,7 +94,7 @@ export const SITE_TEXT_GROUPS = [
     fields: [
       { key: 'about.eyebrow', label: 'Petit titre', value: 'Our Heritage & Studios', max: 50 },
       { key: 'about.title', label: 'Titre', value: 'About AFROPINAS', max: 40 },
-      { key: 'about.subtitle', label: 'Sous-titre', value: 'Barbershop · Fashion · Wellness · Studio', max: 42 },
+      { key: 'about.subtitle', label: 'Sous-titre', value: 'Barbershop - Fashion - Wellness - Photography', max: 50 },
       { key: 'about.text', label: 'Texte', kind: 'long', value: 'Born in the Philippines, AFROPINAS bridges African beauty culture and modern Filipino salon craftsmanship—offering haircare, protective braiding, barbering, nails, makeup, wellness rituals, and studio photography under one roof.' },
       { key: 'team.eyebrow', label: 'Équipe, petit titre', value: 'The Artists', max: 40 },
       { key: 'team.title', label: 'Équipe, titre', value: 'Meet the AFROPINAS Team', max: 60 },
@@ -108,7 +109,7 @@ export const SITE_TEXT_GROUPS = [
     fields: [
       { key: 'services.eyebrow', label: 'Petit titre', value: 'AFROPINAS House Menu', max: 50 },
       { key: 'services.title', label: 'Titre', value: 'Our Services', max: 40 },
-      { key: 'services.subtitle', label: 'Sous-titre', value: 'Salon · Barber · Wellness · Studio', max: 42 },
+      { key: 'services.subtitle', label: 'Sous-titre', value: 'Barbershop - Fashion - Wellness - Photography', max: 50 },
       { key: 'services.text', label: 'Texte', kind: 'long', value: 'AFROPINAS unites African hair heritage and modern Filipino salon artistry across eight dedicated disciplines. Every appointment is tailored to your texture, style, and personal rhythm across our Pasig and Taguig studios.' },
     ],
   },
@@ -217,7 +218,7 @@ export const SITE_TEXT_GROUPS = [
     fields: [
       { key: 'footer.copyright', label: 'Droits réservés', value: 'AFROPINAS. All rights reserved.', max: 80 },
       { key: 'footer.places', label: 'Villes', value: 'Pasig City · Taguig City · Philippines', max: 80 },
-      { key: 'seo.title', label: 'Titre dans l’onglet et sur Google', value: 'AFROPINAS — Barbershop · Fashion · Wellness · Photography', max: 70 },
+      { key: 'seo.title', label: 'Titre dans l’onglet et sur Google', value: 'AFROPINAS — Barbershop - Fashion - Wellness - Photography', max: 70 },
       { key: 'seo.description', label: 'Description sur Google', kind: 'long', max: 220, value: 'AFROPINAS — Luxury beauty salon, barbershop, wellness sanctuary, and photography studio in the Philippines, uniting African beauty heritage with modern Filipino craftsmanship.' },
     ],
   },

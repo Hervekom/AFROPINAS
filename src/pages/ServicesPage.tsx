@@ -309,7 +309,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
                   />
                   <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0.05)_35%,rgba(5,4,3,0.95)_100%)]" />
                   <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-                    <span className="block font-display text-[22px] uppercase leading-tight text-[#FFFFFF] sm:text-[28px]">
+                    <span className="block font-display text-[16px] uppercase leading-tight [overflow-wrap:anywhere] text-[#FFFFFF] min-[380px]:text-[19px] sm:text-[24px] lg:text-[21px] xl:text-[26px]">
                       {category.name}
                     </span>
                     <span className="mt-1 flex items-center justify-between gap-2 text-xs font-semibold text-[#E8C97E]">
