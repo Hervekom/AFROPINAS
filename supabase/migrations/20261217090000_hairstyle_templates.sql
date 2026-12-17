@@ -1,4 +1,4 @@
--- Hairstyles for men and for women.
+-- Hairstyles for men and for women, Wellness and Studio.
 --
 -- 1. Adds a template of hairstyles to Admin › Styles, for African and for
 --    Filipino & Asian hairstyles, each split into Men and Women. Each style has
@@ -10,6 +10,12 @@
 -- 3. Removes the separate "Barbering & Grooming" and "Hair Color & Treatments"
 --    services: their content is now in the Men and Women parts. Home tiles and
 --    gallery photos that opened them now open African Hairstyles.
+-- 4. Splits "Wellness & Studio": the photo studio becomes the "Studio"
+--    category, and the body scrub, the facial and the massages (formerly the
+--    "Massage" category) form the "Wellness" category, under the sections
+--    "Body & Face Care" and "Massages". Prices are not changed.
+-- 5. Adds 8 Studio session styles with a provisional picture
+--    (/styles/placeholder-studio.svg), editable in Admin › Styles.
 --
 -- Safe to run more than once.
 
@@ -111,3 +117,33 @@ where collection in ('showcase', 'gallery')
 delete from public.content_items
 where collection = 'services'
   and id in ('haircuts-hairstyling', 'hair-color-treatments');
+
+update public.content_items
+set data = data || '{"category": "Studio"}'::jsonb
+where collection = 'services' and id = 'photography-studio'
+  and data->>'category' = 'Wellness & Studio';
+
+update public.content_items
+set data = data || jsonb_build_object(
+  'category', 'Wellness',
+  'section', case when data->>'category' = 'Massage' then 'Massages' else 'Body & Face Care' end
+)
+where collection = 'services'
+  and data->>'category' in ('Wellness & Studio', 'Massage');
+
+update public.content_items
+set data = data - 'fr' || jsonb_build_object('fr', (data->'fr') - 'category')
+where collection = 'services'
+  and data ? 'fr'
+  and data->'fr'->>'category' in ('Bien-être & studio', 'Massage');
+
+insert into public.content_items (collection, id, position, data) values
+  ('styles', 'studio-beauty-portrait', 100, $seed${"name": "Beauty Portrait", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Beauty Portrait: photo coming soon", "description": "Close-up beauty portraits right after your hair and makeup.", "fr": {"name": "Portrait beauté", "description": "Des portraits beauté en gros plan, juste après coiffure et maquillage.", "imageAlt": "Portrait beauté : photo à venir"}}$seed$),
+  ('styles', 'studio-personal-branding', 101, $seed${"name": "Personal Branding", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Personal Branding: photo coming soon", "description": "Professional photos for your profile, business or social media.", "fr": {"name": "Image de marque personnelle", "description": "Des photos professionnelles pour votre profil, votre activité ou vos réseaux.", "imageAlt": "Image de marque personnelle : photo à venir"}}$seed$),
+  ('styles', 'studio-fashion-lookbook', 102, $seed${"name": "Fashion Lookbook", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Fashion Lookbook: photo coming soon", "description": "Full-length looks and outfits for designers, models and creators.", "fr": {"name": "Lookbook mode", "description": "Des looks et tenues en pied pour créateurs, mannequins et influenceurs.", "imageAlt": "Lookbook mode : photo à venir"}}$seed$),
+  ('styles', 'studio-couple-family', 103, $seed${"name": "Couple & Family", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Couple & Family: photo coming soon", "description": "Relaxed sessions for couples, families and friends.", "fr": {"name": "Couple & famille", "description": "Des séances détendues pour couples, familles et amis.", "imageAlt": "Couple & famille : photo à venir"}}$seed$),
+  ('styles', 'studio-birthday-milestones', 104, $seed${"name": "Birthday & Milestones", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Birthday & Milestones: photo coming soon", "description": "Photos for birthdays, debuts and other big moments.", "fr": {"name": "Anniversaires & grands moments", "description": "Des photos pour anniversaires, débuts et autres grands moments.", "imageAlt": "Anniversaires & grands moments : photo à venir"}}$seed$),
+  ('styles', 'studio-graduation', 105, $seed${"name": "Graduation", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Graduation: photo coming soon", "description": "Graduation portraits with or without toga.", "fr": {"name": "Remise de diplôme", "description": "Des portraits de remise de diplôme, avec ou sans toge.", "imageAlt": "Remise de diplôme : photo à venir"}}$seed$),
+  ('styles', 'studio-maternity', 106, $seed${"name": "Maternity", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Maternity: photo coming soon", "description": "Soft, elegant portraits to celebrate pregnancy.", "fr": {"name": "Grossesse", "description": "Des portraits doux et élégants pour célébrer la grossesse.", "imageAlt": "Grossesse : photo à venir"}}$seed$),
+  ('styles', 'studio-makeover-shoot', 107, $seed${"name": "Makeover & Photoshoot", "serviceId": "photography-studio", "audience": "", "imageSrc": "/styles/placeholder-studio.svg", "imageAlt": "Makeover & Photoshoot: photo coming soon", "description": "Hair, makeup and a studio shoot in one visit.", "fr": {"name": "Relooking & séance photo", "description": "Coiffure, maquillage et séance studio en une seule visite.", "imageAlt": "Relooking & séance photo : photo à venir"}}$seed$)
+on conflict (collection, id) do nothing;

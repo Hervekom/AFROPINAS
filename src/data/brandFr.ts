@@ -41,6 +41,14 @@ export const BRAND_FR: Translations = {
     'filipino-men-beard': { name: "Taille de barbe", description: "Barbe et moustache taillées et dessinées selon votre visage.", imageAlt: "Taille de barbe : photo à venir" },
     'filipino-men-beard-care': { name: "Soin de barbe à la serviette chaude", description: "Serviette chaude, huile et baume pour adoucir et soigner la barbe.", imageAlt: "Soin de barbe à la serviette chaude : photo à venir" },
     'filipino-men-treatment': { name: "Coloration & soin du cuir chevelu", description: "Coloration homme, couverture des cheveux blancs et soin du cuir chevelu.", imageAlt: "Coloration & soin du cuir chevelu : photo à venir" },
+    'studio-beauty-portrait': { name: "Portrait beauté", description: "Des portraits beauté en gros plan, juste après coiffure et maquillage.", imageAlt: "Portrait beauté : photo à venir" },
+    'studio-personal-branding': { name: "Image de marque personnelle", description: "Des photos professionnelles pour votre profil, votre activité ou vos réseaux.", imageAlt: "Image de marque personnelle : photo à venir" },
+    'studio-fashion-lookbook': { name: "Lookbook mode", description: "Des looks et tenues en pied pour créateurs, mannequins et influenceurs.", imageAlt: "Lookbook mode : photo à venir" },
+    'studio-couple-family': { name: "Couple & famille", description: "Des séances détendues pour couples, familles et amis.", imageAlt: "Couple & famille : photo à venir" },
+    'studio-birthday-milestones': { name: "Anniversaires & grands moments", description: "Des photos pour anniversaires, débuts et autres grands moments.", imageAlt: "Anniversaires & grands moments : photo à venir" },
+    'studio-graduation': { name: "Remise de diplôme", description: "Des portraits de remise de diplôme, avec ou sans toge.", imageAlt: "Remise de diplôme : photo à venir" },
+    'studio-maternity': { name: "Grossesse", description: "Des portraits doux et élégants pour célébrer la grossesse.", imageAlt: "Grossesse : photo à venir" },
+    'studio-makeover-shoot': { name: "Relooking & séance photo", description: "Coiffure, maquillage et séance studio en une seule visite.", imageAlt: "Relooking & séance photo : photo à venir" },
   },
 
   videos: {
@@ -147,7 +155,8 @@ export const BRAND_FR: Translations = {
   services: {
     'full-body-massage': {
       title: 'Massage du corps entier',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Détend tout le corps',
       description: 'Un massage complet, de la tête aux pieds, qui libère les tensions et détend tout le corps.',
       craftFocus: ['1 heure · ₱600', '1 h 30 · ₱900', '2 heures · ₱1,100 (remise)'],
@@ -157,7 +166,8 @@ export const BRAND_FR: Translations = {
     },
     'swedish-massage': {
       title: 'Massage suédois',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Doux et relaxant',
       description: 'De longs mouvements fluides et une pression douce pour une détente profonde et une meilleure circulation.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300 (remise)'],
@@ -167,7 +177,8 @@ export const BRAND_FR: Translations = {
     },
     'deep-tissue-massage': {
       title: 'Massage profond',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Soulage les tensions musculaires profondes',
       description: 'Une pression lente et ferme sur les muscles profonds pour dénouer les nœuds et les tensions qui durent.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300 (remise)'],
@@ -177,7 +188,8 @@ export const BRAND_FR: Translations = {
     },
     'sports-massage': {
       title: 'Massage sportif',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Pour les corps actifs et les sportifs',
       description: 'Un travail ciblé sur les muscles sollicités, pour récupérer plus vite et bouger plus librement.',
       craftFocus: ['1 heure · ₱1,000', '1 h 30 · ₱1,500', '2 heures · ₱2,000'],
@@ -187,7 +199,8 @@ export const BRAND_FR: Translations = {
     },
     'hot-stone-massage': {
       title: 'Massage aux pierres chaudes',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Chaleur apaisante, détente profonde',
       description: 'Des pierres lisses et chaudes posées et glissées sur le corps pour faire fondre les tensions.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300'],
@@ -197,7 +210,8 @@ export const BRAND_FR: Translations = {
     },
     'aromatherapy-massage': {
       title: 'Massage aromathérapie',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Le toucher qui apaise, aux huiles naturelles',
       description: 'Un massage relaxant aux huiles essentielles naturelles pour calmer l’esprit et apaiser le corps.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300'],
@@ -207,7 +221,8 @@ export const BRAND_FR: Translations = {
     },
     'thai-massage': {
       title: 'Massage thaï',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Étirements, équilibre et énergie',
       description: 'Des étirements accompagnés et des pressions rythmées pour retrouver souplesse, équilibre et énergie.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300'],
@@ -217,7 +232,8 @@ export const BRAND_FR: Translations = {
     },
     'foot-massage': {
       title: 'Massage des pieds',
-      category: 'Massage',
+      category: 'Bien-être',
+      section: 'Massages',
       eyebrow: 'Soulage les pieds fatigués',
       description: 'Un massage apaisant des pieds et du bas des jambes pour soulager les pieds fatigués et lourds.',
       craftFocus: ['1 heure · ₱500', '1 h 30 · ₱750', '2 heures · ₱1,000'],
@@ -293,7 +309,8 @@ export const BRAND_FR: Translations = {
     },
     'body-scrub-massage': {
       title: 'Gommage et massage',
-      category: 'Bien-être & studio',
+      category: 'Bien-être',
+      section: 'Soins du corps et du visage',
       eyebrow: 'Exfoliation botanique et soins du corps',
       description:
         'Des rituels spa sans précipitation, qui associent exfoliation botanique parfumée et massage apaisant du corps entier pour dénouer les tensions et adoucir la peau.',
@@ -307,7 +324,8 @@ export const BRAND_FR: Translations = {
     },
     'facial-treatment': {
       title: 'Soin du visage',
-      category: 'Bien-être & studio',
+      category: 'Bien-être',
+      section: 'Soins du corps et du visage',
       eyebrow: 'Rituels éclat et hydratation',
       description:
         'Des soins du visage personnalisés : purification douce, nutrition de la barrière cutanée et drainage apaisant, pour une peau équilibrée et reposée.',
@@ -321,7 +339,7 @@ export const BRAND_FR: Translations = {
     },
     'photography-studio': {
       title: 'Photo et studio',
-      category: 'Bien-être & studio',
+      category: 'Studio',
       eyebrow: 'Séances portrait éditoriales sur place',
       description:
         'Passez directement du fauteuil de coiffure à notre studio éclairé pour des portraits beauté contrastés, des séances d’image personnelle et des lookbooks de mode.',

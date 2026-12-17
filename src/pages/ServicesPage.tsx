@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowRight, Calendar, Check, ChevronDown, Clock, MessageCircle } from 'lucide-react';
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, Calendar, Check, Clock, MessageCircle } from 'lucide-react';
+import { useEffect, useState, type MouseEvent } from 'react';
 import { DETAILED_SERVICE_CATALOG, getServiceGroup, STYLE_ITEMS, type DetailedServiceItem, type StyleItem } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
@@ -42,70 +42,74 @@ export function ServicePriceLine({
   );
 }
 
-function CompactServiceCard({
+/** A service with a large photo, its details always shown and a Book button. */
+function FeatureServiceCard({
   service,
+  wide,
   onBook,
-  heading,
-  choices,
 }: {
-  service: (typeof DETAILED_SERVICE_CATALOG)[number];
+  service: DetailedServiceItem;
+  /** Photo beside the text on a computer, for a category with one service. */
+  wide?: boolean;
   onBook: () => void;
-  /** Title shown in place of the service title, such as a group name. */
-  heading?: string;
-  /** Shown under the title, such as the choices of a group. */
-  choices?: ReactNode;
 }) {
+  const points = service.craftFocus.filter((point) => point.trim());
   return (
-    <div className="flex h-full flex-col">
-      <div className="grid grid-cols-[96px_minmax(0,1fr)] gap-3.5 p-3 lg:grid-cols-[136px_minmax(0,1fr)] lg:gap-4">
+    <article
+      id={service.id}
+      className={`group scroll-mt-36 overflow-hidden rounded-[10px] border border-[#D4AA56]/30 bg-[#0A0806] transition-colors duration-300 hover:border-[#E8C97E]/70 md:col-span-1 ${
+        wide ? 'md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr]' : 'flex flex-col'
+      }`}
+    >
+      <div className={`relative overflow-hidden ${wide ? 'aspect-[4/3] md:aspect-auto md:min-h-[360px]' : 'aspect-[16/10]'}`}>
         <img
           src={service.imageSrc}
-          alt={service.imageAlt}
+          alt={service.imageAlt || service.title}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className={`h-24 w-24 rounded-[6px] object-cover lg:h-34 lg:w-34 ${service.isPortrait ? 'object-top' : 'object-center'}`}
+          className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
+            service.isPortrait ? 'object-top' : 'object-center'
+          }`}
         />
-        <div className="flex min-w-0 flex-col justify-between">
-          <div>
-            <p className="text-[11px] font-medium text-[#D4AA56]">
-              {service.category}
-              {service.branchNote ? <span className="text-[#9A9082]"> · {service.branchNote}</span> : null}
-            </p>
-            <h2 className="mt-0.5 font-display text-[22px] leading-tight text-[#FFFFFF] lg:text-[26px]">{heading ?? service.title}</h2>
-            {choices}
-          </div>
-          <div className="mt-2 flex items-center justify-between gap-2">
-            <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
-            <button
-              type="button"
-              onClick={onBook}
-              className="btn-gold-metallic ml-auto inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] px-3 text-xs font-semibold"
-            >
-              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
-              {tr('Book')}
-            </button>
-          </div>
+        <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0)_40%,rgba(5,4,3,0.92)_100%)]" />
+        {service.branchNote ? (
+          <span className="absolute top-3 left-3 rounded-full border border-[#D4AA56]/40 bg-[#050403]/75 px-3 py-1 text-[10px] font-semibold tracking-[0.08em] text-[#F5DFAC] uppercase backdrop-blur-sm">
+            {service.branchNote}
+          </span>
+        ) : null}
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+          {service.eyebrow ? (
+            <p className="text-[10px] font-medium tracking-[0.2em] text-[#E8C97E] uppercase sm:text-[11px]">{service.eyebrow}</p>
+          ) : null}
+          <h3 className="mt-1 font-display text-[26px] leading-tight text-[#FFFFFF] sm:text-[30px]">{service.title}</h3>
         </div>
       </div>
-      <details className="group border-t border-[#D4AA56]/20">
-        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between px-4 text-xs font-medium text-[#D0C8BC] [&::-webkit-details-marker]:hidden">
-          {tr('Details')}
-          <ChevronDown className="h-4 w-4 text-[#D4AA56] transition-transform group-open:rotate-180" aria-hidden="true" />
-        </summary>
-        <div className="px-4 pb-4">
-          <p className="text-sm leading-relaxed text-[#E5DDD0]">{service.description}</p>
-          <ul className="mt-3 space-y-2">
-            {service.craftFocus.map((point) => (
-              <li key={point} className="flex items-start gap-2.5 text-xs text-[#FAF6EE]">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        {service.description ? <p className="text-sm leading-relaxed text-[#E5DDD0]">{service.description}</p> : null}
+        {points.length > 0 ? (
+          <ul className="mt-3 space-y-1.5">
+            {points.map((point) => (
+              <li key={point} className="flex items-start gap-2.5 text-[13px] text-[#FAF6EE]">
                 <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
                 <span>{point}</span>
               </li>
             ))}
           </ul>
+        ) : null}
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
+          <button
+            type="button"
+            onClick={onBook}
+            className="btn-gold-metallic ml-auto inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[6px] px-4 text-xs font-semibold tracking-[0.1em] uppercase"
+          >
+            <Calendar className="h-4 w-4" aria-hidden="true" />
+            {tr('Book')}
+          </button>
         </div>
-      </details>
-    </div>
+      </div>
+    </article>
   );
 }
 
@@ -339,6 +343,18 @@ function CategoryPage({
     .map((service) => ({ service, styles: STYLE_ITEMS.filter((style) => style.serviceId === service.id && style.imageSrc) }))
     .filter((entry) => entry.styles.length > 0);
 
+  // Services listed under their section, such as Massages, in catalog order.
+  const sections: Array<{ id: string; name: string; services: DetailedServiceItem[] }> = [];
+  for (const service of singles) {
+    const name = service.section?.trim() ?? '';
+    let section = sections.find((item) => item.name === name);
+    if (!section) {
+      section = { id: `section-${categorySlug(name || category.name)}`, name, services: [] };
+      sections.push(section);
+    }
+    section.services.push(service);
+  }
+
   const chipClass = (active: boolean) =>
     `inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-xs font-semibold whitespace-nowrap transition-colors ${
       active
@@ -435,23 +451,43 @@ function CategoryPage({
               </section>
             ))}
 
-            <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2 lg:gap-4">
-              {singles.map((service) => (
-                <article
-                  key={service.id}
-                  id={service.id}
-                  className="scroll-mt-36 overflow-hidden rounded-[8px] border border-[#D4AA56]/38 bg-[#0A0806]"
-                >
-                  <CompactServiceCard service={service} onBook={() => onBook(service)} />
-                </article>
-              ))}
-            </div>
+            {sections.length > 1 ? (
+              <nav aria-label={category.name} className="mb-6 flex flex-wrap gap-2">
+                {sections.map((section) => (
+                  <a key={section.id} href={`#${section.id}`} className={chipClass(false)}>
+                    {section.name}
+                    <span className="ml-2 tabular-nums text-[#D4AA56]">{section.services.length}</span>
+                  </a>
+                ))}
+              </nav>
+            ) : null}
+
+            {sections.map((section) => (
+              <section key={section.id} id={section.id} aria-label={section.name || category.name} className="mb-10 scroll-mt-28 last:mb-0 lg:mb-14">
+                {section.name ? (
+                  <div className="mb-4 flex items-end justify-between gap-3 border-b border-[#D4AA56]/25 pb-3">
+                    <h2 className="font-display text-2xl text-[#FFFFFF] lg:text-3xl">{section.name}</h2>
+                    <span className="text-xs font-semibold text-[#D4AA56]">{servicesCount(section.services.length)}</span>
+                  </div>
+                ) : null}
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+                  {section.services.map((service) => (
+                    <FeatureServiceCard
+                      key={service.id}
+                      service={service}
+                      wide={singles.length === 1}
+                      onBook={() => onBook(service)}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
 
             {/* Styles with their photos, under the service they belong to. */}
             {withStyles.map(({ service, styles }) => (
               <section key={service.id} aria-label={service.title} className="mt-10 lg:mt-14">
-                <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{tr('Styles')}</p>
-                <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{service.title}</h2>
+                <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{service.title}</p>
+                <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('What we can do for you')}</h2>
                 <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4 xl:grid-cols-4">
                   {styles.map((style) => (
                     <StyleCard key={style.id} style={style} onBook={() => onBook(service)} />

@@ -427,4 +427,6 @@ export const ADMIN_EN: Record<string, string> = {
   "Tout le monde (sans classement)": "Everyone (not marked)",
   "Hommes": "Men",
   "Femmes": "Women",
+  "Rubrique dans la catégorie": "Section in the category",
+  "Par exemple Massages. Les services d’une catégorie sont rangés sous leur rubrique. Laissez vide si la catégorie n’en a pas besoin.": "For example Massages. The services of a category are listed under their section. Leave empty if the category does not need one.",
 };

@@ -87,6 +87,7 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
       { name: 'category', label: 'Catégorie', kind: 'category', required: true, max: 40 },
       { name: 'group', label: 'Groupe', hint: 'Par exemple Hairstyles. Les services du même groupe partagent une carte et une tuile d’accueil, où le client choisit. Laissez vide pour un service seul.', max: 40 },
       { name: 'variantLabel', label: 'Nom du choix dans le groupe', hint: 'Par exemple African ou Filipino & Asian.', max: 40 },
+      { name: 'section', label: 'Rubrique dans la catégorie', hint: 'Par exemple Massages. Les services d’une catégorie sont rangés sous leur rubrique. Laissez vide si la catégorie n’en a pas besoin.', max: 40 },
       { name: 'imageSrc', label: 'Photo', kind: 'image', required: true },
       { name: 'menImageSrc', label: 'Photo de la partie Hommes', kind: 'image', hint: 'Utilisée quand des styles de ce service sont classés Hommes. Sans photo, la photo du service est utilisée.' },
       { name: 'menIntro', label: 'Petit texte de la partie Hommes', hint: 'Par exemple : Coupes, barbe et soins.', max: 80 },

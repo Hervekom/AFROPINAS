@@ -83,6 +83,8 @@ export interface DetailedServiceItem {
   group?: string;
   /** Name of this choice inside its group, such as "African". */
   variantLabel?: string;
+  /** Heading under which the service is listed on its category page, such as Massages. */
+  section?: string;
   /** Photo and short text of the Men and Women parts of the service page. */
   menImageSrc?: string;
   menIntro?: string;
@@ -461,7 +463,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'body-scrub-massage',
     title: 'Body Scrub & Massage',
-    category: 'Wellness & Studio',
+    category: 'Wellness',
+    section: 'Body & Face Care',
     eyebrow: 'Botanical Exfoliation & Bodywork',
     description:
       'Unhurried spa rituals combining aromatic botanical exfoliation with soothing full-body massage techniques to ease tension and leave skin supple.',
@@ -479,7 +482,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'facial-treatment',
     title: 'Facial Treatment',
-    category: 'Wellness & Studio',
+    category: 'Wellness',
+    section: 'Body & Face Care',
     eyebrow: 'Dermal Clarity & Hydration Rituals',
     description:
       'Customized facial therapies focused on gentle purification, barrier nourishment, and calm lymphatic sculpting for balanced, refreshed skin.',
@@ -497,7 +501,7 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'photography-studio',
     title: 'Photography & Studio',
-    category: 'Wellness & Studio',
+    category: 'Studio',
     eyebrow: 'In-House Editorial Portrait Sessions',
     description:
       'Step directly from the styling chair into our dedicated lighting studio for high-contrast beauty portraits, personal branding sessions, and fashion lookbooks.',
@@ -515,7 +519,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'full-body-massage',
     title: 'Full Body Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Relax your whole body',
     description: 'A complete head-to-toe massage that releases tension and leaves the whole body relaxed.',
     craftFocus: ['1 hour · ₱600', '1 hour 30 minutes · ₱900', '2 hours · ₱1,100 (discount)'],
@@ -530,7 +535,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'swedish-massage',
     title: 'Swedish Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Gentle & relaxing massage',
     description: 'Long, flowing strokes with gentle pressure for deep relaxation and better circulation.',
     craftFocus: ['1 hour · ₱700', '1 hour 30 minutes · ₱1,000', '2 hours · ₱1,300 (discount)'],
@@ -545,7 +551,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'deep-tissue-massage',
     title: 'Deep Tissue Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Relieve deep muscle tension',
     description: 'Firm, slow pressure on the deeper muscle layers to relieve knots and lasting tension.',
     craftFocus: ['1 hour · ₱700', '1 hour 30 minutes · ₱1,000', '2 hours · ₱1,300 (discount)'],
@@ -560,7 +567,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'sports-massage',
     title: 'Sports Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'For active bodies & athletes',
     description: 'Targeted work on the muscles you train, to recover faster and move more freely.',
     craftFocus: ['1 hour · ₱1,000', '1 hour 30 minutes · ₱1,500', '2 hours · ₱2,000'],
@@ -575,7 +583,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'hot-stone-massage',
     title: 'Hot Stone Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Soothing warmth, deep relaxation',
     description: 'Smooth heated stones placed and glided along the body to melt away tension.',
     craftFocus: ['1 hour · ₱700', '1 hour 30 minutes · ₱1,000', '2 hours · ₱1,300'],
@@ -590,7 +599,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'aromatherapy-massage',
     title: 'Aromatherapy Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Healing touch with natural oils',
     description: 'A relaxing massage with natural essential oils to calm the mind and soothe the body.',
     craftFocus: ['1 hour · ₱700', '1 hour 30 minutes · ₱1,000', '2 hours · ₱1,300'],
@@ -605,7 +615,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'thai-massage',
     title: 'Thai Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Stretch, balance & energy',
     description: 'Assisted stretches and rhythmic pressure to restore flexibility, balance and energy.',
     craftFocus: ['1 hour · ₱700', '1 hour 30 minutes · ₱1,000', '2 hours · ₱1,300'],
@@ -620,7 +631,8 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
   {
     id: 'foot-massage',
     title: 'Foot Massage',
-    category: 'Massage',
+    category: 'Wellness',
+    section: 'Massages',
     eyebrow: 'Relax tired feet',
     description: 'A soothing massage of the feet and lower legs to relieve tired, heavy feet.',
     craftFocus: ['1 hour · ₱500', '1 hour 30 minutes · ₱750', '2 hours · ₱1,000'],
@@ -950,6 +962,7 @@ export function getServiceGroup(service: DetailedServiceItem): DetailedServiceIt
 // in the admin area. The SQL script 20261217090000_hairstyle_templates.sql
 // copies them there.
 export const PLACEHOLDER_STYLE_IMAGE = '/styles/placeholder.svg';
+export const PLACEHOLDER_STUDIO_IMAGE = '/styles/placeholder-studio.svg';
 
 export const STYLE_ITEMS: StyleItem[] = [
   { id: "knotless-box-braids", name: "Knotless Box Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Knotless Box Braids: photo coming soon", description: "Lightweight box braids started without a knot at the root, gentle on the scalp." },
@@ -987,4 +1000,12 @@ export const STYLE_ITEMS: StyleItem[] = [
   { id: "filipino-men-beard", name: "Beard Trim & Shaping", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Beard Trim & Shaping: photo coming soon", description: "Beard and moustache trimmed and shaped to suit your face." },
   { id: "filipino-men-beard-care", name: "Hot-Towel Beard Care", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hot-Towel Beard Care: photo coming soon", description: "Hot towel, oil and balm to soften and care for the beard." },
   { id: "filipino-men-treatment", name: "Hair Color & Scalp Care", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Color & Scalp Care: photo coming soon", description: "Men’s color, grey coverage and scalp treatment." },
+  { id: "studio-beauty-portrait", name: "Beauty Portrait", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Beauty Portrait: photo coming soon", description: "Close-up beauty portraits right after your hair and makeup." },
+  { id: "studio-personal-branding", name: "Personal Branding", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Personal Branding: photo coming soon", description: "Professional photos for your profile, business or social media." },
+  { id: "studio-fashion-lookbook", name: "Fashion Lookbook", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Fashion Lookbook: photo coming soon", description: "Full-length looks and outfits for designers, models and creators." },
+  { id: "studio-couple-family", name: "Couple & Family", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Couple & Family: photo coming soon", description: "Relaxed sessions for couples, families and friends." },
+  { id: "studio-birthday-milestones", name: "Birthday & Milestones", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Birthday & Milestones: photo coming soon", description: "Photos for birthdays, debuts and other big moments." },
+  { id: "studio-graduation", name: "Graduation", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Graduation: photo coming soon", description: "Graduation portraits with or without toga." },
+  { id: "studio-maternity", name: "Maternity", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Maternity: photo coming soon", description: "Soft, elegant portraits to celebrate pregnancy." },
+  { id: "studio-makeover-shoot", name: "Makeover & Photoshoot", serviceId: 'photography-studio', audience: '', imageSrc: PLACEHOLDER_STUDIO_IMAGE, imageAlt: "Makeover & Photoshoot: photo coming soon", description: "Hair, makeup and a studio shoot in one visit." },
 ];
