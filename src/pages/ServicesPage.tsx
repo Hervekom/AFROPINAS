@@ -5,9 +5,10 @@ import { CONTACT, t } from '../data/siteTexts';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { tr } from '../lib/i18n';
+import { getServiceOptions, isOptionLine, ServiceOptionButtons } from '../components/brand/ServiceOptions';
 
 interface ServicesPageProps {
-  onOpenBooking: (branchId?: string, serviceTitle?: string) => void;
+  onOpenBooking: (branchId?: string, serviceTitle?: string, serviceOption?: string) => void;
 }
 
 /** "From ₱350 · 45 min", from what is typed in the admin area. Nothing when both are empty. */
@@ -51,9 +52,11 @@ function FeatureServiceCard({
   service: DetailedServiceItem;
   /** Photo beside the text on a computer, for a category with one service. */
   wide?: boolean;
-  onBook: () => void;
+  onBook: (option: string) => void;
 }) {
-  const points = service.craftFocus.filter((point) => point.trim());
+  const points = service.craftFocus.filter((point) => point.trim() && !isOptionLine(point));
+  const options = getServiceOptions(service);
+  const [option, setOption] = useState('');
   return (
     <article
       id={service.id}
@@ -97,11 +100,19 @@ function FeatureServiceCard({
             ))}
           </ul>
         ) : null}
+        {options.length > 0 ? (
+          <div className="mt-4">
+            <p className="mb-2 text-[11px] font-medium tracking-[0.14em] text-[#D4AA56] uppercase">{tr('Choose your option')}</p>
+            <ServiceOptionButtons options={options} value={option} onChange={setOption} label={service.title} />
+          </div>
+        ) : null}
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
+          {options.length > 0 ? null : (
+            <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-[13px]" />
+          )}
           <button
             type="button"
-            onClick={onBook}
+            onClick={() => onBook(option)}
             className="btn-gold-metallic ml-auto inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-[6px] px-4 text-xs font-semibold tracking-[0.1em] uppercase"
           >
             <Calendar className="h-4 w-4" aria-hidden="true" />
@@ -234,7 +245,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
     window.scrollTo({ top: 0 });
   };
 
-  const bookService = (service: DetailedServiceItem) => onOpenBooking(service.branchId, service.title);
+  const bookService = (service: DetailedServiceItem, option?: string) => onOpenBooking(service.branchId, service.title, option);
 
   return (
     <div className="bg-[#050403] text-[#FAF6EE]">
@@ -327,7 +338,7 @@ function CategoryPage({
   category: ServiceCategory;
   categories: ServiceCategory[];
   openCategory: (slug: string) => (event: MouseEvent<HTMLAnchorElement>) => void;
-  onBook: (service: DetailedServiceItem) => void;
+  onBook: (service: DetailedServiceItem, option?: string) => void;
 }) {
   const { services } = category;
   // Services of a group, such as African and Filipino & Asian hairstyles, are
@@ -476,7 +487,7 @@ function CategoryPage({
                       key={service.id}
                       service={service}
                       wide={singles.length === 1}
-                      onBook={() => onBook(service)}
+                      onBook={(option) => onBook(service, option)}
                     />
                   ))}
                 </div>

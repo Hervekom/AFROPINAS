@@ -34,6 +34,7 @@ export const FR_UI: Record<string, string> = {
   "1 service": "1 service",
   "{0} services": "{0} services",
   "Styles": "Styles",
+  "Choose your option": "Choisissez votre option",
   "Men": "Hommes",
   "Women": "Femmes",
   "Men or women?": "Hommes ou femmes ?",

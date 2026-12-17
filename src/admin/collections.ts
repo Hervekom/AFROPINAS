@@ -96,7 +96,7 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
       PORTRAIT,
       { name: 'eyebrow', label: 'Petit titre', max: 80 },
       { name: 'description', label: 'Description', kind: 'long', max: 800 },
-      { name: 'craftFocus', label: 'Détail des prestations', kind: 'lines', hint: 'Une prestation par ligne.' },
+      { name: 'craftFocus', label: 'Détail des prestations', kind: 'lines', hint: 'Une prestation par ligne. Une ligne « durée · prix » (par exemple 1 hour · ₱600) devient un bouton de choix que le client sélectionne avant de réserver.' },
       { name: 'priceFrom', label: 'Prix de départ', hint: 'Affiché « From ₱350 ». Par exemple ₱350. Laissez vide pour ne rien afficher.', max: 30 },
       { name: 'duration', label: 'Durée', hint: 'Par exemple 45 min ou 2–3 h. Laissez vide pour ne rien afficher.', max: 30 },
       { name: 'branchNote', label: 'Où est-il proposé ?', hint: 'Par exemple : Pasig Lounge & Taguig Barbershop.', max: 80 },

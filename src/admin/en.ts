@@ -429,4 +429,5 @@ export const ADMIN_EN: Record<string, string> = {
   "Femmes": "Women",
   "Rubrique dans la catégorie": "Section in the category",
   "Par exemple Massages. Les services d’une catégorie sont rangés sous leur rubrique. Laissez vide si la catégorie n’en a pas besoin.": "For example Massages. The services of a category are listed under their section. Leave empty if the category does not need one.",
+  "Une prestation par ligne. Une ligne « durée · prix » (par exemple 1 hour · ₱600) devient un bouton de choix que le client sélectionne avant de réserver.": "One item per line. A “length · price” line (for example 1 hour · ₱600) becomes a choice button the client selects before booking.",
 };
