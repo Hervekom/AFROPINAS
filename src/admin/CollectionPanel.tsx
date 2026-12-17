@@ -2,7 +2,7 @@ import { ArrowDown, ArrowLeft, ArrowUp, Eye, EyeOff, Pencil, Plus, Search, Trash
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { SiteIcon } from '../components/brand/SiteIcon';
 import type { SiteIconKey } from '../data/brand';
-import { BLANK_ITEMS, frenchField, REQUIRED_COLLECTIONS, TRANSLATABLE_FIELDS } from '../data/siteContent';
+import { BLANK_ITEMS, defaultItemData, frenchField, REQUIRED_COLLECTIONS, TRANSLATABLE_FIELDS } from '../data/siteContent';
 import {
   deleteItem,
   errorText,
@@ -396,7 +396,11 @@ function ItemForm({
   onCancel: () => void;
   onSave: (data: ItemData) => Promise<void>;
 }) {
-  const [data, setData] = useState<ItemData>(() => ({ ...BLANK_ITEMS[config.name], ...row.data }));
+  const [data, setData] = useState<ItemData>(() => ({
+    ...BLANK_ITEMS[config.name],
+    ...(isNew ? {} : defaultItemData(config.name, row.id)),
+    ...row.data,
+  }));
   const [lang, setLang] = useState<'en' | 'fr'>('en');
   const [dirty, setDirty] = useState(false);
   const translatable = TRANSLATABLE_FIELDS[config.name] as readonly string[];

@@ -176,6 +176,19 @@ const DEFAULT_ITEMS = new Map(
   ),
 );
 
+/**
+ * Built-in fields of an entry, without its id, so that the admin form shows and
+ * keeps them when a stored entry does not have them yet: saving the form must
+ * not blank a field that the site was showing from these defaults.
+ */
+export function defaultItemData(name: CollectionName, id: string): Record<string, unknown> {
+  const item = DEFAULT_ITEMS.get(`${name}/${id}`) as Record<string, unknown> | undefined;
+  if (!item) return {};
+  const { id: _id, ...data } = item;
+  void _id;
+  return data;
+}
+
 // English lists, before translation: the built-in ones until content is loaded.
 const englishLists = new Map<CollectionName, Array<Record<string, unknown>>>(
   (Object.keys(COLLECTIONS) as CollectionName[]).map((name) => [
