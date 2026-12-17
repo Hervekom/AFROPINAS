@@ -191,7 +191,7 @@ export const BRAND_IMAGES = {
 
 export const BRAND_IDENTITY = {
   name: 'AFROPINAS',
-  tagline: 'BARBERSHOP · FASHION · WELLNESS · PHOTOGRAPHY',
+  tagline: 'BARBERSHOP - FASHION - WELLNESS - PHOTOGRAPHY',
   officialLogoAlt:
     'Official AFROPINAS gold emblem featuring camera, feminine and masculine silhouettes, scissors, and Barbershop, Fashion, Wellness, Photography tagline',
 } as const;

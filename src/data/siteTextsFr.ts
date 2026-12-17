@@ -32,7 +32,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
 
   'about.eyebrow': 'Notre héritage et nos studios',
   'about.title': 'À propos d’AFROPINAS',
-  'about.subtitle': 'Barbier · Mode · Bien-être · Studio',
+  'about.subtitle': 'Barbier - Mode - Bien-être - Photographie',
   'about.text':
     'Né aux Philippines, AFROPINAS relie la culture de la beauté africaine et le savoir-faire des salons philippins modernes : soins capillaires, tresses protectrices, barbier, ongles, maquillage, rituels bien-être et photographie en studio, sous un même toit.',
   'home.videos.eyebrow': 'Au studio',
@@ -112,7 +112,8 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
 
   'footer.copyright': 'AFROPINAS. Tous droits réservés.',
   'footer.places': 'Pasig City · Taguig City · Philippines',
-  'seo.title': 'AFROPINAS — Barbier · Mode · Bien-être · Photographie',
+  'seo.title': 'AFROPINAS — Barbier - Mode - Bien-être - Photographie',
+  'brand.tagline': 'Barbier - Mode - Bien-être - Photographie',
   'seo.description':
     'AFROPINAS — Salon de beauté de luxe, barbier, espace bien-être et studio photo aux Philippines, qui unit l’héritage de la beauté africaine et le savoir-faire philippin moderne.',
 
