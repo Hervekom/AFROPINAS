@@ -6,6 +6,7 @@ import { CONTACT, t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { tr } from '../../lib/i18n';
 import { HOME_SERVICE_TAG } from '../../lib/booking';
+import { getServiceOptions, ServiceOptionButtons } from '../brand/ServiceOptions';
 
 export type InquiryMode = 'appointment' | 'product';
 
@@ -14,6 +15,8 @@ interface BookingDrawerModalProps {
   mode?: InquiryMode;
   initialBranchId?: string;
   initialServiceTitle?: string;
+  /** Choice of the service picked on the Services page, such as "1 hour · ₱600". */
+  initialServiceOption?: string;
   initialProductName?: string;
   onClose: () => void;
 }
@@ -29,6 +32,7 @@ export function BookingDrawerModal({
   mode = 'appointment',
   initialBranchId = BRANCH_LOCATIONS[0].id,
   initialServiceTitle = DETAILED_SERVICE_CATALOG[0].title,
+  initialServiceOption = '',
   initialProductName = BEAUTY_PRODUCTS[0]?.name ?? '',
   onClose,
 }: BookingDrawerModalProps) {
@@ -38,6 +42,7 @@ export function BookingDrawerModal({
 
   const [branchId, setBranchId] = useState(initialBranchId);
   const [service, setService] = useState(initialServiceTitle);
+  const [serviceOption, setServiceOption] = useState(initialServiceOption);
   const [productName, setProductName] = useState(initialProductName);
   const [preferredDate, setPreferredDate] = useState(todayIso);
   const [timeWindow, setTimeWindow] = useState(
@@ -46,6 +51,10 @@ export function BookingDrawerModal({
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const selectedServiceItem = DETAILED_SERVICE_CATALOG.find((item) => item.title === service);
+  const serviceOptions = selectedServiceItem ? getServiceOptions(selectedServiceItem) : [];
+  const chosenOption = serviceOptions.includes(serviceOption) ? serviceOption : '';
+  const serviceLabel = chosenOption ? `${service} (${chosenOption})` : service;
   const [atHome, setAtHome] = useState(false);
   const [address, setAddress] = useState('');
   const [error, setError] = useState('');
@@ -63,6 +72,7 @@ export function BookingDrawerModal({
     if (open) {
       setBranchId(initialBranchId);
       setService(initialServiceTitle);
+      setServiceOption(initialServiceOption);
       setProductName(initialProductName);
       if (currentUser) {
         setGuestName((prev) => prev || currentUser.fullName);
@@ -71,7 +81,7 @@ export function BookingDrawerModal({
       setSubmitted(false);
       setError('');
     }
-  }, [open, initialBranchId, initialServiceTitle, initialProductName, currentUser]);
+  }, [open, initialBranchId, initialServiceTitle, initialServiceOption, initialProductName, currentUser]);
 
   useEffect(() => {
     if (!open) return;
@@ -143,7 +153,7 @@ export function BookingDrawerModal({
       branchName: selectedBranch.name,
       summary: isProductMode
         ? productName
-        : `${service} · ${preferredDate}${timeWindow ? ` (${timeWindow})` : ''}${homeService ? ` · ${homeLabel}` : ''}`,
+        : `${serviceLabel} · ${preferredDate}${timeWindow ? ` (${timeWindow})` : ''}${homeService ? ` · ${homeLabel}` : ''}`,
       customerName: cleanName,
       phone: cleanPhone,
       notes: homeService
@@ -162,8 +172,8 @@ export function BookingDrawerModal({
   const whatsappSummary = isProductMode
     ? tr('Hello AFROPINAS, I would like to reserve "{0}" for pickup at {1}. Name: {2}, Contact: {3}', productName, selectedBranch.name, guestName.trim(), phone.trim()) + notesPart
     : homeService
-      ? tr('Hello AFROPINAS, I would like to book {0} as a home service on {1} ({2}). Address: {3}. Name: {4}, Contact: {5}', service, preferredDate, timeWindow, cleanAddress, guestName.trim(), phone.trim()) + notesPart
-      : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', service, selectedBranch.name, preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
+      ? tr('Hello AFROPINAS, I would like to book {0} as a home service on {1} ({2}). Address: {3}. Name: {4}, Contact: {5}', serviceLabel, preferredDate, timeWindow, cleanAddress, guestName.trim(), phone.trim()) + notesPart
+      : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', serviceLabel, selectedBranch.name, preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
 
   return (
     <div
@@ -375,7 +385,10 @@ export function BookingDrawerModal({
                   <select
                     id="concierge-service"
                     value={service}
-                    onChange={(e) => setService(e.target.value)}
+                    onChange={(e) => {
+                      setService(e.target.value);
+                      setServiceOption('');
+                    }}
                     className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
                   >
                     {DETAILED_SERVICE_CATALOG.map((item, index) => (
@@ -384,6 +397,13 @@ export function BookingDrawerModal({
                       </option>
                     ))}
                   </select>
+                  <ServiceOptionButtons
+                    options={serviceOptions}
+                    value={serviceOption}
+                    onChange={setServiceOption}
+                    label={tr('Choose your option')}
+                    className="mt-3"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

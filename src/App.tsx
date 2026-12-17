@@ -49,6 +49,7 @@ export default function App() {
   const [inquiryMode, setInquiryMode] = useState<InquiryMode>('appointment');
   const [selectedBranchId, setSelectedBranchId] = useState(BRANCH_LOCATIONS[0].id);
   const [selectedServiceTitle, setSelectedServiceTitle] = useState(DETAILED_SERVICE_CATALOG[0].title);
+  const [selectedServiceOption, setSelectedServiceOption] = useState('');
   const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0]?.name ?? '');
 
   useEffect(() => {
@@ -112,10 +113,12 @@ export default function App() {
   const handleOpenBooking = (
     branchId = BRANCH_LOCATIONS[0].id,
     serviceTitle = DETAILED_SERVICE_CATALOG[0].title,
+    serviceOption = '',
   ) => {
     setInquiryMode('appointment');
     setSelectedBranchId(branchId);
     setSelectedServiceTitle(serviceTitle);
+    setSelectedServiceOption(serviceOption);
     setBookingOpen(true);
   };
 
@@ -188,6 +191,7 @@ export default function App() {
         mode={inquiryMode}
         initialBranchId={selectedBranchId}
         initialServiceTitle={selectedServiceTitle}
+        initialServiceOption={selectedServiceOption}
         initialProductName={selectedProductName}
         onClose={() => setBookingOpen(false)}
       />

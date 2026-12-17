@@ -66,7 +66,7 @@ export const COLLECTIONS: { [K in CollectionName]: CollectionItems[K][] } = {
  */
 export const TRANSLATABLE_FIELDS: { [K in CollectionName]: ReadonlyArray<keyof CollectionItems[K] & string> } = {
   products: ['name', 'category', 'subtitle', 'description', 'keyNotes', 'branchAvailability', 'imageAlt'],
-  services: ['title', 'category', 'eyebrow', 'description', 'craftFocus', 'branchNote', 'duration', 'group', 'variantLabel', 'imageAlt'],
+  services: ['title', 'category', 'eyebrow', 'description', 'craftFocus', 'branchNote', 'duration', 'group', 'variantLabel', 'section', 'menIntro', 'womenIntro', 'imageAlt'],
   gallery: ['title', 'category', 'caption', 'imageAlt'],
   testimonials: ['quote', 'service'],
   branches: ['name', 'address', 'specialty', 'availabilityNote'],
@@ -110,6 +110,11 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     duration: '',
     group: '',
     variantLabel: '',
+    section: '',
+    menImageSrc: '',
+    menIntro: '',
+    womenImageSrc: '',
+    womenIntro: '',
   },
   gallery: {
     title: '',
@@ -136,7 +141,7 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
   metrics: { value: '', label: '', iconKey: 'sparkles' },
   team: { name: '', role: '', branchId: '', bio: '', photoSrc: '' },
   videos: { title: '', videoSrc: '', posterSrc: '' },
-  styles: { name: '', serviceId: '', imageSrc: '', imageAlt: '', description: '' },
+  styles: { name: '', serviceId: '', audience: '', imageSrc: '', imageAlt: '', description: '' },
 };
 
 interface SiteContent {
@@ -197,6 +202,11 @@ export function frenchField(name: CollectionName, item: Record<string, unknown>,
   const builtIn = BRAND_FR[name]?.[String(item.id)]?.[field];
   const original = (DEFAULT_ITEMS.get(`${name}/${String(item.id)}`) as Record<string, unknown> | undefined)?.[field];
   return builtIn !== undefined && sameValue(item[field], original) ? builtIn : item[field];
+}
+
+/** English value of a field of an entry, whatever the visitor's language. */
+export function englishField(name: CollectionName, id: string, field: string): unknown {
+  return englishLists.get(name)?.find((item) => item.id === id)?.[field];
 }
 
 /** Fills the lists shown by the website, in the visitor's language. */

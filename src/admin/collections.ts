@@ -11,7 +11,8 @@ export type FieldKind =
   | 'category'
   | 'icon'
   | 'branch'
-  | 'service';
+  | 'service'
+  | 'audience';
 
 export interface FieldConfig {
   name: string;
@@ -86,11 +87,16 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
       { name: 'category', label: 'Catégorie', kind: 'category', required: true, max: 40 },
       { name: 'group', label: 'Groupe', hint: 'Par exemple Hairstyles. Les services du même groupe partagent une carte et une tuile d’accueil, où le client choisit. Laissez vide pour un service seul.', max: 40 },
       { name: 'variantLabel', label: 'Nom du choix dans le groupe', hint: 'Par exemple African ou Filipino & Asian.', max: 40 },
+      { name: 'section', label: 'Rubrique dans la catégorie', hint: 'Par exemple Massages. Les services d’une catégorie sont rangés sous leur rubrique. Laissez vide si la catégorie n’en a pas besoin.', max: 40 },
       { name: 'imageSrc', label: 'Photo', kind: 'image', required: true },
+      { name: 'menImageSrc', label: 'Photo de la partie Hommes', kind: 'image', hint: 'Utilisée quand des styles de ce service sont classés Hommes. Sans photo, la photo du service est utilisée.' },
+      { name: 'menIntro', label: 'Petit texte de la partie Hommes', hint: 'Par exemple : Coupes, barbe et soins.', max: 80 },
+      { name: 'womenImageSrc', label: 'Photo de la partie Femmes', kind: 'image', hint: 'Utilisée quand des styles de ce service sont classés Femmes. Sans photo, la photo du service est utilisée.' },
+      { name: 'womenIntro', label: 'Petit texte de la partie Femmes', hint: 'Par exemple : Coiffures, coloration et soins.', max: 80 },
       PORTRAIT,
       { name: 'eyebrow', label: 'Petit titre', max: 80 },
       { name: 'description', label: 'Description', kind: 'long', max: 800 },
-      { name: 'craftFocus', label: 'Détail des prestations', kind: 'lines', hint: 'Une prestation par ligne.' },
+      { name: 'craftFocus', label: 'Détail des prestations', kind: 'lines', hint: 'Une prestation par ligne. Une ligne « durée · prix » (par exemple 1 hour · ₱600) devient un bouton de choix que le client sélectionne avant de réserver.' },
       { name: 'priceFrom', label: 'Prix de départ', hint: 'Affiché « From ₱350 ». Par exemple ₱350. Laissez vide pour ne rien afficher.', max: 30 },
       { name: 'duration', label: 'Durée', hint: 'Par exemple 45 min ou 2–3 h. Laissez vide pour ne rien afficher.', max: 30 },
       { name: 'branchNote', label: 'Où est-il proposé ?', hint: 'Par exemple : Pasig Lounge & Taguig Barbershop.', max: 80 },
@@ -272,6 +278,7 @@ COLLECTION_CONFIGS.push({
   fields: [
     { name: 'name', label: 'Nom du style', required: true, max: 60 },
     { name: 'serviceId', label: 'Service', kind: 'service', required: true, hint: 'Le style apparaît sous ce service. Par exemple African Hairstyles.' },
+    { name: 'audience', label: 'Pour', kind: 'audience', hint: 'Hommes ou Femmes. Quand des styles d’un service sont classés, sa page propose d’abord Hommes et Femmes ; un style sans classement n’y apparaît alors pas.' },
     { name: 'imageSrc', label: 'Photo', kind: 'image', required: true, hint: 'De préférence en hauteur.' },
     { name: 'description', label: 'Petite description', kind: 'long', max: 200 },
     IMAGE_ALT,

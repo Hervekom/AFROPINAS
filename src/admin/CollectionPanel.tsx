@@ -62,6 +62,12 @@ function createRow(collection: ContentRow['collection'], rows: ContentRow[]): Co
   };
 }
 
+
+const AUDIENCE_CHOICES = [
+  { value: '', label: 'Tout le monde (sans classement)' },
+  { value: 'men', label: 'Hommes' },
+  { value: 'women', label: 'Femmes' },
+];
 export function CollectionPanel({ config, startWithNew, onDirtyChange }: PanelProps) {
   const [rows, setRows] = useState<ContentRow[] | null>(null);
   const [choices, setChoices] = useState<Choices>({ branch: [], service: [] });
@@ -532,6 +538,15 @@ function ItemForm({
               ))}
             </div>
           </FieldShell>
+        );
+      case 'audience':
+        return (
+          <SelectField
+            {...common}
+            value={String(value ?? '')}
+            options={AUDIENCE_CHOICES}
+            onChange={onChange}
+          />
         );
       case 'branch':
       case 'service':
