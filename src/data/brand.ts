@@ -83,6 +83,11 @@ export interface DetailedServiceItem {
   group?: string;
   /** Name of this choice inside its group, such as "African". */
   variantLabel?: string;
+  /** Photo and short text of the Men and Women parts of the service page. */
+  menImageSrc?: string;
+  menIntro?: string;
+  womenImageSrc?: string;
+  womenIntro?: string;
 }
 
 export interface ProductItem {
@@ -120,6 +125,11 @@ export interface StyleItem {
   imageAlt: string;
   /** Short note, optional. */
   description: string;
+  /**
+   * "men" or "women". When some styles of a service have one, its page first
+   * offers Men and Women, and each shows its own styles.
+   */
+  audience: string;
 }
 
 export interface VideoClip {
@@ -226,7 +236,7 @@ export const SERVICE_SHOWCASE_CARDS: ServiceShowcaseCard[] = [
     imageSrc: BRAND_IMAGES.hairColor,
     imageAlt: 'Hair coloring, glossing, and restorative salon care at AFROPINAS',
     isPortrait: true,
-    serviceId: 'hair-color-treatments',
+    serviceId: 'african-hairstyles',
   },
   {
     id: 'african-braids',
@@ -276,7 +286,7 @@ export const SERVICE_SHOWCASE_CARDS: ServiceShowcaseCard[] = [
     imageSrc: BRAND_IMAGES.barber,
     imageAlt: 'Precision fades and studio grooming at AFROPINAS Barbershop',
     isPortrait: true,
-    serviceId: 'haircuts-hairstyling',
+    serviceId: 'african-hairstyles',
   },
 ];
 
@@ -382,6 +392,10 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
     isPortrait: true,
     group: 'Hairstyles',
     variantLabel: 'African',
+    menImageSrc: BRAND_IMAGES.barber,
+    menIntro: 'Cuts, fades, beard and hair care',
+    womenImageSrc: BRAND_IMAGES.braids,
+    womenIntro: 'Braids, styling, color and hair care',
   },
   {
     id: 'filipino-asian-hairstyles',
@@ -403,42 +417,10 @@ export const DETAILED_SERVICE_CATALOG: DetailedServiceItem[] = [
     isPortrait: true,
     group: 'Hairstyles',
     variantLabel: 'Filipino & Asian',
-  },
-  {
-    id: 'haircuts-hairstyling',
-    title: 'Barbering & Grooming',
-    category: 'Hair & Barber',
-    eyebrow: 'Fades, Tapers & Beard Care',
-    description:
-      'Crisp skin fades, clean tapers, and sculpted beards, cut to your hair texture and head shape at our Taguig barbershop and Pasig lounge.',
-    craftFocus: [
-      'Executive skin fades, tapers, and razor line-ups',
-      'Beard shaping, detailing, and hot-towel grooming',
-      'Classic men’s cuts, kids’ cuts, and scissor finishes',
-    ],
-    branchNote: 'Pasig Lounge & Taguig Barbershop',
-    branchId: 'taguig',
-    imageSrc: BRAND_IMAGES.barber,
-    imageAlt: 'Tailored fade and beard grooming at AFROPINAS Barbershop',
-    isPortrait: true,
-  },
-  {
-    id: 'hair-color-treatments',
-    title: 'Hair Color & Treatments',
-    category: 'Hair & Barber',
-    eyebrow: 'Dimensional Tone & Restorative Care',
-    description:
-      'Custom color formulation paired with deep conditioning and scalp-balancing rituals designed to preserve luster, elasticity, and strength across textured and straight hair.',
-    craftFocus: [
-      'Rich tonal coloring, glossing, and dimensional highlights',
-      'Deep protein reconstruction and moisture infusion masks',
-      'Soothing scalp detoxification and curl-defining therapy',
-    ],
-    branchNote: 'Pasig Flagship Lounge',
-    branchId: 'pasig',
-    imageSrc: BRAND_IMAGES.hairColor,
-    imageAlt: 'Stylist applying warm honey-bronze color gloss and treatment at AFROPINAS',
-    isPortrait: true,
+    menImageSrc: BRAND_IMAGES.barber,
+    menIntro: 'Cuts, perms, beard and hair care',
+    womenImageSrc: BRAND_IMAGES.hairColor,
+    womenIntro: 'Rebond, perms, cuts, color and hair care',
   },
   {
     id: 'nails',
@@ -823,7 +805,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Voluminous Salon Blowout',
     category: 'Hair & Braids',
     caption: 'Luminous waves and warm champagne highlights styled at our Pasig flagship lounge.',
-    serviceId: 'haircuts-hairstyling',
+    serviceId: 'african-hairstyles',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.heroPortrait,
     imageAlt: 'AFROPINAS voluminous wavy hairstyling portrait',
@@ -845,7 +827,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Dimensional Gloss & Moisture',
     category: 'Hair & Braids',
     caption: 'Rich warm tonal coloring paired with restorative conditioning care.',
-    serviceId: 'hair-color-treatments',
+    serviceId: 'african-hairstyles',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.hairColor,
     imageAlt: 'Stylist applying honey-bronze color gloss treatment',
@@ -856,7 +838,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Executive Skin Fade & Beard',
     category: 'Barber & Fades',
     caption: 'Sharp razor line-ups and sculpted beard symmetry at AFROPINAS Barbershop.',
-    serviceId: 'haircuts-hairstyling',
+    serviceId: 'african-hairstyles',
     branchId: 'taguig',
     imageSrc: BRAND_IMAGES.barber,
     imageAlt: 'Tailored skin fade and sculpted beard grooming in Taguig',
@@ -922,7 +904,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     title: 'Pasig Flagship Sanctuary',
     category: 'Wellness & Studio',
     caption: 'Arched backlit mirrors and obsidian marble finishes inside our De Castro lounge.',
-    serviceId: 'haircuts-hairstyling',
+    serviceId: 'african-hairstyles',
     branchId: 'pasig',
     imageSrc: BRAND_IMAGES.interior,
     imageAlt: 'AFROPINAS luxury black-and-gold salon interior',
@@ -963,26 +945,46 @@ export function getServiceGroup(service: DetailedServiceItem): DetailedServiceIt
 }
 
 // Styles of each service, with their photos, managed in Admin › Styles.
-// The hairstyles below are a template: each one shows the same provisional
-// picture until the salon replaces it with a real photo in the admin area.
-// The SQL script 20261217090000_hairstyle_templates.sql copies them there.
+// The hairstyles below are a template, for men and for women: each one shows
+// the same provisional picture until the salon replaces it with a real photo
+// in the admin area. The SQL script 20261217090000_hairstyle_templates.sql
+// copies them there.
 export const PLACEHOLDER_STYLE_IMAGE = '/styles/placeholder.svg';
 
 export const STYLE_ITEMS: StyleItem[] = [
-  { id: "knotless-box-braids", name: "Knotless Box Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Knotless Box Braids: photo coming soon", description: "Lightweight box braids started without a knot at the root, gentle on the scalp." },
-  { id: "bohemian-braids", name: "Bohemian Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Bohemian Braids: photo coming soon", description: "Box braids with loose curly strands left out for a soft, boho look." },
-  { id: "goddess-braids", name: "Goddess Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Goddess Braids: photo coming soon", description: "Thick, raised braids with curly ends, styled up or down." },
-  { id: "cornrows-stitch-braids", name: "Cornrows & Stitch Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Cornrows & Stitch Braids: photo coming soon", description: "Neat braids close to the scalp in straight lines or custom patterns." },
-  { id: "feed-in-braids", name: "Feed-in Braids", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Feed-in Braids: photo coming soon", description: "Braids that start small and get fuller, for a natural look." },
-  { id: "locs-retwist", name: "Locs & Retwist", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Locs & Retwist: photo coming soon", description: "New locs, retwist and styling for healthy, neat locs." },
-  { id: "twists", name: "Twists", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Twists: photo coming soon", description: "Senegalese, passion or Marley twists in every length." },
-  { id: "weave-extensions", name: "Weave & Extensions", serviceId: 'african-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Weave & Extensions: photo coming soon", description: "Sew-in weaves and extensions for length and volume." },
-  { id: "hair-rebond", name: "Hair Rebond", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Rebond: photo coming soon", description: "Straightening treatment for sleek, smooth hair that lasts for months." },
-  { id: "keratin-treatment", name: "Keratin Treatment", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Keratin Treatment: photo coming soon", description: "Smooths frizz and adds shine while keeping natural movement." },
-  { id: "brazilian-blowout", name: "Brazilian Blowout", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Brazilian Blowout: photo coming soon", description: "Smoothing treatment for softer, easier-to-style hair." },
-  { id: "digital-perm", name: "Digital Perm", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Digital Perm: photo coming soon", description: "Soft, bouncy curls and waves that look natural." },
-  { id: "volume-perm", name: "Volume Perm", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Volume Perm: photo coming soon", description: "Lifts flat hair at the root for lasting volume." },
-  { id: "korean-layered-cut", name: "Korean Layered Cut", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Korean Layered Cut: photo coming soon", description: "Soft layers that frame the face, in the Korean style." },
-  { id: "curtain-bangs", name: "Curtain Bangs", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Curtain Bangs: photo coming soon", description: "Bangs parted in the middle that frame the face." },
-  { id: "mens-two-block-cut", name: "Men’s Two-Block Cut", serviceId: 'filipino-asian-hairstyles', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Men’s Two-Block Cut: photo coming soon", description: "Short sides with longer hair on top, the classic K-style cut." },
+  { id: "knotless-box-braids", name: "Knotless Box Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Knotless Box Braids: photo coming soon", description: "Lightweight box braids started without a knot at the root, gentle on the scalp." },
+  { id: "bohemian-braids", name: "Bohemian Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Bohemian Braids: photo coming soon", description: "Box braids with loose curly strands left out for a soft, boho look." },
+  { id: "goddess-braids", name: "Goddess Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Goddess Braids: photo coming soon", description: "Thick, raised braids with curly ends, styled up or down." },
+  { id: "cornrows-stitch-braids", name: "Cornrows & Stitch Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Cornrows & Stitch Braids: photo coming soon", description: "Neat braids close to the scalp in straight lines or custom patterns." },
+  { id: "feed-in-braids", name: "Feed-in Braids", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Feed-in Braids: photo coming soon", description: "Braids that start small and get fuller, for a natural look." },
+  { id: "locs-retwist", name: "Locs & Retwist", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Locs & Retwist: photo coming soon", description: "New locs, retwist and styling for healthy, neat locs." },
+  { id: "twists", name: "Twists", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Twists: photo coming soon", description: "Senegalese, passion or Marley twists in every length." },
+  { id: "weave-extensions", name: "Weave & Extensions", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Weave & Extensions: photo coming soon", description: "Sew-in weaves and extensions for length and volume." },
+  { id: "african-women-silk-press", name: "Silk Press & Blowout", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Silk Press & Blowout: photo coming soon", description: "Smooth, shiny straight hair without chemicals, for natural hair." },
+  { id: "african-women-color", name: "Hair Color & Highlights", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Color & Highlights: photo coming soon", description: "Rich color, gloss and highlights made for textured hair." },
+  { id: "african-women-treatment", name: "Deep Conditioning & Scalp Care", serviceId: 'african-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Deep Conditioning & Scalp Care: photo coming soon", description: "Moisture and protein masks with a soothing scalp treatment." },
+  { id: "african-men-fade", name: "Skin Fade & Taper", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Skin Fade & Taper: photo coming soon", description: "Clean fades and tapers cut to your hair texture and head shape." },
+  { id: "african-men-line-up", name: "Razor Line-Up", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Razor Line-Up: photo coming soon", description: "Sharp hairline and edges finished with the razor." },
+  { id: "african-men-classic-cut", name: "Classic & Kids’ Cuts", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Classic & Kids’ Cuts: photo coming soon", description: "Classic men’s cuts, kids’ cuts and scissor finishes." },
+  { id: "african-men-waves-twists", name: "Waves, Twists & Braids", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Waves, Twists & Braids: photo coming soon", description: "Waves, short twists, cornrows and braids for men." },
+  { id: "african-men-beard-shaping", name: "Beard Shaping & Trim", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Beard Shaping & Trim: photo coming soon", description: "Beard trim, shape and detail to suit your face." },
+  { id: "african-men-beard-care", name: "Hot-Towel Beard Care", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hot-Towel Beard Care: photo coming soon", description: "Hot towel, oil and balm to soften and care for the beard." },
+  { id: "african-men-treatment", name: "Scalp & Hair Treatment", serviceId: 'african-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Scalp & Hair Treatment: photo coming soon", description: "Cleansing and moisture care for the scalp and hair." },
+  { id: "hair-rebond", name: "Hair Rebond", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Rebond: photo coming soon", description: "Straightening treatment for sleek, smooth hair that lasts for months." },
+  { id: "keratin-treatment", name: "Keratin Treatment", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Keratin Treatment: photo coming soon", description: "Smooths frizz and adds shine while keeping natural movement." },
+  { id: "brazilian-blowout", name: "Brazilian Blowout", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Brazilian Blowout: photo coming soon", description: "Smoothing treatment for softer, easier-to-style hair." },
+  { id: "digital-perm", name: "Digital Perm", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Digital Perm: photo coming soon", description: "Soft, bouncy curls and waves that look natural." },
+  { id: "volume-perm", name: "Volume Perm", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Volume Perm: photo coming soon", description: "Lifts flat hair at the root for lasting volume." },
+  { id: "korean-layered-cut", name: "Korean Layered Cut", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Korean Layered Cut: photo coming soon", description: "Soft layers that frame the face, in the Korean style." },
+  { id: "curtain-bangs", name: "Curtain Bangs", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Curtain Bangs: photo coming soon", description: "Bangs parted in the middle that frame the face." },
+  { id: "filipino-women-color", name: "Hair Color & Balayage", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Color & Balayage: photo coming soon", description: "Full color, balayage and highlights with a glossy finish." },
+  { id: "filipino-women-hair-spa", name: "Hair Spa & Treatment", serviceId: 'filipino-asian-hairstyles', audience: 'women', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Spa & Treatment: photo coming soon", description: "Nourishing hair spa and repair care for soft, healthy hair." },
+  { id: "mens-two-block-cut", name: "Men’s Two-Block Cut", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Men’s Two-Block Cut: photo coming soon", description: "Short sides with longer hair on top, the classic K-style cut." },
+  { id: "filipino-men-fade", name: "Fade & Taper", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Fade & Taper: photo coming soon", description: "Clean fades and tapers, short or blended." },
+  { id: "filipino-men-textured-crop", name: "Textured Crop", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Textured Crop: photo coming soon", description: "Short textured top with a natural, easy finish." },
+  { id: "filipino-men-classic-cut", name: "Classic & Kids’ Cuts", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Classic & Kids’ Cuts: photo coming soon", description: "Classic men’s cuts, kids’ cuts and scissor finishes." },
+  { id: "filipino-men-perm", name: "Men’s Perm", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Men’s Perm: photo coming soon", description: "Soft waves or curls for more volume and texture." },
+  { id: "filipino-men-beard", name: "Beard Trim & Shaping", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Beard Trim & Shaping: photo coming soon", description: "Beard and moustache trimmed and shaped to suit your face." },
+  { id: "filipino-men-beard-care", name: "Hot-Towel Beard Care", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hot-Towel Beard Care: photo coming soon", description: "Hot towel, oil and balm to soften and care for the beard." },
+  { id: "filipino-men-treatment", name: "Hair Color & Scalp Care", serviceId: 'filipino-asian-hairstyles', audience: 'men', imageSrc: PLACEHOLDER_STYLE_IMAGE, imageAlt: "Hair Color & Scalp Care: photo coming soon", description: "Men’s color, grey coverage and scalp treatment." },
 ];

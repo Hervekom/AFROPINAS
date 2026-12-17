@@ -122,16 +122,17 @@ function categorySlug(category: string): string {
 
 function slugFromLocation(): string {
   // "/services/hair-and-barber/african-hairstyles" gives "hair-and-barber/african-hairstyles".
-  const match = window.location.pathname.match(/^\/services\/([^/]+)(?:\/([^/]+))?/);
+  // "/services/hair-and-barber/african-hairstyles/men" gives the three parts.
+  const match = window.location.pathname.match(/^\/services\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?/);
   if (!match) return '';
-  return match[2] ? `${decodeURIComponent(match[1])}/${decodeURIComponent(match[2])}` : decodeURIComponent(match[1]);
+  return match.slice(1).filter(Boolean).map((part) => decodeURIComponent(part)).join('/');
 }
 
 interface ServiceCategory {
   name: string;
   slug: string;
   services: DetailedServiceItem[];
-  /** Cards shown: one per service, or one per group of services. */
+  /** Number of services, those of a group included. */
   cardCount: number;
   imageSrc: string;
   isPortrait: boolean;
@@ -141,13 +142,12 @@ function buildCategories(): ServiceCategory[] {
   const names = [...new Set(DETAILED_SERVICE_CATALOG.map((item) => item.category))];
   return names.map((name) => {
     const services = DETAILED_SERVICE_CATALOG.filter((item) => item.category === name);
-    const groups = new Set(services.map((item) => item.group?.trim() || `#${item.id}`));
     const cover = services.find((item) => item.imageSrc) ?? services[0];
     return {
       name,
       slug: categorySlug(name),
       services,
-      cardCount: groups.size,
+      cardCount: services.length,
       imageSrc: cover.imageSrc,
       isPortrait: cover.isPortrait,
     };
@@ -216,7 +216,8 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   }, []);
 
   const categories = buildCategories();
-  const [categoryPart, servicePart = ''] = slug.split('/');
+  const [categoryPart, servicePart = '', audiencePart = ''] = slug.split('/');
+  const audience = AUDIENCES.find((item) => item === audiencePart);
   const current = categories.find((category) => category.slug === categoryPart);
   const currentService = servicePart ? current?.services.find((service) => service.id === servicePart) : undefined;
 
@@ -237,6 +238,7 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
         <StylesPage
           category={current}
           service={currentService}
+          audience={audience}
           openCategory={openCategory}
           onBook={bookService}
         />
@@ -417,9 +419,14 @@ function CategoryPage({
                 <p className="mt-1 text-sm text-[#D0C8BC]">{tr('Choose a category to see the styles we do.')}</p>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
                   {group.map((service) => (
-                    <SubCategoryTile
+                    <PhotoTile
                       key={service.id}
-                      service={service}
+                      title={service.title}
+                      eyebrow={service.eyebrow}
+                      imageSrc={service.imageSrc}
+                      imageAlt={service.imageAlt || service.title}
+                      isPortrait={service.isPortrait}
+                      count={stylesOf(service).length}
                       href={`/services/${category.slug}/${service.id}`}
                       onClick={openCategory(`${category.slug}/${service.id}`)}
                     />
@@ -467,17 +474,26 @@ function stylesCount(count: number): string {
   return count === 1 ? tr('1 style') : tr('{0} styles').replace('{0}', String(count));
 }
 
-/** A service shown as a category of its own, such as African Hairstyles. */
-function SubCategoryTile({
-  service,
+/** A photo tile that opens a page, such as African Hairstyles or Men. */
+function PhotoTile({
+  title,
+  eyebrow,
+  imageSrc,
+  imageAlt,
+  isPortrait,
+  count,
   href,
   onClick,
 }: {
-  service: DetailedServiceItem;
+  title: string;
+  eyebrow?: string;
+  imageSrc: string;
+  imageAlt: string;
+  isPortrait?: boolean;
+  count: number;
   href: string;
   onClick: (event: MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const count = stylesOf(service).length;
   return (
     <a
       href={href}
@@ -485,23 +501,21 @@ function SubCategoryTile({
       className="group relative block aspect-[4/3] overflow-hidden rounded-[8px] border border-[#D4AA56]/35 bg-[#120E0A] transition-colors hover:border-[#E8C97E]"
     >
       <img
-        src={service.imageSrc}
-        alt={service.imageAlt || service.title}
+        src={imageSrc}
+        alt={imageAlt}
         loading="lazy"
         decoding="async"
         referrerPolicy="no-referrer"
         className={`absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
-          service.isPortrait ? 'object-top' : 'object-center'
+          isPortrait ? 'object-top' : 'object-center'
         }`}
       />
       <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0.05)_30%,rgba(5,4,3,0.95)_100%)]" />
       <span className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-        {service.eyebrow ? (
-          <span className="block text-[11px] font-medium tracking-[0.16em] text-[#D4AA56] uppercase">{service.eyebrow}</span>
+        {eyebrow ? (
+          <span className="block text-[11px] font-medium tracking-[0.16em] text-[#D4AA56] uppercase">{eyebrow}</span>
         ) : null}
-        <span className="mt-1 block font-display text-[26px] uppercase leading-tight text-[#FFFFFF] sm:text-[30px]">
-          {service.title}
-        </span>
+        <span className="mt-1 block font-display text-[26px] uppercase leading-tight text-[#FFFFFF] sm:text-[30px]">{title}</span>
         <span className="mt-1.5 flex items-center justify-between gap-2 text-xs font-semibold text-[#E8C97E]">
           {count > 0 ? stylesCount(count) : tr('See the styles')}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
@@ -511,26 +525,60 @@ function SubCategoryTile({
   );
 }
 
-/** The page of one service, such as African Hairstyles: its styles with their photos. */
+const AUDIENCES = ['men', 'women'] as const;
+type Audience = (typeof AUDIENCES)[number];
+
+function audienceName(audience: Audience): string {
+  return audience === 'men' ? tr('Men') : tr('Women');
+}
+
+/** Photo, text and fallback picture of the Men or Women part of a service, all set in the admin area. */
+function audienceInfo(service: DetailedServiceItem, audience: Audience) {
+  const men = audience === 'men';
+  const imageSrc = (men ? service.menImageSrc : service.womenImageSrc)?.trim() || service.imageSrc;
+  const intro = (men ? service.menIntro : service.womenIntro)?.trim() ?? '';
+  return { imageSrc, intro };
+}
+
+/**
+ * The page of one service, such as African Hairstyles. When its styles are
+ * split between Men and Women, it shows those two first; each one opens the
+ * styles for it. Otherwise it shows all the styles of the service.
+ */
 function StylesPage({
   category,
   service,
+  audience,
   openCategory,
   onBook,
 }: {
   category: ServiceCategory;
   service: DetailedServiceItem;
+  audience?: Audience;
   openCategory: (slug: string) => (event: MouseEvent<HTMLAnchorElement>) => void;
   onBook: (service: DetailedServiceItem) => void;
 }) {
-  const styles = stylesOf(service);
+  const allStyles = stylesOf(service);
+  const split = allStyles.some((style) => AUDIENCES.includes(style.audience as Audience));
+  const current = split ? audience : undefined;
+  const styles = current ? allStyles.filter((style) => style.audience === current) : allStyles;
   const siblings = getServiceGroup(service).filter((item) => category.services.includes(item));
+  const servicePath = `${category.slug}/${service.id}`;
+  const info = current ? audienceInfo(service, current) : undefined;
+  const heroImage = info?.imageSrc ?? service.imageSrc;
+
+  const pill = (active: boolean) =>
+    `inline-flex min-h-10 items-center rounded-full border px-4 text-xs font-semibold transition-colors ${
+      active
+        ? 'border-[#E8C97E] bg-[#E8C97E] text-[#1A1206]'
+        : 'border-[#D4AA56]/45 bg-[#050403]/60 text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
+    }`;
 
   return (
     <>
       <section className="relative overflow-hidden border-b border-[#D4AA56]/25">
         <img
-          src={service.imageSrc}
+          src={heroImage}
           alt=""
           aria-hidden="true"
           className={`absolute inset-0 h-full w-full object-cover opacity-40 ${service.isPortrait ? 'object-top' : 'object-center'}`}
@@ -538,21 +586,23 @@ function StylesPage({
         <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,4,3,0.96)_0%,rgba(5,4,3,0.8)_60%,rgba(5,4,3,0.55)_100%)]" />
         <div className="relative mx-auto max-w-6xl px-5 pt-6 pb-8 sm:px-6 lg:px-8 lg:pt-10 lg:pb-12">
           <a
-            href={`/services/${category.slug}`}
-            onClick={openCategory(category.slug)}
+            href={current ? `/services/${servicePath}` : `/services/${category.slug}`}
+            onClick={openCategory(current ? servicePath : category.slug)}
             className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#E8C97E] hover:text-[#FFFFFF]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            {category.name}
+            {current ? service.title : category.name}
           </a>
-          {service.eyebrow ? (
+          {current ? (
+            <p className="mt-3 text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{service.title}</p>
+          ) : service.eyebrow ? (
             <p className="mt-3 text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{service.eyebrow}</p>
           ) : null}
           <h1 className="mt-2 font-display text-4xl font-medium uppercase tracking-[0.04em] leading-[1.05] text-[#FFFFFF] sm:text-5xl lg:text-[56px]">
-            {service.title}
+            {current ? audienceName(current) : service.title}
           </h1>
-          {service.description ? (
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">{service.description}</p>
+          {(info ? info.intro : service.description) ? (
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E5DDD0]">{info ? info.intro : service.description}</p>
           ) : null}
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <button
@@ -565,51 +615,88 @@ function StylesPage({
             </button>
             <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="text-sm" />
           </div>
-          {siblings.length > 1 ? (
+          {current ? (
+            <nav aria-label={service.title} className="mt-6 flex flex-wrap gap-2">
+              {AUDIENCES.map((item) => (
+                <a
+                  key={item}
+                  href={`/services/${servicePath}/${item}`}
+                  onClick={openCategory(`${servicePath}/${item}`)}
+                  aria-current={item === current ? 'page' : undefined}
+                  className={pill(item === current)}
+                >
+                  {audienceName(item)}
+                </a>
+              ))}
+            </nav>
+          ) : siblings.length > 1 ? (
             <nav aria-label={service.group} className="mt-6 flex flex-wrap gap-2">
-              {siblings.map((item) => {
-                const active = item.id === service.id;
-                return (
-                  <a
-                    key={item.id}
-                    href={`/services/${category.slug}/${item.id}`}
-                    onClick={openCategory(`${category.slug}/${item.id}`)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-10 items-center rounded-full border px-4 text-xs font-semibold transition-colors ${
-                      active
-                        ? 'border-[#E8C97E] bg-[#E8C97E] text-[#1A1206]'
-                        : 'border-[#D4AA56]/45 bg-[#050403]/60 text-[#D0C8BC] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
-                    }`}
-                  >
-                    {item.title}
-                  </a>
-                );
-              })}
+              {siblings.map((item) => (
+                <a
+                  key={item.id}
+                  href={`/services/${category.slug}/${item.id}`}
+                  onClick={openCategory(`${category.slug}/${item.id}`)}
+                  aria-current={item.id === service.id ? 'page' : undefined}
+                  className={pill(item.id === service.id)}
+                >
+                  {item.title}
+                </a>
+              ))}
             </nav>
           ) : null}
         </div>
       </section>
 
-      <section aria-label={tr('Styles')} className="bg-[#050403] py-8 lg:py-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{tr('Styles')}</p>
-          <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('What we can do for you')}</h2>
-          {styles.length > 0 ? (
-            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
-              {styles.map((style) => (
-                <StyleCard key={style.id} style={style} onBook={() => onBook(service)} />
-              ))}
+      {split && !current ? (
+        <section aria-label={service.title} className="bg-[#050403] py-8 lg:py-14">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('Men or women?')}</h2>
+            <p className="mt-1 text-sm text-[#D0C8BC]">{tr('Choose to see the styles and care we offer.')}</p>
+            <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
+              {AUDIENCES.map((item) => {
+                const { imageSrc, intro } = audienceInfo(service, item);
+                return (
+                  <PhotoTile
+                    key={item}
+                    title={audienceName(item)}
+                    eyebrow={intro}
+                    imageSrc={imageSrc}
+                    imageAlt={`${service.title}: ${audienceName(item)}`}
+                    isPortrait
+                    count={allStyles.filter((style) => style.audience === item).length}
+                    href={`/services/${servicePath}/${item}`}
+                    onClick={openCategory(`${servicePath}/${item}`)}
+                  />
+                );
+              })}
             </div>
-          ) : (
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D0C8BC]">
-              {tr('Photos of our styles are coming soon. Message us on WhatsApp to see examples.')}
-            </p>
-          )}
-          <div className="mx-auto mt-10 max-w-md">
-            <WhatsAppHelp />
+            <div className="mx-auto mt-10 max-w-md">
+              <WhatsAppHelp />
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section aria-label={tr('Styles')} className="bg-[#050403] py-8 lg:py-14">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{tr('Styles')}</p>
+            <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('What we can do for you')}</h2>
+            {styles.length > 0 ? (
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+                {styles.map((style) => (
+                  <StyleCard key={style.id} style={style} onBook={() => onBook(service)} />
+                ))}
+              </div>
+            ) : (
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#D0C8BC]">
+                {tr('Photos of our styles are coming soon. Message us on WhatsApp to see examples.')}
+              </p>
+            )}
+            <div className="mx-auto mt-10 max-w-md">
+              <WhatsAppHelp />
+            </div>
+          </div>
+        </section>
+      )}
     </>
   );
 }
