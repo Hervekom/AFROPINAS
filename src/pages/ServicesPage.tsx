@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Calendar, Check, Clock, MessageCircle } from 'lu
 import { useEffect, useState, type MouseEvent } from 'react';
 import { DETAILED_SERVICE_CATALOG, getServiceGroup, STYLE_ITEMS, type DetailedServiceItem, type StyleItem } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
+import { englishField } from '../data/siteContent';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { tr } from '../lib/i18n';
@@ -158,9 +159,11 @@ function buildCategories(): ServiceCategory[] {
   return names.map((name) => {
     const services = DETAILED_SERVICE_CATALOG.filter((item) => item.category === name);
     const cover = services.find((item) => item.imageSrc) ?? services[0];
+    // The address uses the English name, so a link works in both languages.
+    const englishName = englishField('services', services[0].id, 'category');
     return {
       name,
-      slug: categorySlug(name),
+      slug: categorySlug(typeof englishName === 'string' && englishName.trim() ? englishName : name),
       services,
       cardCount: services.length,
       imageSrc: cover.imageSrc,

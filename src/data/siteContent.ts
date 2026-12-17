@@ -204,6 +204,11 @@ export function frenchField(name: CollectionName, item: Record<string, unknown>,
   return builtIn !== undefined && sameValue(item[field], original) ? builtIn : item[field];
 }
 
+/** English value of a field of an entry, whatever the visitor's language. */
+export function englishField(name: CollectionName, id: string, field: string): unknown {
+  return englishLists.get(name)?.find((item) => item.id === id)?.[field];
+}
+
 /** Fills the lists shown by the website, in the visitor's language. */
 export function localizeContent(): void {
   const french = getLang() === 'fr';
