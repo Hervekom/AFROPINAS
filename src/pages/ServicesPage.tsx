@@ -178,23 +178,24 @@ function StyleCard({ style, onBook }: { style: StyleItem; onBook: () => void }) 
     <button
       type="button"
       onClick={onBook}
-      className="group relative block aspect-[3/4] w-full cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors hover:border-[#E8C97E]"
+      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors hover:border-[#E8C97E]"
     >
-      <img
-        src={style.imageSrc}
-        alt={style.imageAlt || style.name}
-        loading="lazy"
-        decoding="async"
-        referrerPolicy="no-referrer"
-        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-      <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0)_45%,rgba(5,4,3,0.94)_100%)]" />
-      <span className="absolute inset-x-0 bottom-0 p-3">
-        <span className="block font-display text-lg leading-tight text-[#FFFFFF] lg:text-xl">{style.name}</span>
+      <span className="relative block aspect-[4/5] w-full overflow-hidden bg-[#0A0806]">
+        <img
+          src={style.imageSrc}
+          alt={style.imageAlt || style.name}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </span>
+      <span className="block border-t border-[#D4AA56]/25 px-3 py-2.5">
+        <span className="block font-display text-base leading-tight text-[#FFFFFF] lg:text-lg">{style.name}</span>
         {style.description ? (
           <span className="mt-0.5 block text-[11px] leading-snug text-[#D0C8BC] line-clamp-2">{style.description}</span>
         ) : null}
-        <span className="mt-1.5 block text-xs font-semibold text-[#E8C97E]">
+        <span className="mt-1 block text-xs font-semibold text-[#E8C97E]">
           {tr('Book')} <span aria-hidden="true">→</span>
         </span>
       </span>
@@ -502,7 +503,7 @@ function CategoryPage({
               <section key={service.id} aria-label={service.title} className="mt-10 lg:mt-14">
                 <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{service.title}</p>
                 <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('What we can do for you')}</h2>
-                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4 xl:grid-cols-4">
+                <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-4 xl:grid-cols-6">
                   {styles.map((style) => (
                     <StyleCard key={style.id} style={style} onBook={() => onBook(service)} />
                   ))}
@@ -731,7 +732,7 @@ function StylesPage({
             <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{tr('Styles')}</p>
             <h2 className="mt-1 font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('What we can do for you')}</h2>
             {styles.length > 0 ? (
-              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+              <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 lg:gap-4 xl:grid-cols-6">
                 {styles.map((style) => (
                   <StyleCard key={style.id} style={style} onBook={() => onBook(service)} />
                 ))}
