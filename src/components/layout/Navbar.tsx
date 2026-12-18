@@ -28,7 +28,7 @@ const NAV_LINKS: Array<{
   { labelKey: 'nav.home', page: 'home', href: '/' },
   { labelKey: 'nav.about', page: 'about', href: '/about' },
   { labelKey: 'nav.services', page: 'services', href: '/services' },
-  { labelKey: 'nav.products', page: 'products', href: '/products' },
+  { labelKey: 'nav.products', page: 'products', href: '/shop' },
   { labelKey: 'nav.gallery', page: 'gallery', href: '/gallery' },
   { labelKey: 'nav.reviews', page: 'home', href: '/#reviews', sectionId: 'reviews' },
   { labelKey: 'nav.contact', page: 'contact', href: '/contact' },

@@ -949,6 +949,138 @@ export const BRAND_FR: Translations = {
       keyNotes: ['Du naturel au spectaculaire', 'Pinceaux', 'Crayons'],
       imageAlt: 'Faux cils, pinceaux et crayons de maquillage chez AFROPINAS',
     },
+    'wig-body-wave-22': {
+      "name": "Perruque lace front Body Wave 22\"",
+      "category": "Perruques",
+      "subtitle": "Full frontal lace 13x4 · densité 220 %",
+      "description": "Ondulation souple sur full frontal lace 13x4, 22 pouces de long, pour une ligne de cheveux naturelle. Disponible en 10 couleurs : NC (noir naturel), 99J, #350, 1BT4, 4/27, 4/30, 4/350, 1BT30, 1BT4T27 et 1BT4T30.",
+      "keyNotes": [
+        "22 pouces",
+        "10 couleurs",
+        "Ligne naturelle"
+      ],
+      "imageAlt": "Perruque lace front Body Wave 22\" chez AFROPINAS"
+    },
+    'wig-straight-18-30': {
+      "name": "Perruque lace front lisse 18\"–30\"",
+      "category": "Perruques",
+      "subtitle": "Full frontal lace 13x4 · densité 220 %",
+      "description": "Cheveux lisses et soyeux sur full frontal lace 13x4, en noir naturel (NC), de 18 à 30 pouces. La longueur 22 pouces existe aussi en 99J, #350, 1BT4, 1BT30, 1BT4T30, 1BT4T27, 4/27, 4/30 et 4/350.",
+      "keyNotes": [
+        "18\" à 30\"",
+        "Noir naturel",
+        "Ligne naturelle"
+      ],
+      "imageAlt": "Perruque lace front lisse 18\"–30\" chez AFROPINAS"
+    },
+    'wig-colored-straight': {
+      "name": "Perruques lisses colorées",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · blanc, orange, jaune, rose et arc-en-ciel",
+      "description": "Perruques lace front longues et lisses aux couleurs vives et aux looks bicolores. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Couleurs vives",
+        "Bicolore",
+        "Long et lisse"
+      ],
+      "imageAlt": "Perruques lisses colorées chez AFROPINAS"
+    },
+    'wig-curly-and-wavy': {
+      "name": "Perruques bouclées et ondulées",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · boucles serrées, afro et body wave",
+      "description": "Perruques bouclées, afro et tressées aux tons naturels, avec des modèles body wave blonds et colorés. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Boucles serrées",
+        "Afro",
+        "Body wave"
+      ],
+      "imageAlt": "Perruques bouclées et ondulées chez AFROPINAS"
+    },
+    'wig-colored-body-wave': {
+      "name": "Perruques body wave colorées",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · pastel, bleu, rose et rouge",
+      "description": "Perruques lace front longues body wave aux couleurs pastel et vives. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Pastels",
+        "Couleurs vives",
+        "Body wave"
+      ],
+      "imageAlt": "Perruques body wave colorées chez AFROPINAS"
+    },
+    'wig-long-wavy': {
+      "name": "Perruques longues ondulées",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · blond, brun et coloré",
+      "description": "Perruques lace front longues, ondulées ou bouclées, en blond, brun, cuivré et coloré. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Blond et brun",
+        "Cuivré",
+        "Longues ondulations"
+      ],
+      "imageAlt": "Perruques longues ondulées chez AFROPINAS"
+    },
+    'wig-water-wave': {
+      "name": "Perruques water wave",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · blond, cuivré, bleu et rouge",
+      "description": "Perruques lace front water wave et ondulations souples, du blond platine au cuivré, bleu ciel et rouge. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Water wave",
+        "Blond platine",
+        "Couleurs vives"
+      ],
+      "imageAlt": "Perruques water wave chez AFROPINAS"
+    },
+    'wig-bob-and-short': {
+      "name": "Perruques carré et courtes",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · carrés, boucles courtes et tressées",
+      "description": "Carrés lisses, perruques courtes bouclées et perruques tressées, en tons naturels et colorés. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Carrés",
+        "Boucles courtes",
+        "Tressées"
+      ],
+      "imageAlt": "Perruques carré et courtes chez AFROPINAS"
+    },
+    'wig-kinky-curly-and-bob': {
+      "name": "Perruques crépues bouclées et carrés colorés",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · boucles crépues et carrés vifs",
+      "description": "Perruques crépues bouclées pleines de volume en rose, brun, rouge et blond, avec des carrés colorés. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Boucles crépues",
+        "Carrés colorés",
+        "Volume"
+      ],
+      "imageAlt": "Perruques crépues bouclées et carrés colorés chez AFROPINAS"
+    },
+    'wig-colored-straight-and-black-wave': {
+      "name": "Perruques lisses vives et ondulées noires",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · rose, bleu, vert et noir naturel",
+      "description": "Perruques longues et lisses en rose, bleu, vert et violet, avec des modèles body wave noir naturel. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Couleurs vives",
+        "Noir naturel",
+        "Lisse et ondulé"
+      ],
+      "imageAlt": "Perruques lisses vives et ondulées noires chez AFROPINAS"
+    },
+    'wig-natural-and-red-straight': {
+      "name": "Perruques lisses naturelles, brunes et rouges",
+      "category": "Perruques",
+      "subtitle": "Catalogue lace front · noir, brun, cuivré et bordeaux",
+      "description": "Perruques lace front longues et lisses en noir naturel, brun, cuivré, rouge et bordeaux, certaines avec frange. Touchez la photo pour voir tous les modèles, puis donnez-nous la référence écrite sous la perruque choisie.",
+      "keyNotes": [
+        "Noir naturel",
+        "Brun et cuivré",
+        "Rouge et bordeaux"
+      ],
+      "imageAlt": "Perruques lisses naturelles, brunes et rouges chez AFROPINAS"
+    },
   },
   gallery: {
     'gallery-waves': {

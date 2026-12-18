@@ -96,7 +96,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/products"
+                  href="/shop"
                   onClick={(e) => handleNav(e, 'products')}
                   className="transition-colors hover:text-[#FFFFFF]"
                 >

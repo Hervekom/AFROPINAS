@@ -26,7 +26,7 @@ function getPageFromLocation(): AppPage {
   const path = window.location.pathname;
   if (path.startsWith('/about') || path.startsWith('/locations')) return 'about';
   if (path.startsWith('/services')) return 'services';
-  if (path.startsWith('/products')) return 'products';
+  if (path.startsWith('/shop') || path.startsWith('/products')) return 'products';
   if (path.startsWith('/gallery')) return 'gallery';
   if (path.startsWith('/contact')) return 'contact';
   return 'home';
@@ -36,7 +36,7 @@ const ROUTE_PATHS: Record<AppPage, string> = {
   home: '/',
   about: '/about',
   services: '/services',
-  products: '/products',
+  products: '/shop',
   gallery: '/gallery',
   contact: '/contact',
 };

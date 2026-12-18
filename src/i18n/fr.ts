@@ -3,6 +3,8 @@
 
 export const FR_UI: Record<string, string> = {
   Language: 'Langue',
+  'Enlarge picture': 'Agrandir la photo',
+  View: 'Voir',
   'Primary navigation': 'Navigation principale',
   'Mobile navigation': 'Navigation mobile',
   'Client account ({0})': 'Compte client ({0})',

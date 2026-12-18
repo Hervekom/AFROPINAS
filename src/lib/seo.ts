@@ -10,7 +10,7 @@ const PATHS: Record<Page, string> = {
   home: '/',
   about: '/about',
   services: '/services',
-  products: '/products',
+  products: '/shop',
   gallery: '/gallery',
   contact: '/contact',
 };

@@ -1198,6 +1198,193 @@ export const BEAUTY_PRODUCTS: ProductItem[] = [
     imageSrc: BRAND_IMAGES.makeup_lashes_tools,
     imageAlt: 'False lash sets, makeup brushes and pencils at AFROPINAS',
   },
+  {
+    "id": "wig-body-wave-22",
+    "name": "Body Wave Lace Front Wig 22\"",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "13x4 Full Frontal Lace · 220% Density",
+    "description": "Soft body wave on a 13x4 full frontal lace, 22 inches long, for a natural hairline. Available in 10 colors: NC (natural black), 99J, #350, 1BT4, 4/27, 4/30, 4/350, 1BT30, 1BT4T27 and 1BT4T30.",
+    "keyNotes": [
+      "22 inches",
+      "10 colors",
+      "Natural hairline"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/body-wave-22.webp",
+    "imageAlt": "Body Wave Lace Front Wig 22\" at AFROPINAS"
+  },
+  {
+    "id": "wig-straight-18-30",
+    "name": "Straight Lace Front Wig 18\"–30\"",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "13x4 Full Frontal Lace · 220% Density",
+    "description": "Silky straight hair on a 13x4 full frontal lace, in natural black (NC), from 18 to 30 inches. The 22-inch length also comes in 99J, #350, 1BT4, 1BT30, 1BT4T30, 1BT4T27, 4/27, 4/30 and 4/350.",
+    "keyNotes": [
+      "18\" to 30\"",
+      "Natural black",
+      "Natural hairline"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/straight-18-30.webp",
+    "imageAlt": "Straight Lace Front Wig 18\"–30\" at AFROPINAS"
+  },
+  {
+    "id": "wig-colored-straight",
+    "name": "Colored Straight Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · White, Orange, Yellow, Pink & Rainbow",
+    "description": "Long straight lace front wigs in bold colors and two-tone looks. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Bold colors",
+      "Two-tone",
+      "Long straight"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/colored-straight.webp",
+    "imageAlt": "Colored Straight Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-curly-and-wavy",
+    "name": "Curly & Wavy Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Deep Curls, Afro & Body Wave",
+    "description": "Deep curly, afro and braided wigs in natural shades, with blonde and colored body wave models. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Deep curls",
+      "Afro",
+      "Body wave"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/curly-and-wavy.webp",
+    "imageAlt": "Curly & Wavy Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-colored-body-wave",
+    "name": "Colored Body Wave Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Pastel, Blue, Pink & Red",
+    "description": "Long body wave lace front wigs in pastel and bright colors. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Pastels",
+      "Bright colors",
+      "Body wave"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/colored-body-wave.webp",
+    "imageAlt": "Colored Body Wave Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-long-wavy",
+    "name": "Long Wavy Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Blonde, Brown & Colored",
+    "description": "Long wavy and curly lace front wigs in blonde, brown, copper and colored shades. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Blonde & brown",
+      "Copper",
+      "Long waves"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/long-wavy.webp",
+    "imageAlt": "Long Wavy Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-water-wave",
+    "name": "Water Wave Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Blonde, Copper, Blue & Red",
+    "description": "Water wave and loose wave lace front wigs, from platinum blonde to copper, sky blue and red. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Water wave",
+      "Platinum blonde",
+      "Bright colors"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/water-wave.webp",
+    "imageAlt": "Water Wave Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-bob-and-short",
+    "name": "Bob & Short Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Bobs, Short Curls & Braided",
+    "description": "Straight bobs, short curly wigs and braided lace wigs, in natural and colored shades. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Bobs",
+      "Short curls",
+      "Braided"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/bob-and-short.webp",
+    "imageAlt": "Bob & Short Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-kinky-curly-and-bob",
+    "name": "Kinky Curly & Colored Bob Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Kinky Curls & Bright Bobs",
+    "description": "Voluminous kinky curly wigs in pink, brown, red and blonde, with colored bob wigs. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Kinky curls",
+      "Colored bobs",
+      "Volume"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/kinky-curly-and-bob.webp",
+    "imageAlt": "Kinky Curly & Colored Bob Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-colored-straight-and-black-wave",
+    "name": "Bright Straight & Black Wave Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Pink, Blue, Green & Natural Black",
+    "description": "Long straight wigs in pink, blue, green and purple, with natural black body wave models. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Bright colors",
+      "Natural black",
+      "Straight & wave"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/colored-straight-and-black-wave.webp",
+    "imageAlt": "Bright Straight & Black Wave Wigs at AFROPINAS"
+  },
+  {
+    "id": "wig-natural-and-red-straight",
+    "name": "Natural, Brown & Red Straight Wigs",
+    "category": "Wigs",
+    "price": "",
+    "subtitle": "Lace Front Catalogue · Black, Brown, Copper & Burgundy",
+    "description": "Long straight lace front wigs in natural black, brown, copper, red and burgundy, some with bangs. Tap the picture to see every model, then tell us the reference written under the wig you like.",
+    "keyNotes": [
+      "Natural black",
+      "Brown & copper",
+      "Red & burgundy"
+    ],
+    "branchAvailability": "",
+    "branchId": "pasig",
+    "imageSrc": "/shop/wigs/natural-and-red-straight.webp",
+    "imageAlt": "Natural, Brown & Red Straight Wigs at AFROPINAS"
+  },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [
