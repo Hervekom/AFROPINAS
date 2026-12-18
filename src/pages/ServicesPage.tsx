@@ -58,6 +58,8 @@ function FeatureServiceCard({
   const points = service.craftFocus.filter((point) => point.trim() && !isOptionLine(point));
   const options = getServiceOptions(service);
   const [option, setOption] = useState('');
+  // Pictures cut from the salon's charts are small and nearly square: show them whole.
+  const chartPicture = service.imageSrc.startsWith('/styles/');
   return (
     <article
       id={service.id}
@@ -65,15 +67,25 @@ function FeatureServiceCard({
         wide ? 'md:col-span-2 md:grid md:grid-cols-[1.15fr_1fr]' : 'flex flex-col'
       }`}
     >
-      <div className={`relative overflow-hidden ${wide ? 'aspect-[4/3] md:aspect-auto md:min-h-[360px]' : 'aspect-[16/10]'}`}>
+      <div className={`relative overflow-hidden ${wide ? 'aspect-[4/3] md:aspect-auto md:min-h-[360px]' : chartPicture ? 'aspect-[4/3]' : 'aspect-[16/10]'}`}>
+        {chartPicture ? (
+          <img
+            src={service.imageSrc}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl"
+          />
+        ) : null}
         <img
           src={service.imageSrc}
           alt={service.imageAlt || service.title}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
-          className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-            service.isPortrait ? 'object-top' : 'object-center'
+          className={`absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-105 ${
+            chartPicture ? 'object-contain' : `object-cover ${service.isPortrait ? 'object-top' : 'object-center'}`
           }`}
         />
         <span aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0)_40%,rgba(5,4,3,0.92)_100%)]" />
