@@ -1,5 +1,5 @@
-import { Check, MapPin, Plus, ShoppingBag } from 'lucide-react';
-import { useState } from 'react';
+import { Check, MapPin, Plus, ShoppingBag, X, ZoomIn } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
@@ -14,19 +14,47 @@ interface ProductsPageProps {
   onOpenCart: () => void;
 }
 
-function ProductMediaFrame({ src, alt, name }: { src: string; alt: string; name: string }) {
+function ProductMediaFrame({
+  src,
+  alt,
+  name,
+  onOpen,
+}: {
+  src: string;
+  alt: string;
+  name: string;
+  onOpen: () => void;
+}) {
   const [hasError, setHasError] = useState(false);
+  // Tall pictures (such as a wig catalogue) are shown from the top so the first models stay visible.
+  const [isPortrait, setIsPortrait] = useState(false);
 
   return (
     <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#120E0A]">
       {!hasError ? (
-        <img
-          src={src}
-          alt={alt}
-          referrerPolicy="no-referrer"
-          onError={() => setHasError(true)}
-          className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
-        />
+        <button
+          type="button"
+          onClick={onOpen}
+          aria-label={`${tr('Enlarge picture')}: ${name}`}
+          className="block h-full w-full cursor-zoom-in"
+        >
+          <img
+            src={src}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            onError={() => setHasError(true)}
+            onLoad={(event) =>
+              setIsPortrait(event.currentTarget.naturalHeight > event.currentTarget.naturalWidth * 1.15)
+            }
+            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-105 ${
+              isPortrait ? 'object-top' : 'object-center'
+            }`}
+          />
+          <span className="pointer-events-none absolute right-3 bottom-3 z-10 inline-flex items-center gap-1 rounded-[2px] border border-[#D4AA56]/50 bg-[#050403]/80 px-2 py-1 text-[10px] font-medium tracking-[0.12em] text-[#E8C97E] uppercase">
+            <ZoomIn className="h-3 w-3" aria-hidden="true" />
+            {tr('View')}
+          </span>
+        </button>
       ) : (
         <div className="flex h-full w-full items-center justify-center bg-[#120E0A] p-6 text-center">
           <span className="font-display text-xl text-[#E8C97E]">{name}</span>
@@ -40,6 +68,55 @@ function ProductMediaFrame({ src, alt, name }: { src: string; alt: string; name:
   );
 }
 
+/** Full-size view of a product picture, so a catalogue's references can be read. */
+function ProductLightbox({ product, onClose }: { product: ProductItem; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={product.name}
+      onClick={onClose}
+      className="fixed inset-0 z-[80] overflow-y-auto bg-[#050403]/95 px-3 py-14 sm:px-6"
+    >
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={tr('Close')}
+        className="fixed top-3 right-3 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#D4AA56]/60 bg-[#0A0806] text-[#E8C97E] hover:text-[#FFFFFF] cursor-pointer"
+      >
+        <X className="h-5 w-5" aria-hidden="true" />
+      </button>
+      <figure className="mx-auto max-w-4xl" onClick={(event) => event.stopPropagation()}>
+        <img
+          src={product.imageSrc}
+          alt={product.imageAlt}
+          referrerPolicy="no-referrer"
+          className="mx-auto h-auto w-full rounded-[2px] border border-[#D4AA56]/40"
+        />
+        <figcaption className="mt-4 text-center">
+          <span className="block font-display text-2xl text-[#FFFFFF]">{product.name}</span>
+          {product.subtitle ? (
+            <span className="mt-1 block text-xs text-[#E8C97E]">{product.subtitle}</span>
+          ) : null}
+        </figcaption>
+      </figure>
+    </div>
+  );
+}
+
 export function ProductsPage({
   onInquireProduct,
   onOpenBooking,
@@ -48,6 +125,7 @@ export function ProductsPage({
   const [selectedCategory, setSelectedCategory] = useState('All');
   const categories = ['All', ...new Set(BEAUTY_PRODUCTS.map((item) => item.category))];
   const [recentlyAddedId, setRecentlyAddedId] = useState<string | null>(null);
+  const [zoomedProduct, setZoomedProduct] = useState<ProductItem | null>(null);
   const { cartItems, cartCount, addToCart } = useClientStore();
 
   const visibleProducts =
@@ -92,7 +170,7 @@ export function ProductsPage({
         </div>
 
         {/* Category Filter Bar */}
-        <div className="luxury-veined-band border-y border-[#D4AA56]/30">
+        <div className="luxury-veined-band relative border-y border-[#D4AA56]/30">
           <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-4 sm:flex-row sm:px-6 lg:px-8">
             <div
               role="tablist"
@@ -159,6 +237,7 @@ export function ProductsPage({
                       src={product.imageSrc}
                       alt={product.imageAlt}
                       name={product.name}
+                      onOpen={() => setZoomedProduct(product)}
                     />
 
                     <div className="p-6">
@@ -236,6 +315,10 @@ export function ProductsPage({
           </div>
         </div>
       </section>
+
+      {zoomedProduct ? (
+        <ProductLightbox product={zoomedProduct} onClose={() => setZoomedProduct(null)} />
+      ) : null}
 
       {/* Conversion Banner */}
       <ConversionBannerSection onOpenBooking={onOpenBooking} />

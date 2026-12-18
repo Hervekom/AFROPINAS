@@ -50,10 +50,10 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
     'AFROPINAS unit l’héritage capillaire africain et l’art des salons philippins modernes dans huit disciplines. Chaque rendez-vous s’adapte à votre texture, à votre style et à votre rythme, dans nos studios de Pasig et Taguig.',
 
   'products.eyebrow': 'La collection beauté AFROPINAS',
-  'products.title': 'Nos produits',
-  'products.subtitle': 'Soins cheveux, barbe et peau de salon',
+  'products.title': 'Shop',
+  'products.subtitle': 'Perruques, soins cheveux, barbe et peau',
   'products.text':
-    'Prolongez le rituel AFROPINAS chez vous avec nos élixirs capillaires, soins pour tresses et contours, essentiels pour la barbe et soins botaniques pour la peau, à retirer dans nos studios de Pasig et Taguig.',
+    'Des perruques lace front de toutes longueurs, textures et couleurs, avec nos élixirs capillaires, soins pour tresses et contours, essentiels pour la barbe et soins botaniques pour la peau, à retirer dans nos studios de Pasig et Taguig.',
 
   'gallery.eyebrow': 'Le lookbook AFROPINAS',
   'gallery.title': 'Notre galerie',
@@ -82,7 +82,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'nav.home': 'Accueil',
   'nav.about': 'À propos',
   'nav.services': 'Services',
-  'nav.products': 'Produits',
+  'nav.products': 'Shop',
   'nav.gallery': 'Galerie',
   'nav.reviews': 'Avis',
   'nav.contact': 'Contact',
@@ -123,7 +123,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'seo.services.title': 'Tresses, dégradés, ongles et spa à Pasig et Taguig | AFROPINAS',
   'seo.services.description':
     'Tresses sans nœuds, nattes collées, locks, dégradés, coloration, ongles, maquillage, massage, soins du visage et photo en studio. Réservez en ligne ou sur WhatsApp.',
-  'seo.products.title': 'Soins cheveux, barbe et peau | AFROPINAS Pasig et Taguig',
+  'seo.products.title': 'Shop perruques et produits beauté | AFROPINAS Pasig et Taguig',
   'seo.products.description':
     'Élixirs capillaires de salon, soins pour tresses et contours, kits barbe et soins du corps, à retirer dans nos studios de Pasig et Taguig.',
   'seo.gallery.title': 'Galerie : tresses, dégradés, ongles et glamour | AFROPINAS',
