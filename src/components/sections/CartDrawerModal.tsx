@@ -429,7 +429,7 @@ export function CartDrawerModal({
                       <p className="text-xs font-semibold tracking-[0.08em] uppercase">
                         {branch.city}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] opacity-80">{branch.name}</p>
+                      <p className="mt-0.5 text-[11px] leading-snug opacity-80">{branch.address}</p>
                     </button>
                   );
                 })}
