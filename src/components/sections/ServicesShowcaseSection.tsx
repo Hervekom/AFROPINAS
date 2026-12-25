@@ -1,34 +1,44 @@
-import { X } from 'lucide-react';
-import { useState } from 'react';
-import { DETAILED_SERVICE_CATALOG, getServiceGroup, getServiceTitle, SERVICE_SHOWCASE_CARDS } from '../../data/brand';
+import type { MouseEvent } from 'react';
+import { DETAILED_SERVICE_CATALOG, getServiceGroup, SERVICE_SHOWCASE_CARDS } from '../../data/brand';
 import { t } from '../../data/siteTexts';
 import { tr } from '../../lib/i18n';
+import { navigateTo } from '../../lib/shopRouter';
+import { servicePagePath } from '../../pages/ServicesPage';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { SectionHeading } from '../brand/SectionHeading';
 import { SiteIcon } from '../brand/SiteIcon';
 
 interface ServicesShowcaseSectionProps {
-  onSelectServiceForBooking: (serviceTitle: string) => void;
   onViewAllServices?: () => void;
 }
 
-export function ServicesShowcaseSection({
-  onSelectServiceForBooking,
-  onViewAllServices,
-}: ServicesShowcaseSectionProps) {
-  const [openTileId, setOpenTileId] = useState<string | null>(null);
+/** Opens the page inside the site, as the menu does. A new tab still works. */
+function openPage(event: MouseEvent<HTMLAnchorElement>, href: string) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+  event.preventDefault();
+  const [path, sectionId] = href.split('#');
+  navigateTo(path);
+  if (!sectionId) return;
+  // The services page shows after this click: then go down to the service's heading.
+  window.setTimeout(() => document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' }), 80);
+}
 
+export function ServicesShowcaseSection({ onViewAllServices }: ServicesShowcaseSectionProps) {
   // A group of services, such as Hairstyles, gets one tile: the first one,
-  // titled with the group name. Its other tiles are left out.
+  // titled with the group name. Its other tiles are left out. Each tile opens
+  // the page of its service; a group's tile opens its first service, whose
+  // page links to the others.
   const seenGroups = new Set<string>();
   const tiles = SERVICE_SHOWCASE_CARDS.flatMap((card) => {
     const service = DETAILED_SERVICE_CATALOG.find((item) => item.id === card.serviceId);
     const choices = service ? getServiceGroup(service) : [];
-    if (choices.length < 2) return [{ card, title: `${card.shortTitleTop} ${card.shortTitleBottom}`, choices: [] }];
+    if (choices.length < 2) {
+      return [{ card, title: `${card.shortTitleTop} ${card.shortTitleBottom}`, href: servicePagePath(card.serviceId) }];
+    }
     const group = choices[0].group?.trim() ?? '';
     if (seenGroups.has(group)) return [];
     seenGroups.add(group);
-    return [{ card, title: group, choices }];
+    return [{ card, title: group, href: servicePagePath(choices[0].id) }];
   });
 
   // Six or five tiles fit one row on a computer; more go four to a row.
@@ -50,17 +60,12 @@ export function ServicesShowcaseSection({
 
         {/* Photo tiles: the picture fills the card, the title sits on a dark fade. */}
         <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-10 sm:gap-3.5">
-          {tiles.map(({ card, title, choices }) => (
-            <div key={card.id} className={`relative basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-0.875rem)/2)] lg:basis-[calc((100%-1.75rem)/3)] ${xlBasis}`}>
-            <button
-              type="button"
-              aria-expanded={choices.length > 0 ? openTileId === card.id : undefined}
-              onClick={() =>
-                choices.length > 0
-                  ? setOpenTileId(card.id)
-                  : onSelectServiceForBooking(getServiceTitle(card.serviceId))
-              }
-              className="group relative aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] block w-full"
+          {tiles.map(({ card, title, href }) => (
+            <a
+              key={card.id}
+              href={href}
+              onClick={(event) => openPage(event, href)}
+              className={`group relative block aspect-[3/4] cursor-pointer overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors duration-200 hover:border-[#E8C97E] basis-[calc((100%-0.75rem)/2)] sm:basis-[calc((100%-0.875rem)/2)] lg:basis-[calc((100%-1.75rem)/3)] ${xlBasis}`}
             >
               <img
                 loading="lazy"
@@ -76,45 +81,16 @@ export function ServicesShowcaseSection({
                 aria-hidden="true"
                 className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,4,3,0)_40%,rgba(5,4,3,0.94)_100%)]"
               />
-              <span className={`absolute inset-x-0 bottom-0 p-3 sm:p-4 ${openTileId === card.id ? 'invisible' : ''}`}>
+              <span className="absolute inset-x-0 bottom-0 p-3 sm:p-4">
                 <SiteIcon iconKey={card.iconKey} className="mb-2 h-5 w-5 text-[#D4AA56] stroke-[1.4]" />
                 <span className="block font-display text-xl uppercase leading-tight text-[#FFFFFF] sm:text-2xl">
                   {title}
                 </span>
                 <span className="mt-1.5 block text-xs font-semibold text-[#E8C97E]">
-                  {t('mobileBar.book')} <span aria-hidden="true">→</span>
+                  {tr('Discover')} <span aria-hidden="true">→</span>
                 </span>
               </span>
-            </button>
-            {choices.length > 0 && openTileId === card.id ? (
-              <div className="absolute inset-0 z-10 flex flex-col justify-end gap-2 rounded-[8px] border border-[#E8C97E] bg-[linear-gradient(180deg,rgba(5,4,3,0.55)_0%,rgba(5,4,3,0.92)_45%,rgba(5,4,3,0.98)_100%)] p-3 sm:p-4">
-                <button
-                  type="button"
-                  onClick={() => setOpenTileId(null)}
-                  aria-label={tr('Close')}
-                  className="absolute top-2 right-2 inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#D0C8BC] hover:text-[#FFFFFF]"
-                >
-                  <X className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <p className="font-display text-xl uppercase leading-tight text-[#FFFFFF] sm:text-2xl">{title}</p>
-                <p className="-mt-1 mb-0.5 text-[11px] text-[#D0C8BC]">{tr('Choose your hair type')}</p>
-                {choices.map((choice) => (
-                  <button
-                    key={choice.id}
-                    type="button"
-                    onClick={() => {
-                      setOpenTileId(null);
-                      onSelectServiceForBooking(choice.title);
-                    }}
-                    className="flex min-h-11 cursor-pointer items-center justify-between gap-2 rounded-[6px] border border-[#D4AA56]/70 bg-[#050403]/60 px-3 text-left text-xs font-semibold text-[#F5DFAC] transition-colors hover:border-[#E8C97E] hover:bg-[#E8C97E] hover:text-[#1A1206]"
-                  >
-                    {choice.variantLabel || choice.title}
-                    <span aria-hidden="true">→</span>
-                  </button>
-                ))}
-              </div>
-            ) : null}
-            </div>
+            </a>
           ))}
         </div>
 

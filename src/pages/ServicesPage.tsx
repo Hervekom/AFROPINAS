@@ -174,6 +174,23 @@ function buildCategories(): ServiceCategory[] {
   });
 }
 
+/**
+ * Where a service is shown on the services page. A service of a group, such
+ * as African Hairstyles, has its own page: "/services/hair-and-barber/african-hairstyles".
+ * Another service is a card on its category page, so the address leads to
+ * its heading there: "/services/beauty-and-nails#section-nails".
+ * "/services" when the service is not in the catalog.
+ */
+export function servicePagePath(serviceId: string): string {
+  const service = DETAILED_SERVICE_CATALOG.find((item) => item.id === serviceId);
+  if (!service) return '/services';
+  const category = buildCategories().find((item) => item.services.includes(service));
+  if (!category) return '/services';
+  if (getServiceGroup(service).length > 1) return `/services/${category.slug}/${service.id}`;
+  const section = service.section?.trim();
+  return section ? `/services/${category.slug}#section-${slugify(section)}` : `/services/${category.slug}`;
+}
+
 /** One style with its photo. A click opens the booking form on its service. */
 function StyleCard({ style, onBook }: { style: StyleItem; onBook: () => void }) {
   return (

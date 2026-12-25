@@ -11,6 +11,7 @@ export const FR_UI: Record<string, string> = {
   'No product matches this search.': 'Aucun produit ne correspond à cette recherche.',
   'Enlarge picture': 'Agrandir la photo',
   View: 'Voir',
+  Discover: 'Découvrir',
   'Primary navigation': 'Navigation principale',
   'Mobile navigation': 'Navigation mobile',
   'Client account ({0})': 'Compte client ({0})',
