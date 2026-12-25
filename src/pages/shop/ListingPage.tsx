@@ -185,7 +185,8 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
       <Breadcrumbs items={crumbs} />
       <div ref={top} className="mt-3 flex scroll-mt-24 flex-wrap items-baseline gap-x-4 gap-y-1">
         <h1 className="font-display text-3xl font-medium sm:text-4xl">{title}</h1>
-        <p role="status" className="text-xs text-[#D0C8BC] tabular-nums">
+        {/* Not displayed: tells screen readers that a filter was applied. */}
+        <p role="status" className="sr-only">
           {found.length.toLocaleString('en-PH')} {found.length === 1 ? tr('product') : tr('products')}
         </p>
       </div>
@@ -261,7 +262,7 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
               }}
               className="btn-gold-metallic min-h-11 w-full cursor-pointer rounded-[4px] text-xs font-semibold lg:hidden"
             >
-              {tr('See the {0} results', found.length)}
+              {tr('See the results')}
             </button>
           </div>
         </aside>
