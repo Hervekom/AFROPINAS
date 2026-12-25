@@ -51,9 +51,9 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
 
   'products.eyebrow': 'La collection beauté AFROPINAS',
   'products.title': 'Shop',
-  'products.subtitle': 'Perruques et soins cheveux',
+  'products.subtitle': 'Perruques, cheveux, maquillage et visage',
   'products.text':
-    'Des perruques lace front de toutes longueurs, textures et couleurs, avec des shampoings, soins, colorations, produits coiffants et accessoires, à retirer dans nos studios de Pasig et Taguig.',
+    'Des perruques lace front de toutes longueurs, textures et couleurs, avec des soins cheveux, du maquillage et des soins du visage de marques connues, à retirer dans nos studios de Pasig et Taguig.',
 
   'gallery.eyebrow': 'Le lookbook AFROPINAS',
   'gallery.title': 'Notre galerie',
@@ -123,9 +123,9 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'seo.services.title': 'Tresses, dégradés, ongles et spa à Pasig et Taguig | AFROPINAS',
   'seo.services.description':
     'Tresses sans nœuds, nattes collées, locks, dégradés, coloration, ongles, maquillage, massage, soins du visage et photo en studio. Réservez en ligne ou sur WhatsApp.',
-  'seo.products.title': 'Shop perruques et soins cheveux | AFROPINAS Pasig et Taguig',
+  'seo.products.title': 'Shop perruques, cheveux et maquillage | AFROPINAS Pasig, Taguig',
   'seo.products.description':
-    'Perruques lace front, shampoings, soins, colorations, produits coiffants, brosses et accessoires, à retirer dans nos studios de Pasig et Taguig.',
+    'Perruques lace front, shampoings, soins, colorations, maquillage et soins du visage, à retirer dans nos studios de Pasig et Taguig.',
   'seo.gallery.title': 'Galerie : tresses, dégradés, ongles et glamour | AFROPINAS',
   'seo.gallery.description':
     'De vrais looks AFROPINAS : tresses, dégradés, nail art, maquillage et soins spa dans nos studios de Pasig et Taguig.',

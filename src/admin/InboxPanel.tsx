@@ -65,8 +65,12 @@ function fromReservation(row: ReservationRow): Entry {
     phone: row.phone,
     branchId: row.branch_id,
     heading: atHome ? L('Rendez-vous à domicile') : L(TYPE_LABELS[row.type]),
-    body: row.summary,
+    body: row.type === 'bag' && row.items?.length ? row.summary.split(' · ')[0] : row.summary,
     details: [
+      // The summary of a large bag is cut: the complete list is here.
+      ...(row.type === 'bag' && Array.isArray(row.items)
+        ? row.items.map((item) => `${item.quantity} × ${item.name}${item.price ? ` · ${item.price}` : ''}`)
+        : []),
       day ? L('Date souhaitée : {0}', `${day}${row.time_window ? `, ${row.time_window}` : ''}`) : '',
       atHome ? L('Adresse : {0}', address.trim()) : '',
       note ? L('Note : {0}', note) : '',

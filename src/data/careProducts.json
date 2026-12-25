@@ -273,27 +273,6 @@
   }
  },
  {
-  "id": "w-bp-50000073",
-  "name": "Naturals WS Aloe Vera Shampoo 490mL",
-  "category": "Hair Care",
-  "price": "₱269",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490mL"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000073.webp",
-  "imageAlt": "Naturals WS Aloe Vera Shampoo 490mL",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50003381",
   "name": "Luxe Organix Keratin 10in1 Hair Elixir Leave-in Treatment 100ml",
   "category": "Hair Care",
@@ -312,27 +291,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-10094887",
-  "name": "Naturals WS Naturals Argan Oil Hair Oil 100ml",
-  "category": "Hair Care",
-  "price": "₱225",
-  "subtitle": "Oils & Serums",
-  "description": "A leave-in product for the lengths. A few drops or a small amount is enough.",
-  "keyNotes": [
-   "Naturals WS",
-   "100ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10094887.webp",
-  "imageAlt": "Naturals WS Naturals Argan Oil Hair Oil 100ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Huiles et sérums",
-   "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
   }
  },
  {
@@ -420,48 +378,6 @@
   }
  },
  {
-  "id": "w-bp-50044661",
-  "name": "Naturals WS WATSONS Naturals Rosemary Shampoo 490Ml",
-  "category": "Hair Care",
-  "price": "₱269",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490Ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50044661.webp",
-  "imageAlt": "Naturals WS WATSONS Naturals Rosemary Shampoo 490Ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-10094884",
-  "name": "Naturals WS Naturals Argan Oil Hair Shampoo 490ml",
-  "category": "Hair Care",
-  "price": "₱269",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10094884.webp",
-  "imageAlt": "Naturals WS Naturals Argan Oil Hair Shampoo 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50036502",
   "name": "Luxe Organix Bye Brass Purple Shampoo 270ml",
   "category": "Hair Care",
@@ -480,69 +396,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin violet",
    "description": "Un soin aux pigments violets pour cheveux blonds, décolorés ou méchés."
-  }
- },
- {
-  "id": "w-bp-50000266",
-  "name": "Watsons Nourish and Repair Jojoba and Shea Butter Conditioner 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000266.webp",
-  "imageAlt": "Watsons Nourish and Repair Jojoba and Shea Butter Conditioner 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
-  "id": "w-bp-10095006",
-  "name": "Watsons Argan Oil Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10095006.webp",
-  "imageAlt": "Watsons Argan Oil Treatment Shampoo 400ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50000074",
-  "name": "Naturals WS Aloe Vera Conditioner 490ml",
-  "category": "Hair Care",
-  "price": "₱279",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000074.webp",
-  "imageAlt": "Naturals WS Aloe Vera Conditioner 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -585,27 +438,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin violet",
    "description": "Un soin aux pigments violets pour cheveux blonds, décolorés ou méchés."
-  }
- },
- {
-  "id": "w-bp-50020605",
-  "name": "Naturals WS Coffee Shampoo 490ml",
-  "category": "Hair Care",
-  "price": "₱269",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50020605.webp",
-  "imageAlt": "Naturals WS Coffee Shampoo 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -693,27 +525,6 @@
   }
  },
  {
-  "id": "w-bp-10090291",
-  "name": "Watsons Revitalizing Milk Protein Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱183",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10090291.webp",
-  "imageAlt": "Watsons Revitalizing Milk Protein Treatment Shampoo 400ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50018334",
   "name": "Luxe Organix Keratin Aloe Vera Treatment 250ml",
   "category": "Hair Care",
@@ -732,27 +543,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50000267",
-  "name": "Watsons Scented Nourishing Lily and Jasmine Conditioner 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000267.webp",
-  "imageAlt": "Watsons Scented Nourishing Lily and Jasmine Conditioner 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -900,27 +690,6 @@
    "category": "Soins cheveux",
    "subtitle": "Coloration",
    "description": "Une coloration à faire chez soi, dans la teinte indiquée sur l’emballage. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-10091681",
-  "name": "Naturals WS Olive Conditioner 490ml",
-  "category": "Hair Care",
-  "price": "₱279",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10091681.webp",
-  "imageAlt": "Naturals WS Olive Conditioner 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -1216,27 +985,6 @@
   }
  },
  {
-  "id": "w-bp-50038907",
-  "name": "Naturals WS Aloe Vera Shampoo Refill 450ml",
-  "category": "Hair Care",
-  "price": "₱146.30",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "450ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50038907.webp",
-  "imageAlt": "Naturals WS Aloe Vera Shampoo Refill 450ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50020844",
   "name": "CREAM SILK Pro Salon Pro Straight Lock Conditioner + Treatment 170ml",
   "category": "Hair Care",
@@ -1318,27 +1066,6 @@
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
    "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50045601",
-  "name": "Naturals WS WATSONS Naturals Prestige Rose Conditioner 490Ml",
-  "category": "Hair Care",
-  "price": "₱182",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490Ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/bottle.svg",
-  "imageAlt": "Naturals WS WATSONS Naturals Prestige Rose Conditioner 490Ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -1800,26 +1527,6 @@
   }
  },
  {
-  "id": "w-bp-10098341",
-  "name": "Watsons Hair Dryer Ionic 2200W",
-  "category": "Hair Care",
-  "price": "₱899",
-  "subtitle": "Hair Tools",
-  "description": "A hair tool. Read the instructions before use.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/clip.svg",
-  "imageAlt": "Watsons Hair Dryer Ionic 2200W",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Appareils et outils",
-   "description": "Un outil pour les cheveux. Lisez la notice avant usage."
-  }
- },
- {
   "id": "w-bp-10092929",
   "name": "DOVE Biotin Hairfall Rescue Shampoo 340mL",
   "category": "Hair Care",
@@ -1966,27 +1673,6 @@
   }
  },
  {
-  "id": "w-bp-50030923",
-  "name": "Naturals WS Argan Shampoo Refill 450ML",
-  "category": "Hair Care",
-  "price": "₱199",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "450ML"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/bottle.svg",
-  "imageAlt": "Naturals WS Argan Shampoo Refill 450ML",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50036387",
   "name": "Luxe Organix Aqua Boost Hair Treatment Aqua Boost Light Hyrdated 180ml",
   "category": "Hair Care",
@@ -2068,27 +1754,6 @@
    "category": "Soins cheveux",
    "subtitle": "Coiffage",
    "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
-  "id": "w-bp-50007779",
-  "name": "Watsons Smooth And Sleek Shampoo Ylang Ylang & Coconut 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/bottle.svg",
-  "imageAlt": "Watsons Smooth And Sleek Shampoo Ylang Ylang & Coconut 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -2344,27 +2009,6 @@
   }
  },
  {
-  "id": "w-bp-50053477",
-  "name": "Hair System WS WATSONS Hair System Scalptech Dermo Soothing Shampoo for Sensitive Scalp 500ml",
-  "category": "Hair Care",
-  "price": "₱199",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Hair System WS",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/bottle.svg",
-  "imageAlt": "Hair System WS WATSONS Hair System Scalptech Dermo Soothing Shampoo for Sensitive Scalp 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50053267",
   "name": "MONDAY Shampoo Volume 354ml",
   "category": "Hair Care",
@@ -2596,27 +2240,6 @@
   }
  },
  {
-  "id": "w-bp-50038906",
-  "name": "Naturals WS Aloe Vera Conditioner Refill 450ml",
-  "category": "Hair Care",
-  "price": "₱146.30",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "450ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50038906.webp",
-  "imageAlt": "Naturals WS Aloe Vera Conditioner Refill 450ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
   "id": "w-bp-50013418",
   "name": "Keratin Plus Intense Brazilian Hair Treatment Gold 200g",
   "category": "Hair Care",
@@ -2721,27 +2344,6 @@
   }
  },
  {
-  "id": "w-bp-10089666",
-  "name": "Watsons Moisture and Revive Nourishing Shampoo 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10089666.webp",
-  "imageAlt": "Watsons Moisture and Revive Nourishing Shampoo 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50020843",
   "name": "CREAM SILK Pro Salon Pro Repair Lock Conditioner + Treatment 170ml",
   "category": "Hair Care",
@@ -2839,48 +2441,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50004851.webp",
   "imageAlt": "Selsun Blue PRO 2-in-1 6ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-10094885",
-  "name": "Naturals WS Argan Oil Hair Conditioner 490ml",
-  "category": "Hair Care",
-  "price": "₱284",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10094885.webp",
-  "imageAlt": "Naturals WS Argan Oil Hair Conditioner 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
-  "id": "w-bp-10079905",
-  "name": "Watsons Yoghurt Extract Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱183",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079905.webp",
-  "imageAlt": "Watsons Yoghurt Extract Treatment Shampoo 400ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
@@ -3223,27 +2783,6 @@
   }
  },
  {
-  "id": "w-bp-50045602",
-  "name": "Naturals WS WATSONS Naturals Prestige Rose Shampoo 490Ml",
-  "category": "Hair Care",
-  "price": "₱168",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490Ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50045602.webp",
-  "imageAlt": "Naturals WS WATSONS Naturals Prestige Rose Shampoo 490Ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50040171",
   "name": "Selsun Blue Pro Extra Moisturizing 120Ml",
   "category": "Hair Care",
@@ -3325,27 +2864,6 @@
    "category": "Soins cheveux",
    "subtitle": "Shampoing colorant",
    "description": "Un shampoing qui colore pendant le lavage, dans la teinte indiquée. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-10095007",
-  "name": "Watsons Anti-Frizz Treatment Wax Argan Oil 500ml",
-  "category": "Hair Care",
-  "price": "₱265",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10095007.webp",
-  "imageAlt": "Watsons Anti-Frizz Treatment Wax Argan Oil 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
   }
  },
  {
@@ -3996,27 +3514,6 @@
   }
  },
  {
-  "id": "w-bp-50000078",
-  "name": "Naturals WS Olive Hair Oil 100ml",
-  "category": "Hair Care",
-  "price": "₱140",
-  "subtitle": "Oils & Serums",
-  "description": "A leave-in product for the lengths. A few drops or a small amount is enough.",
-  "keyNotes": [
-   "Naturals WS",
-   "100ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000078.webp",
-  "imageAlt": "Naturals WS Olive Hair Oil 100ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Huiles et sérums",
-   "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
-  }
- },
- {
   "id": "w-bp-50062071",
   "name": "CREAM SILK Pro Salon Pro Straight Lock Salon Renewal Mask 250ml",
   "category": "Hair Care",
@@ -4115,27 +3612,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50025971.webp",
   "imageAlt": "DOVE Ceramide Intense Repair 1 Minute Conditioner 12mL 6S",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
-  "id": "w-bp-50037145",
-  "name": "Naturals WS Lavender Conditioner 490ML",
-  "category": "Hair Care",
-  "price": "₱195.30",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ML"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50037145.webp",
-  "imageAlt": "Naturals WS Lavender Conditioner 490ML",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Après-shampoing",
@@ -4430,27 +3906,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50018038.webp",
   "imageAlt": "Hairfix Keratin Protein Conditioner 100ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
-  "id": "w-bp-50000060",
-  "name": "Watsons Anti-Frizz Treatment Conditioner Argan Oil 200ml",
-  "category": "Hair Care",
-  "price": "₱143",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Watsons",
-   "200ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000060.webp",
-  "imageAlt": "Watsons Anti-Frizz Treatment Conditioner Argan Oil 200ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Après-shampoing",
@@ -5103,27 +4558,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50053478",
-  "name": "Hair System WS WATSONS Hair System Scalptech Dermo Clarifying Shampoo for Oily Prone Scalp 500ml",
-  "category": "Hair Care",
-  "price": "₱199",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Hair System WS",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50053478.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Scalptech Dermo Clarifying Shampoo for Oily Prone Scalp 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -6396,27 +5830,6 @@
   }
  },
  {
-  "id": "w-bp-50051207",
-  "name": "NATURALS WS Tea Tree Hair & Scalp Tonic 120ml",
-  "category": "Hair Care",
-  "price": "₱156.80",
-  "subtitle": "Scalp Care",
-  "description": "A product for the scalp. Follow the directions on the pack.",
-  "keyNotes": [
-   "Naturals WS",
-   "120ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50051207.webp",
-  "imageAlt": "NATURALS WS Tea Tree Hair & Scalp Tonic 120ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin du cuir chevelu",
-   "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
   "id": "w-bp-50050539",
   "name": "HELLO BUBBLE Sahara Rose Pink 100g",
   "category": "Hair Care",
@@ -6501,27 +5914,6 @@
   }
  },
  {
-  "id": "w-bp-50045603",
-  "name": "Naturals WS WATSONS Naturals Prestige Rose Hair Oil 100Ml",
-  "category": "Hair Care",
-  "price": "₱147",
-  "subtitle": "Oils & Serums",
-  "description": "A leave-in product for the lengths. A few drops or a small amount is enough.",
-  "keyNotes": [
-   "Naturals WS",
-   "100Ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50045603.webp",
-  "imageAlt": "Naturals WS WATSONS Naturals Prestige Rose Hair Oil 100Ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Huiles et sérums",
-   "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
-  }
- },
- {
   "id": "w-bp-50033683",
   "name": "Palmolive Naturals Ultra Smooth Shampoo 600mL Doy",
   "category": "Hair Care",
@@ -6603,27 +5995,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50037144",
-  "name": "Naturals WS Lavender Hair Oil 100ML",
-  "category": "Hair Care",
-  "price": "₱157.50",
-  "subtitle": "Oils & Serums",
-  "description": "A leave-in product for the lengths. A few drops or a small amount is enough.",
-  "keyNotes": [
-   "Naturals WS",
-   "100ML"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50037144.webp",
-  "imageAlt": "Naturals WS Lavender Hair Oil 100ML",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Huiles et sérums",
-   "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
   }
  },
  {
@@ -7189,27 +6560,6 @@
   }
  },
  {
-  "id": "w-bp-10079903",
-  "name": "Watsons Avocado Extract Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079903.webp",
-  "imageAlt": "Watsons Avocado Extract Treatment Shampoo 400ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-10054790",
   "name": "LOREAL Paris Excellence Creme Triple Care Hair Color 5.15 Frosted Light Brown 172ml",
   "category": "Hair Care",
@@ -7248,27 +6598,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin du cuir chevelu",
    "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
-  "id": "w-bp-50061269",
-  "name": "Naturals WS WATSONS NATURALS Peppermint Thickening Shampoo 490ml",
-  "category": "Hair Care",
-  "price": "₱195.30",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50061269.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Peppermint Thickening Shampoo 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -8109,26 +7438,6 @@
   }
  },
  {
-  "id": "w-bp-50031610",
-  "name": "Watsons Detangle Hairbrush",
-  "category": "Hair Care",
-  "price": "₱111",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50031610.webp",
-  "imageAlt": "Watsons Detangle Hairbrush",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
   "id": "w-bp-50005239",
   "name": "Pregroe 4-in-1 Thickening Conditioner 120ml",
   "category": "Hair Care",
@@ -8310,26 +7619,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50020105.webp",
   "imageAlt": "Ashley Shine Hair Color Light Blonde 8/0",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coloration",
-   "description": "Une coloration à faire chez soi, dans la teinte indiquée sur l’emballage. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-50020068",
-  "name": "Watsons Hair Coloring Mix Set Wow Me Out",
-  "category": "Hair Care",
-  "price": "₱99",
-  "subtitle": "Hair Color",
-  "description": "A home hair color in the shade named on the pack. Do a patch test 48 hours before use.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50020068.webp",
-  "imageAlt": "Watsons Hair Coloring Mix Set Wow Me Out",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Coloration",
@@ -8932,48 +8221,6 @@
   }
  },
  {
-  "id": "w-bp-10090288",
-  "name": "Watsons Milk Protein Treatment Wax 500ml",
-  "category": "Hair Care",
-  "price": "₱212",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10090288.webp",
-  "imageAlt": "Watsons Milk Protein Treatment Wax 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
-  "id": "w-bp-10079910",
-  "name": "Watsons Smoothing Treatment Wax Yoghurt 500ml",
-  "category": "Hair Care",
-  "price": "₱212",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079910.webp",
-  "imageAlt": "Watsons Smoothing Treatment Wax Yoghurt 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
   "id": "w-bp-10048060",
   "name": "Kolours Hair Color Burgundy",
   "category": "Hair Care",
@@ -9036,27 +8283,6 @@
   }
  },
  {
-  "id": "w-bp-50062041",
-  "name": "WATSONS Treatment Wax Beer 500ml Bundle",
-  "category": "Hair Care",
-  "price": "₱265",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062041.webp",
-  "imageAlt": "WATSONS Treatment Wax Beer 500ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50057315",
   "name": "WET BRUSH Frost Paddle Detangler Pink",
   "category": "Hair Care",
@@ -9074,27 +8300,6 @@
    "category": "Soins cheveux",
    "subtitle": "Brosses et peignes",
    "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
-  "id": "w-bp-50060284",
-  "name": "WATSONS Honey Treatment Shampoo 400ml X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060284.webp",
-  "imageAlt": "WATSONS Honey Treatment Shampoo 400ml X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
   }
  },
  {
@@ -11055,48 +10260,6 @@
   }
  },
  {
-  "id": "w-bp-50062029",
-  "name": "WATSONS Moisturising Skin Rescue Body Lotion 490ml Bundle",
-  "category": "Hair Care",
-  "price": "₱399",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062029.webp",
-  "imageAlt": "WATSONS Moisturising Skin Rescue Body Lotion 490ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50062093",
-  "name": "WATSONS Anti-Frizz Treatment Wax Argan Oil 500ml Bundle",
-  "category": "Hair Care",
-  "price": "₱265",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062093.webp",
-  "imageAlt": "WATSONS Anti-Frizz Treatment Wax Argan Oil 500ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50060550",
   "name": "HAIR TREATS Cysteine Straightening Salon Serum Hair Treatment 600g x 2 Bundle",
   "category": "Hair Care",
@@ -11328,7 +10491,7 @@
  },
  {
   "id": "w-bp-50058953",
-  "name": "HAIR TREATS Cucumber + Green Tea Serum Treatment Summer Promo 600g",
+  "name": "HAIR TREATS Cucumber + Green Tea Serum Treatment 600g",
   "category": "Hair Care",
   "price": "₱239",
   "subtitle": "Hair Treatment",
@@ -11340,7 +10503,7 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50058953.webp",
-  "imageAlt": "HAIR TREATS Cucumber + Green Tea Serum Treatment Summer Promo 600g",
+  "imageAlt": "HAIR TREATS Cucumber + Green Tea Serum Treatment 600g",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
@@ -11349,7 +10512,7 @@
  },
  {
   "id": "w-bp-50058951",
-  "name": "HAIR TREATS Watermelon + Biotin Serum Treatment Summer Promo 600g",
+  "name": "HAIR TREATS Watermelon + Biotin Serum Treatment 600g",
   "category": "Hair Care",
   "price": "₱239",
   "subtitle": "Hair Treatment",
@@ -11361,7 +10524,7 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50058951.webp",
-  "imageAlt": "HAIR TREATS Watermelon + Biotin Serum Treatment Summer Promo 600g",
+  "imageAlt": "HAIR TREATS Watermelon + Biotin Serum Treatment 600g",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
@@ -11619,26 +10782,6 @@
   }
  },
  {
-  "id": "w-bp-50056422",
-  "name": "Hair System WS WATSONS Hair System Regimen Bundle",
-  "category": "Hair Care",
-  "price": "₱869",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Hair System WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50056422.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Regimen Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50051408",
   "name": "REGROE Botanical Topical Mist 100ml",
   "category": "Hair Care",
@@ -11724,7 +10867,7 @@
  },
  {
   "id": "w-bp-50055181",
-  "name": "PREGROE 4 In One Menthol Duo Save 130",
+  "name": "PREGROE 4 In One Menthol Duo",
   "category": "Hair Care",
   "price": "₱379",
   "subtitle": "Sets & Duos",
@@ -11735,7 +10878,7 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50055181.webp",
-  "imageAlt": "PREGROE 4 In One Menthol Duo Save 130",
+  "imageAlt": "PREGROE 4 In One Menthol Duo",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Coffrets et duos",
@@ -11862,27 +11005,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50029349.webp",
   "imageAlt": "HASK Biotin Boost Thickening Shampoo 355ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50048231",
-  "name": "WATSONS Hair Pro Heat Active Shampoo 500ml",
-  "category": "Hair Care",
-  "price": "₱254",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50048231.webp",
-  "imageAlt": "WATSONS Hair Pro Heat Active Shampoo 500ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
@@ -12748,26 +11870,6 @@
   }
  },
  {
-  "id": "w-bp-10089489",
-  "name": "Watsons Small Comb Wow Me Out",
-  "category": "Hair Care",
-  "price": "₱109",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10089489.webp",
-  "imageAlt": "Watsons Small Comb Wow Me Out",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
   "id": "w-bp-50014121",
   "name": "Palmolive Naturals Ultra Smooth Shampoo 600mL",
   "category": "Hair Care",
@@ -13390,27 +12492,6 @@
   }
  },
  {
-  "id": "w-bp-10079907",
-  "name": "Watsons Treatment Wax Honey 500ml",
-  "category": "Hair Care",
-  "price": "₱212",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079907.webp",
-  "imageAlt": "Watsons Treatment Wax Honey 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
   "id": "w-bp-10076726",
   "name": "Mane N Tail Original Conditioner 4oz",
   "category": "Hair Care",
@@ -13872,26 +12953,6 @@
    "category": "Soins cheveux",
    "subtitle": "Accessoires cheveux",
    "description": "Un accessoire pour attacher ou décorer les cheveux."
-  }
- },
- {
-  "id": "w-bp-50063401",
-  "name": "Naturals WS WATSONS NATURALS Aloe Vera Bundle",
-  "category": "Hair Care",
-  "price": "₱650",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Naturals WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50063401.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Aloe Vera Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
   }
  },
  {
@@ -14614,27 +13675,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin du cuir chevelu",
    "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
-  "id": "w-bp-50048232",
-  "name": "WATSONS Hair Pro Heat Active Treatment 500ml",
-  "category": "Hair Care",
-  "price": "₱254",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50048232.webp",
-  "imageAlt": "WATSONS Hair Pro Heat Active Treatment 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
   }
  },
  {
@@ -15968,26 +15008,6 @@
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
    "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-10089481",
-  "name": "Watsons Hair Grips 30s",
-  "category": "Hair Care",
-  "price": "₱109",
-  "subtitle": "Hair Accessories",
-  "description": "An accessory to hold or dress the hair.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10089481.webp",
-  "imageAlt": "Watsons Hair Grips 30s",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Accessoires cheveux",
-   "description": "Un accessoire pour attacher ou décorer les cheveux."
   }
  },
  {
@@ -18094,46 +17114,6 @@
   }
  },
  {
-  "id": "w-bp-50063400",
-  "name": "Naturals WS WATSONS NATURALS Olive Bundle",
-  "category": "Hair Care",
-  "price": "₱650",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Naturals WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50063400.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Olive Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50063397",
-  "name": "Naturals WS WATSONS NATURALS Argan Oil Bundle",
-  "category": "Hair Care",
-  "price": "₱650",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Naturals WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50063397.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Argan Oil Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50063220",
   "name": "Silk Secrets SILK SECRET VB HAIR BOTOX TRTMNT X2",
   "category": "Hair Care",
@@ -18477,69 +17457,6 @@
   }
  },
  {
-  "id": "w-bp-50062042",
-  "name": "WATSONS Henna Extract Treatment Wax 500ml Bundle",
-  "category": "Hair Care",
-  "price": "₱265",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062042.webp",
-  "imageAlt": "WATSONS Henna Extract Treatment Wax 500ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50062040",
-  "name": "WATSONS Keraptn Moist Treatment 220ml Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "220ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062040.webp",
-  "imageAlt": "WATSONS Keraptn Moist Treatment 220ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50062039",
-  "name": "WATSONS Keraptn Repair Treatment 220ml Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "220ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062039.webp",
-  "imageAlt": "WATSONS Keraptn Repair Treatment 220ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50057316",
   "name": "WET BRUSH Frost Paddle Detangler Purple",
   "category": "Hair Care",
@@ -18662,132 +17579,6 @@
    "category": "Soins cheveux",
    "subtitle": "Coffrets et duos",
    "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50060292",
-  "name": "WATSONS Milk Protein Treatment Wax 500ml X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱265",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060292.webp",
-  "imageAlt": "WATSONS Milk Protein Treatment Wax 500ml X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50060285",
-  "name": "WATSONS Avocado Extract Treatment Shampoo 400ml X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060285.webp",
-  "imageAlt": "WATSONS Avocado Extract Treatment Shampoo 400ml X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50060282",
-  "name": "WATSONS Henna Extract Treatment Shampoo 400ml X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060282.webp",
-  "imageAlt": "WATSONS Henna Extract Treatment Shampoo 400ml X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50058725",
-  "name": "WATSONS KERAPtn Repair Hair Treatment 200ml",
-  "category": "Hair Care",
-  "price": "₱206",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Watsons",
-   "200ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50058725.webp",
-  "imageAlt": "WATSONS KERAPtn Repair Hair Treatment 200ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50058723",
-  "name": "WATSONS KERAPtn + Gloss Hair Treatment 220ml",
-  "category": "Hair Care",
-  "price": "₱206",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Watsons",
-   "220ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50058723.webp",
-  "imageAlt": "WATSONS KERAPtn + Gloss Hair Treatment 220ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50058721",
-  "name": "WATSONS KERAPtn + Moist Hair Treatment 220ml",
-  "category": "Hair Care",
-  "price": "₱206",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Watsons",
-   "220ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50058721.webp",
-  "imageAlt": "WATSONS KERAPtn + Moist Hair Treatment 220ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
   }
  },
  {
@@ -20300,26 +19091,6 @@
    "category": "Soins cheveux",
    "subtitle": "Appareils et outils",
    "description": "Un outil pour les cheveux. Lisez la notice avant usage."
-  }
- },
- {
-  "id": "w-bp-50056473",
-  "name": "Hair System WS Watsons Hair System Scrub and Tonic Bundle",
-  "category": "Hair Care",
-  "price": "₱559",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Hair System WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50056473.webp",
-  "imageAlt": "Hair System WS Watsons Hair System Scrub and Tonic Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
   }
  },
  {
@@ -22610,26 +21381,6 @@
   }
  },
  {
-  "id": "w-bp-10102229",
-  "name": "WATSONS Cushion Hair Brush",
-  "category": "Hair Care",
-  "price": "₱199",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102229.webp",
-  "imageAlt": "WATSONS Cushion Hair Brush",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
   "id": "w-bp-50020109",
   "name": "Ashley Shine Hair Color Light Golden Brown 5/3",
   "category": "Hair Care",
@@ -23808,48 +22559,6 @@
   }
  },
  {
-  "id": "w-bp-10079908",
-  "name": "Watsons Avocado Extract Treatment Wax 500ml",
-  "category": "Hair Care",
-  "price": "₱265",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079908.webp",
-  "imageAlt": "Watsons Avocado Extract Treatment Wax 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
-  "id": "w-bp-10079906",
-  "name": "Watsons Henna Extract Treatment Wax 500ml",
-  "category": "Hair Care",
-  "price": "₱212",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079906.webp",
-  "imageAlt": "Watsons Henna Extract Treatment Wax 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
   "id": "w-bp-10069725",
   "name": "LOREAL Paris Excellence Creme Triple Care Hair Color 4.35 Dark Chocolate Brown 172ml",
   "category": "Hair Care",
@@ -23972,26 +22681,6 @@
   }
  },
  {
-  "id": "w-bp-10098340",
-  "name": "Watsons Ionic Hair Straightener Professional Led",
-  "category": "Hair Care",
-  "price": "₱949",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10098340.webp",
-  "imageAlt": "Watsons Ionic Hair Straightener Professional Led",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
   "id": "w-bp-50034759",
   "name": "HEAD N SHOULDERS Professional Severe Dandruff Advanced Itch Care Conditioner 200ml x 1",
   "category": "Hair Care",
@@ -24013,27 +22702,6 @@
   }
  },
  {
-  "id": "w-bp-10094886",
-  "name": "Naturals WS Argan Oil Hair MasK 200g",
-  "category": "Hair Care",
-  "price": "₱132.30",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Naturals WS",
-   "200g"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10094886.webp",
-  "imageAlt": "Naturals WS Argan Oil Hair MasK 200g",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
   "id": "w-bp-50048077",
   "name": "Hair Treats Brazilian Botox Repair Salon Serum Hair Treatment 5X More Keratin Serum Collagen And Bra",
   "category": "Hair Care",
@@ -24051,27 +22719,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50020606",
-  "name": "Naturals WS Coffee Conditioner 490ml",
-  "category": "Hair Care",
-  "price": "₱260",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50020606.webp",
-  "imageAlt": "Naturals WS Coffee Conditioner 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -24117,27 +22764,6 @@
   }
  },
  {
-  "id": "w-bp-50060287",
-  "name": "WATSONS Regain And Refresh Shampoo Passionfruit And Mint 1L X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060287.webp",
-  "imageAlt": "WATSONS Regain And Refresh Shampoo Passionfruit And Mint 1L X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-10097963",
   "name": "Tresemme Conditioner Keratin Smooth 330ml",
   "category": "Hair Care",
@@ -24156,27 +22782,6 @@
    "category": "Soins cheveux",
    "subtitle": "Après-shampoing",
    "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
-  "id": "w-bp-50038370",
-  "name": "WATSONS Scented Shampoo Aloe Refill 1L",
-  "category": "Hair Care",
-  "price": "₱119",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50038370.webp",
-  "imageAlt": "WATSONS Scented Shampoo Aloe Refill 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -24201,27 +22806,6 @@
   }
  },
  {
-  "id": "w-bp-50060283",
-  "name": "WATSONS Scented Rescue and Repair Shampoo 1L X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060283.webp",
-  "imageAlt": "WATSONS Scented Rescue and Repair Shampoo 1L X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50057623",
   "name": "MA CHERIE Moisture Shampoo 450ml",
   "category": "Hair Care",
@@ -24243,27 +22827,6 @@
   }
  },
  {
-  "id": "w-bp-50050619",
-  "name": "Hair System WS WATSONS Hair System Purple Shampoo 250ml",
-  "category": "Hair Care",
-  "price": "₱159",
-  "subtitle": "Purple Care",
-  "description": "Violet-toned care for blonde, bleached or highlighted hair.",
-  "keyNotes": [
-   "Hair System WS",
-   "250ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50050619.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Purple Shampoo 250ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin violet",
-   "description": "Un soin aux pigments violets pour cheveux blonds, décolorés ou méchés."
-  }
- },
- {
   "id": "w-bp-50038068",
   "name": "SILK SECRETS KERATIN BLOWOUT ADVANCE SALON TREATMENT",
   "category": "Hair Care",
@@ -24281,46 +22844,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50056472",
-  "name": "Hair System WS Watsons Hair System Purple Range Shampoo and Conditioner Bundle",
-  "category": "Hair Care",
-  "price": "₱279",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Hair System WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50056472.webp",
-  "imageAlt": "Hair System WS Watsons Hair System Purple Range Shampoo and Conditioner Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-10102230",
-  "name": "Watsons Styling Hair Brush Wow Me Out",
-  "category": "Hair Care",
-  "price": "₱125",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102230.webp",
-  "imageAlt": "Watsons Styling Hair Brush Wow Me Out",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
   }
  },
  {
@@ -24385,26 +22908,6 @@
   }
  },
  {
-  "id": "w-bp-50063399",
-  "name": "Naturals WS WATSONS NATURALS Coffee Bundle",
-  "category": "Hair Care",
-  "price": "₱650",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Naturals WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50063399.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Coffee Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50063218",
   "name": "SILK SECRETS VB KERATIN BLOWOUT TRMNT X2",
   "category": "Hair Care",
@@ -24443,26 +22946,6 @@
    "category": "Soins cheveux",
    "subtitle": "Huiles et sérums",
    "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
-  }
- },
- {
-  "id": "w-bp-50063480",
-  "name": "WATSONS KIDS SHAMPOO 500MLX6 BNDLEC",
-  "category": "Hair Care",
-  "price": "₱792",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50063480.webp",
-  "imageAlt": "WATSONS KIDS SHAMPOO 500MLX6 BNDLEC",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -24546,27 +23029,6 @@
   }
  },
  {
-  "id": "w-bp-50062037",
-  "name": "WATSONS 1Min Treatment Keratin 180ml Bundle",
-  "category": "Hair Care",
-  "price": "₱239",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "180ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062037.webp",
-  "imageAlt": "WATSONS 1Min Treatment Keratin 180ml Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50060549",
   "name": "HAIR TREATS Rebond Straight Salon Serum Hair Treatment 600g x 2 Bundle",
   "category": "Hair Care",
@@ -24629,29 +23091,8 @@
   }
  },
  {
-  "id": "w-bp-50048230",
-  "name": "WATSONS Hair Pro Fall Defense Treatment 500ml",
-  "category": "Hair Care",
-  "price": "₱209",
-  "subtitle": "Hair Treatment",
-  "description": "A treatment for the hair. Follow the time given on the pack.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50048230.webp",
-  "imageAlt": "WATSONS Hair Pro Fall Defense Treatment 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin capillaire",
-   "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
   "id": "w-bp-50048078",
-  "name": "Hair Treats Rebond Straight Salon Serum Hair Treatment 5X More Keratin Serum Amino Acid Peptide And ",
+  "name": "Hair Treats Rebond Straight Salon Serum Hair Treatment 5X More Keratin Serum Amino Acid Peptide And",
   "category": "Hair Care",
   "price": "₱239",
   "subtitle": "Hair Treatment",
@@ -24662,32 +23103,11 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50048078.webp",
-  "imageAlt": "Hair Treats Rebond Straight Salon Serum Hair Treatment 5X More Keratin Serum Amino Acid Peptide And ",
+  "imageAlt": "Hair Treats Rebond Straight Salon Serum Hair Treatment 5X More Keratin Serum Amino Acid Peptide And",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50007789",
-  "name": "Watsons Regain And Refresh Shampoo Passionfruit And Mint 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50007789.webp",
-  "imageAlt": "Watsons Regain And Refresh Shampoo Passionfruit And Mint 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -24709,27 +23129,6 @@
    "category": "Soins cheveux",
    "subtitle": "Huiles et sérums",
    "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
-  }
- },
- {
-  "id": "w-bp-10091680",
-  "name": "Naturals WS Olive Shampoo 490ml",
-  "category": "Hair Care",
-  "price": "₱269",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10091680.webp",
-  "imageAlt": "Naturals WS Olive Shampoo 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -24817,27 +23216,6 @@
   }
  },
  {
-  "id": "w-bp-10089667",
-  "name": "Watsons Aloe Vera Lilac Soothe Hydrate Nourishing Shampoo 1000ml",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "1000ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10089667.webp",
-  "imageAlt": "Watsons Aloe Vera Lilac Soothe Hydrate Nourishing Shampoo 1000ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-10092193",
   "name": "LOREAL Paris EverPure Moisture Hair Color Shampoo 250ml",
   "category": "Hair Care",
@@ -24856,27 +23234,6 @@
    "category": "Soins cheveux",
    "subtitle": "Shampoing colorant",
    "description": "Un shampoing qui colore pendant le lavage, dans la teinte indiquée. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-50038905",
-  "name": "Naturals WS Coffee Shampoo Refill 450ml",
-  "category": "Hair Care",
-  "price": "₱146.30",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "450ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50038905.webp",
-  "imageAlt": "Naturals WS Coffee Shampoo Refill 450ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -24961,27 +23318,6 @@
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
    "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50000565",
-  "name": "Watsons Scented Nourish and Repair Conditioner 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000565.webp",
-  "imageAlt": "Watsons Scented Nourish and Repair Conditioner 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -25236,48 +23572,6 @@
   }
  },
  {
-  "id": "w-bp-50053476",
-  "name": "Hair System WS WATSONS Hair System Scalptech Dermo Repair & Recover Intensive Treatment 200ml",
-  "category": "Hair Care",
-  "price": "₱152",
-  "subtitle": "Scalp Care",
-  "description": "A product for the scalp. Follow the directions on the pack.",
-  "keyNotes": [
-   "Hair System WS",
-   "200ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50053476.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Scalptech Dermo Repair & Recover Intensive Treatment 200ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin du cuir chevelu",
-   "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
-  "id": "w-bp-50038904",
-  "name": "Naturals WS Argan Conditioner Refill 450ml",
-  "category": "Hair Care",
-  "price": "₱209",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "450ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50038904.webp",
-  "imageAlt": "Naturals WS Argan Conditioner Refill 450ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
   "id": "w-bp-50024978",
   "name": "Cream Silk Cond Trp Krtn Rep Shne 10Ml 6",
   "category": "Hair Care",
@@ -25506,27 +23800,6 @@
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
    "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50044662",
-  "name": "Naturals WS WATSONS Naturals Rosemary Conditioner 490Ml",
-  "category": "Hair Care",
-  "price": "₱195.30",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490Ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50044662.webp",
-  "imageAlt": "Naturals WS WATSONS Naturals Rosemary Conditioner 490Ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
   }
  },
  {
@@ -25950,27 +24223,6 @@
   }
  },
  {
-  "id": "w-bp-50050594",
-  "name": "Hair System WS WATSONS Hair System Purple Conditioner 250ml",
-  "category": "Hair Care",
-  "price": "₱159",
-  "subtitle": "Purple Care",
-  "description": "Violet-toned care for blonde, bleached or highlighted hair.",
-  "keyNotes": [
-   "Hair System WS",
-   "250ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50050594.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Purple Conditioner 250ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin violet",
-   "description": "Un soin aux pigments violets pour cheveux blonds, décolorés ou méchés."
-  }
- },
- {
   "id": "w-bp-50006596",
   "name": "Luxe Organix Hair Color Natural Brown 30ml",
   "category": "Hair Care",
@@ -26052,27 +24304,6 @@
    "category": "Soins cheveux",
    "subtitle": "Coloration",
    "description": "Une coloration à faire chez soi, dans la teinte indiquée sur l’emballage. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-10079902",
-  "name": "Watsons Honey Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱183",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079902.webp",
-  "imageAlt": "Watsons Honey Treatment Shampoo 400ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -26180,27 +24411,6 @@
   }
  },
  {
-  "id": "w-bp-50051186",
-  "name": "Naturals WS WATSONS NATURALS Ginger Shampoo 490ml",
-  "category": "Hair Care",
-  "price": "₱188.30",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50051186.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Ginger Shampoo 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50053135",
   "name": "SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Tonic 150ml",
   "category": "Hair Care",
@@ -26236,27 +24446,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50053265.webp",
   "imageAlt": "MONDAY Shampoo Moisture 354ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50048227",
-  "name": "WATSONS Hair Pro Fall Defense Shampoo 500ml",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50048227.webp",
-  "imageAlt": "WATSONS Hair Pro Fall Defense Shampoo 500ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
@@ -26449,27 +24638,6 @@
    "category": "Soins cheveux",
    "subtitle": "Coloration",
    "description": "Une coloration à faire chez soi, dans la teinte indiquée sur l’emballage. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-10089665",
-  "name": "Watsons Scented Rescue and Repair Shampoo 1L",
-  "category": "Hair Care",
-  "price": "₱299",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "1L"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10089665.webp",
-  "imageAlt": "Watsons Scented Rescue and Repair Shampoo 1L",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -27453,46 +25621,6 @@
   }
  },
  {
-  "id": "w-bp-10102226",
-  "name": "Watsons Pocket Hair Brush Wow Me Out",
-  "category": "Hair Care",
-  "price": "₱87",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102226.webp",
-  "imageAlt": "Watsons Pocket Hair Brush Wow Me Out",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
-  "id": "w-bp-10102222",
-  "name": "Watsons Groom & Detangle Comb Wow Me Out",
-  "category": "Hair Care",
-  "price": "₱84",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102222.webp",
-  "imageAlt": "Watsons Groom & Detangle Comb Wow Me Out",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
   "id": "w-bp-50020435",
   "name": "Monea Keratin Blondie Purple Shampoo 250ml",
   "category": "Hair Care",
@@ -27891,27 +26019,6 @@
   }
  },
  {
-  "id": "w-bp-50044663",
-  "name": "Naturals WS WATSONS Naturals Hair And Scalp Tonic 120Ml",
-  "category": "Hair Care",
-  "price": "₱154",
-  "subtitle": "Scalp Care",
-  "description": "A product for the scalp. Follow the directions on the pack.",
-  "keyNotes": [
-   "Naturals WS",
-   "120Ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50044663.webp",
-  "imageAlt": "Naturals WS WATSONS Naturals Hair And Scalp Tonic 120Ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin du cuir chevelu",
-   "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
   "id": "w-bp-50042490",
   "name": "Luxe Organix Dandruff Control Cooling Menthol Shampoo 240ml",
   "category": "Hair Care",
@@ -28164,48 +26271,6 @@
   }
  },
  {
-  "id": "w-bp-50000075",
-  "name": "Naturals WS Aloe Vera Scalptonic 120ml",
-  "category": "Hair Care",
-  "price": "₱244",
-  "subtitle": "Scalp Care",
-  "description": "A product for the scalp. Follow the directions on the pack.",
-  "keyNotes": [
-   "Naturals WS",
-   "120ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50000075.webp",
-  "imageAlt": "Naturals WS Aloe Vera Scalptonic 120ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin du cuir chevelu",
-   "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
-  "id": "w-bp-10079904",
-  "name": "Watsons Beer Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱183",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079904.webp",
-  "imageAlt": "Watsons Beer Treatment Shampoo 400ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-10049594",
   "name": "Lauat Herbal Leave On Hair Conditioner Hair Fall Defense 50g",
   "category": "Hair Care",
@@ -28290,27 +26355,6 @@
   }
  },
  {
-  "id": "w-bp-10079901",
-  "name": "Watsons Henna Extract Treatment Shampoo 400ml",
-  "category": "Hair Care",
-  "price": "₱183",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079901.webp",
-  "imageAlt": "Watsons Henna Extract Treatment Shampoo 400ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
   "id": "w-bp-50063719",
   "name": "GARNIER Color Naturals Ultra Color K Glow Creamy Nudes Milk Tea Permanent Hair Color",
   "category": "Hair Care",
@@ -28370,48 +26414,6 @@
    "category": "Soins cheveux",
    "subtitle": "Soin capillaire",
    "description": "Un soin pour les cheveux. Respectez le temps indiqué sur l’emballage."
-  }
- },
- {
-  "id": "w-bp-50053497",
-  "name": "Hair System WS WATSONS Hair System Scalptech Dermo Boosting Scalp Massage Tonic 80ml",
-  "category": "Hair Care",
-  "price": "₱359.10",
-  "subtitle": "Scalp Care",
-  "description": "A product for the scalp. Follow the directions on the pack.",
-  "keyNotes": [
-   "Hair System WS",
-   "80ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50053497.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Scalptech Dermo Boosting Scalp Massage Tonic 80ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin du cuir chevelu",
-   "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
-  "id": "w-bp-50053480",
-  "name": "Hair System WS WATSONS Hair System Scalptech Dermo Restoring Exfoliating Scrub 160g",
-  "category": "Hair Care",
-  "price": "₱206",
-  "subtitle": "Hair Color",
-  "description": "A home hair color in the shade named on the pack. Do a patch test 48 hours before use.",
-  "keyNotes": [
-   "Hair System WS",
-   "160g"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50053480.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Scalptech Dermo Restoring Exfoliating Scrub 160g",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coloration",
-   "description": "Une coloration à faire chez soi, dans la teinte indiquée sur l’emballage. Faites un test cutané 48 heures avant."
   }
  },
  {
@@ -28520,7 +26522,7 @@
  },
  {
   "id": "w-bp-50036050",
-  "name": "PREGROE Shampoo 250ml And Conditioner 200ml Save P99",
+  "name": "PREGROE Shampoo 250ml And Conditioner 200ml",
   "category": "Hair Care",
   "price": "₱399",
   "subtitle": "Sets & Duos",
@@ -28532,7 +26534,7 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50036050.webp",
-  "imageAlt": "PREGROE Shampoo 250ml And Conditioner 200ml Save P99",
+  "imageAlt": "PREGROE Shampoo 250ml And Conditioner 200ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Coffrets et duos",
@@ -28834,27 +26836,6 @@
   }
  },
  {
-  "id": "w-bp-50020607",
-  "name": "Naturals WS Coffee Hair and Scalp Tonic 120ml",
-  "category": "Hair Care",
-  "price": "₱244",
-  "subtitle": "Scalp Care",
-  "description": "A product for the scalp. Follow the directions on the pack.",
-  "keyNotes": [
-   "Naturals WS",
-   "120ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50020607.webp",
-  "imageAlt": "Naturals WS Coffee Hair and Scalp Tonic 120ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Soin du cuir chevelu",
-   "description": "Un produit pour le cuir chevelu. Suivez les indications de l’emballage."
-  }
- },
- {
   "id": "w-bp-50019774",
   "name": "Luxe Organix Keratin Treatment Virgin Coconut Oil 20ml 6s",
   "category": "Hair Care",
@@ -28932,27 +26913,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50063393.webp",
   "imageAlt": "GLAMWORKS Leave On Conditioner with UV Protect Curl Define 120ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Après-shampoing",
-   "description": "À appliquer sur les longueurs après le shampoing, puis à rincer, pour démêler plus facilement."
-  }
- },
- {
-  "id": "w-bp-50061270",
-  "name": "Naturals WS WATSONS NATURALS Peppermint Thickening Conditioner 490ml",
-  "category": "Hair Care",
-  "price": "₱202.30",
-  "subtitle": "Conditioner",
-  "description": "Apply to lengths after shampoo, then rinse, to make hair easier to detangle.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50061270.webp",
-  "imageAlt": "Naturals WS WATSONS NATURALS Peppermint Thickening Conditioner 490ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Après-shampoing",
@@ -29085,26 +27045,6 @@
   }
  },
  {
-  "id": "w-bp-50056451",
-  "name": "Hair System WS WATSONS Hair System Treatment & Shampoo Bundle",
-  "category": "Hair Care",
-  "price": "₱309",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Hair System WS"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50056451.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Treatment & Shampoo Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50055580",
   "name": "HAIRFIX Professional Ultra Volume Hair Mist SPF15 120ml",
   "category": "Hair Care",
@@ -29182,27 +27122,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50055585.webp",
   "imageAlt": "DOVE Peptide Bond Repair Damage Expert Shampoo 185ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
-  }
- },
- {
-  "id": "w-bp-50053479",
-  "name": "Hair System WS WATSONS Hair System Scalptech Dermo Hydrating Shampoo for Dry & Itchy Scalp 500ml",
-  "category": "Hair Care",
-  "price": "₱199",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Hair System WS",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50053479.webp",
-  "imageAlt": "Hair System WS WATSONS Hair System Scalptech Dermo Hydrating Shampoo for Dry & Itchy Scalp 500ml",
   "fr": {
    "category": "Soins cheveux",
    "subtitle": "Shampoing",
@@ -29480,26 +27399,6 @@
   }
  },
  {
-  "id": "w-bp-10102231",
-  "name": "Watsons Aluminum Round Vent Styling Hair Brush",
-  "category": "Hair Care",
-  "price": "₱199",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102231.webp",
-  "imageAlt": "Watsons Aluminum Round Vent Styling Hair Brush",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
   "id": "w-bp-50013357",
   "name": "Palmolive Naturals Silky Straight Shampoo 180mL Twin Value Pack",
   "category": "Hair Care",
@@ -29772,27 +27671,6 @@
   }
  },
  {
-  "id": "w-bp-10079909",
-  "name": "Watsons Treatment Wax Beer 500ml",
-  "category": "Hair Care",
-  "price": "₱212",
-  "subtitle": "Styling",
-  "description": "A styling product. Start with a small amount and add more if needed.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10079909.webp",
-  "imageAlt": "Watsons Treatment Wax Beer 500ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coiffage",
-   "description": "Un produit de coiffage. Commencez par une petite quantité."
-  }
- },
- {
   "id": "w-bp-10063277",
   "name": "Sunsilk Shampoo Smooth & Manageable 350ML",
   "category": "Hair Care",
@@ -29979,27 +27857,6 @@
    "category": "Soins cheveux",
    "subtitle": "Huiles et sérums",
    "description": "Un produit sans rinçage pour les longueurs. Une petite quantité suffit."
-  }
- },
- {
-  "id": "w-bp-50051206",
-  "name": "Naturals WS NATURALS WATSONS Tea Tree Shampoo 490ml",
-  "category": "Hair Care",
-  "price": "₱188.30",
-  "subtitle": "Shampoo",
-  "description": "A shampoo for wash day. Follow with a conditioner or a mask.",
-  "keyNotes": [
-   "Naturals WS",
-   "490ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50051206.webp",
-  "imageAlt": "Naturals WS NATURALS WATSONS Tea Tree Shampoo 490ml",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Shampoing",
-   "description": "Un shampoing pour le jour du lavage. À compléter avec un après-shampoing ou un masque."
   }
  },
  {
@@ -30547,26 +28404,6 @@
   }
  },
  {
-  "id": "w-bp-10102223",
-  "name": "Watsons Nit Comb Wow Me Out",
-  "category": "Hair Care",
-  "price": "₱74",
-  "subtitle": "Brushes & Combs",
-  "description": "A brush or comb for detangling and styling. Start from the ends and work up.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102223.webp",
-  "imageAlt": "Watsons Nit Comb Wow Me Out",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Brosses et peignes",
-   "description": "Une brosse ou un peigne pour démêler et coiffer. Commencez par les pointes."
-  }
- },
- {
   "id": "w-bp-10045666",
   "name": "Bench Fix Gel Extra Shine 135g",
   "category": "Hair Care",
@@ -30918,27 +28755,6 @@
    "category": "Soins cheveux",
    "subtitle": "Coloration",
    "description": "Une coloration à faire chez soi, dans la teinte indiquée sur l’emballage. Faites un test cutané 48 heures avant."
-  }
- },
- {
-  "id": "w-bp-50060288",
-  "name": "WATSONS Revitalizing Milk Protein Treatment Shampoo 400ml X2- Bundle",
-  "category": "Hair Care",
-  "price": "₱229",
-  "subtitle": "Sets & Duos",
-  "description": "Several hair care products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "400ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060288.webp",
-  "imageAlt": "WATSONS Revitalizing Milk Protein Treatment Shampoo 400ml X2- Bundle",
-  "fr": {
-   "category": "Soins cheveux",
-   "subtitle": "Coffrets et duos",
-   "description": "Plusieurs soins capillaires vendus ensemble."
   }
  },
  {
@@ -32373,7 +30189,7 @@
  },
  {
   "id": "w-bp-50047766",
-  "name": "Luxe Organix 24H Zero Sebum Instant Pore Blurring Weightless Matte Powder Spf 50 Pa++++ Translucent ",
+  "name": "Luxe Organix 24H Zero Sebum Instant Pore Blurring Weightless Matte Powder Spf 50 Pa++++ Translucent",
   "category": "Makeup",
   "price": "₱249",
   "subtitle": "Foundation",
@@ -32384,31 +30200,11 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50047766.webp",
-  "imageAlt": "Luxe Organix 24H Zero Sebum Instant Pore Blurring Weightless Matte Powder Spf 50 Pa++++ Translucent ",
+  "imageAlt": "Luxe Organix 24H Zero Sebum Instant Pore Blurring Weightless Matte Powder Spf 50 Pa++++ Translucent",
   "fr": {
    "category": "Maquillage",
    "subtitle": "Fond de teint",
    "description": "Unifie le teint. Choisissez la teinte la plus proche de votre peau."
-  }
- },
- {
-  "id": "w-bp-10088351",
-  "name": "Watsons Wow Me Out Eyebrow Razor 3 Piece Pack",
-  "category": "Makeup",
-  "price": "₱105",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10088351.webp",
-  "imageAlt": "Watsons Wow Me Out Eyebrow Razor 3 Piece Pack",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  },
  {
@@ -32741,26 +30537,6 @@
    "category": "Maquillage",
    "subtitle": "Mascara",
    "description": "Définit et allonge les cils. Appliquez de la racine aux pointes."
-  }
- },
- {
-  "id": "w-bp-10102201",
-  "name": "Watsons Wow Me Out Eyelash Curler",
-  "category": "Makeup",
-  "price": "₱124",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102201.webp",
-  "imageAlt": "Watsons Wow Me Out Eyelash Curler",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  },
  {
@@ -33220,26 +30996,6 @@
   }
  },
  {
-  "id": "w-bp-50049898",
-  "name": "WATSONS Cushion Sponge 2s",
-  "category": "Makeup",
-  "price": "₱79",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049898.webp",
-  "imageAlt": "WATSONS Cushion Sponge 2s",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
   "id": "w-bp-50049731",
   "name": "GLAMFIX Natural Lash Adhesive - 12ml",
   "category": "Makeup",
@@ -33299,27 +31055,6 @@
    "category": "Maquillage",
    "subtitle": "Anticernes",
    "description": "Couvre les cernes et les imperfections. Tapotez au doigt ou à l’éponge."
-  }
- },
- {
-  "id": "w-bp-50059410",
-  "name": "Dap BY Watsons WATSONS Dermaction Plus Deep Clean Cleansing Oil 180ml",
-  "category": "Makeup",
-  "price": "₱231",
-  "subtitle": "Makeup Remover",
-  "description": "Removes makeup gently. Rinse or wipe off.",
-  "keyNotes": [
-   "Dap BY Watsons",
-   "180ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50059410.webp",
-  "imageAlt": "Dap BY Watsons WATSONS Dermaction Plus Deep Clean Cleansing Oil 180ml",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Démaquillant",
-   "description": "Retire le maquillage en douceur. Rincez ou essuyez."
   }
  },
  {
@@ -34505,26 +32240,6 @@
   }
  },
  {
-  "id": "w-bp-50031611",
-  "name": "Watsons Precision Makeup Sponges Duo",
-  "category": "Makeup",
-  "price": "₱199",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50031611.webp",
-  "imageAlt": "Watsons Precision Makeup Sponges Duo",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
   "id": "w-bp-50036531",
   "name": "Pretty Secret 2-in-1 Eyebrow Perncil and Spoolie 0.3G - Ash Brown",
   "category": "Makeup",
@@ -34585,26 +32300,6 @@
    "category": "Maquillage",
    "subtitle": "Lèvres",
    "description": "Couleur et soin pour les lèvres. Appliquez du centre vers l’extérieur."
-  }
- },
- {
-  "id": "w-bp-10088014",
-  "name": "Watsons Nail Clipper with Miniature File",
-  "category": "Makeup",
-  "price": "₱99",
-  "subtitle": "Nails",
-  "description": "A product for the nails. Apply on clean, dry nails.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10088014.webp",
-  "imageAlt": "Watsons Nail Clipper with Miniature File",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Ongles",
-   "description": "Un produit pour les ongles. À appliquer sur des ongles propres et secs."
   }
  },
  {
@@ -34977,66 +32672,6 @@
    "category": "Maquillage",
    "subtitle": "Poudre",
    "description": "Matifie et fixe le maquillage."
-  }
- },
- {
-  "id": "w-bp-10088002",
-  "name": "Watsons Wow me Out Straight Cuticle Scissors",
-  "category": "Makeup",
-  "price": "₱83",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10088002.webp",
-  "imageAlt": "Watsons Wow me Out Straight Cuticle Scissors",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-10102214",
-  "name": "Watsons Wow Me Out Round Cosmetic Sponges",
-  "category": "Makeup",
-  "price": "₱89",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102214.webp",
-  "imageAlt": "Watsons Wow Me Out Round Cosmetic Sponges",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-10088025",
-  "name": "Watsons Wow Me Out Safety Scissors",
-  "category": "Makeup",
-  "price": "₱94",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10088025.webp",
-  "imageAlt": "Watsons Wow Me Out Safety Scissors",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  },
  {
@@ -35655,26 +33290,6 @@
    "category": "Maquillage",
    "subtitle": "Lèvres",
    "description": "Couleur et soin pour les lèvres. Appliquez du centre vers l’extérieur."
-  }
- },
- {
-  "id": "w-bp-50049740",
-  "name": "WATSONS Brush Cleaner Pad",
-  "category": "Makeup",
-  "price": "₱79",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049740.webp",
-  "imageAlt": "WATSONS Brush Cleaner Pad",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  },
  {
@@ -36364,27 +33979,6 @@
   }
  },
  {
-  "id": "w-bp-50060291",
-  "name": "WATSONS Treatment Wax Honey 500ml X2- Bundle",
-  "category": "Makeup",
-  "price": "₱265",
-  "subtitle": "Sets & Palettes",
-  "description": "Several makeup products sold together.",
-  "keyNotes": [
-   "Watsons",
-   "500ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50060291.webp",
-  "imageAlt": "WATSONS Treatment Wax Honey 500ml X2- Bundle",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Coffrets et palettes",
-   "description": "Plusieurs produits de maquillage vendus ensemble."
-  }
- },
- {
   "id": "w-bp-50055471",
   "name": "DAZZLE ME Ink Lock Serum Lip Duo SPF15 PA+++ N09 Ginger Spice",
   "category": "Makeup",
@@ -36687,46 +34281,6 @@
    "category": "Maquillage",
    "subtitle": "Coffrets et palettes",
    "description": "Plusieurs produits de maquillage vendus ensemble."
-  }
- },
- {
-  "id": "w-bp-50049800",
-  "name": "WATSONS Retractable Powder Brush N109",
-  "category": "Makeup",
-  "price": "₱199",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049800.webp",
-  "imageAlt": "WATSONS Retractable Powder Brush N109",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-50049741",
-  "name": "WATSONS Finger Air Puff 3s",
-  "category": "Makeup",
-  "price": "₱99",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049741.webp",
-  "imageAlt": "WATSONS Finger Air Puff 3s",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  },
  {
@@ -38019,7 +35573,7 @@
  },
  {
   "id": "w-bp-50060495",
-  "name": "CARELINE Stain With Me Exclusive 6ml",
+  "name": "CARELINE Stain With Me 6ml",
   "category": "Makeup",
   "price": "₱180",
   "subtitle": "Makeup",
@@ -38031,7 +35585,7 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50060495.webp",
-  "imageAlt": "CARELINE Stain With Me Exclusive 6ml",
+  "imageAlt": "CARELINE Stain With Me 6ml",
   "fr": {
    "category": "Maquillage",
    "subtitle": "Maquillage",
@@ -38448,46 +36002,6 @@
   }
  },
  {
-  "id": "w-bp-50049801",
-  "name": "WATSONS Cleansing Sponge",
-  "category": "Makeup",
-  "price": "₱65",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049801.webp",
-  "imageAlt": "WATSONS Cleansing Sponge",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-50049739",
-  "name": "WATSONS Mini Beauty Brush Set",
-  "category": "Makeup",
-  "price": "₱349",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049739.webp",
-  "imageAlt": "WATSONS Mini Beauty Brush Set",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
   "id": "w-bp-50049727",
   "name": "GLAMFIX Perfect Blink Lashes - Natural 03",
   "category": "Makeup",
@@ -38810,46 +36324,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50015678.webp",
   "imageAlt": "Miine Kabuki Brush",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-10089487",
-  "name": "Watsons large Groom and Detangle Comb",
-  "category": "Makeup",
-  "price": "₱109",
-  "subtitle": "Makeup",
-  "description": "A makeup product. Ask our team for help with the shade.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10089487.webp",
-  "imageAlt": "Watsons large Groom and Detangle Comb",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Maquillage",
-   "description": "Un produit de maquillage. Notre équipe peut vous aider à choisir la teinte."
-  }
- },
- {
-  "id": "w-bp-10088357",
-  "name": "Watsons Foundation Sponges 2s with Travel Pouch",
-  "category": "Makeup",
-  "price": "₱85",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10088357.webp",
-  "imageAlt": "Watsons Foundation Sponges 2s with Travel Pouch",
   "fr": {
    "category": "Maquillage",
    "subtitle": "Pinceaux et accessoires",
@@ -39807,27 +37281,6 @@
    "category": "Maquillage",
    "subtitle": "Pinceaux et accessoires",
    "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-50059407",
-  "name": "Dap BY Watsons WATSONS Dermaction Plus Gentle Bi-Phase Eye & Lip Makeup Remover 180ml",
-  "category": "Makeup",
-  "price": "₱231",
-  "subtitle": "Makeup Remover",
-  "description": "Removes makeup gently. Rinse or wipe off.",
-  "keyNotes": [
-   "Dap BY Watsons",
-   "180ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50059407.webp",
-  "imageAlt": "Dap BY Watsons WATSONS Dermaction Plus Gentle Bi-Phase Eye & Lip Makeup Remover 180ml",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Démaquillant",
-   "description": "Retire le maquillage en douceur. Rincez ou essuyez."
   }
  },
  {
@@ -41984,26 +39437,6 @@
   }
  },
  {
-  "id": "w-bp-50035304",
-  "name": "Watsons Men Hair Clipper",
-  "category": "Makeup",
-  "price": "₱899",
-  "subtitle": "Makeup",
-  "description": "A makeup product. Ask our team for help with the shade.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50035304.webp",
-  "imageAlt": "Watsons Men Hair Clipper",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Maquillage",
-   "description": "Un produit de maquillage. Notre équipe peut vous aider à choisir la teinte."
-  }
- },
- {
   "id": "w-bp-50047790",
   "name": "Absidy Tapered Setting Face Brush",
   "category": "Makeup",
@@ -42221,46 +39654,6 @@
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50016416.webp",
   "imageAlt": "Chic Bobbie Nail File 1 pc",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Ongles",
-   "description": "Un produit pour les ongles. À appliquer sur des ongles propres et secs."
-  }
- },
- {
-  "id": "w-bp-10102215",
-  "name": "Watsons Wow Me Out Coloured Make Up Wedges",
-  "category": "Makeup",
-  "price": "₱76",
-  "subtitle": "Makeup",
-  "description": "A makeup product. Ask our team for help with the shade.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10102215.webp",
-  "imageAlt": "Watsons Wow Me Out Coloured Make Up Wedges",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Maquillage",
-   "description": "Un produit de maquillage. Notre équipe peut vous aider à choisir la teinte."
-  }
- },
- {
-  "id": "w-bp-10088009",
-  "name": "Watsons Wow Me Out Manicure Set",
-  "category": "Makeup",
-  "price": "₱229",
-  "subtitle": "Nails",
-  "description": "A product for the nails. Apply on clean, dry nails.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-10088009.webp",
-  "imageAlt": "Watsons Wow Me Out Manicure Set",
   "fr": {
    "category": "Maquillage",
    "subtitle": "Ongles",
@@ -45305,27 +42698,6 @@
   }
  },
  {
-  "id": "w-bp-50062038",
-  "name": "WATSONS Keraptn Gloss Treatment 220ml Bundle",
-  "category": "Makeup",
-  "price": "₱229",
-  "subtitle": "Lips",
-  "description": "Color and care for the lips. Apply from the center outwards.",
-  "keyNotes": [
-   "Watsons",
-   "220ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50062038.webp",
-  "imageAlt": "WATSONS Keraptn Gloss Treatment 220ml Bundle",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Lèvres",
-   "description": "Couleur et soin pour les lèvres. Appliquez du centre vers l’extérieur."
-  }
- },
- {
   "id": "w-bp-50060156",
   "name": "ECOTOOLS Cream and Powder Dual Ended Brush 1 Pack",
   "category": "Makeup",
@@ -45403,69 +42775,6 @@
    "category": "Maquillage",
    "subtitle": "Pinceaux et accessoires",
    "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-50059408",
-  "name": "Dap BY Watsons WATSONS Dermaction Plus Acne Prone & Oily Cleansing Water Refill 230ml",
-  "category": "Makeup",
-  "price": "₱95.20",
-  "subtitle": "Makeup Remover",
-  "description": "Removes makeup gently. Rinse or wipe off.",
-  "keyNotes": [
-   "Dap BY Watsons",
-   "230ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50059408.webp",
-  "imageAlt": "Dap BY Watsons WATSONS Dermaction Plus Acne Prone & Oily Cleansing Water Refill 230ml",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Démaquillant",
-   "description": "Retire le maquillage en douceur. Rincez ou essuyez."
-  }
- },
- {
-  "id": "w-bp-50059409",
-  "name": "Dap BY Watsons WATSONS Dermaction Plus Brighten & HYA C+ Cleansing Water Refill 230ml",
-  "category": "Makeup",
-  "price": "₱95.20",
-  "subtitle": "Makeup Remover",
-  "description": "Removes makeup gently. Rinse or wipe off.",
-  "keyNotes": [
-   "Dap BY Watsons",
-   "230ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50059409.webp",
-  "imageAlt": "Dap BY Watsons WATSONS Dermaction Plus Brighten & HYA C+ Cleansing Water Refill 230ml",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Démaquillant",
-   "description": "Retire le maquillage en douceur. Rincez ou essuyez."
-  }
- },
- {
-  "id": "w-bp-50059406",
-  "name": "Dap BY Watsons WATSONS Dermaction Plus Moisture & Sensitive Cleansing Water Refill 230ml",
-  "category": "Makeup",
-  "price": "₱95.20",
-  "subtitle": "Makeup Remover",
-  "description": "Removes makeup gently. Rinse or wipe off.",
-  "keyNotes": [
-   "Dap BY Watsons",
-   "230ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50059406.webp",
-  "imageAlt": "Dap BY Watsons WATSONS Dermaction Plus Moisture & Sensitive Cleansing Water Refill 230ml",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Démaquillant",
-   "description": "Retire le maquillage en douceur. Rincez ou essuyez."
   }
  },
  {
@@ -49404,27 +46713,6 @@
    "category": "Maquillage",
    "subtitle": "Ongles",
    "description": "Un produit pour les ongles. À appliquer sur des ongles propres et secs."
-  }
- },
- {
-  "id": "w-bp-50059400",
-  "name": "Dap BY Watsons WATSONS Dermaction Plus Acne Prone & Oily Cleansing Water 250ml",
-  "category": "Makeup",
-  "price": "₱199",
-  "subtitle": "Makeup Remover",
-  "description": "Removes makeup gently. Rinse or wipe off.",
-  "keyNotes": [
-   "Dap BY Watsons",
-   "250ml"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50059400.webp",
-  "imageAlt": "Dap BY Watsons WATSONS Dermaction Plus Acne Prone & Oily Cleansing Water 250ml",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Démaquillant",
-   "description": "Retire le maquillage en douceur. Rincez ou essuyez."
   }
  },
  {
@@ -55265,7 +52553,7 @@
  },
  {
   "id": "w-bp-50049049",
-  "name": "Barry M Hazy Sunset Compact Cream Blush-SD Exclusive 3 55461",
+  "name": "Barry M Hazy Sunset Compact Cream Blush",
   "category": "Makeup",
   "price": "₱399",
   "subtitle": "Blush & Highlighter",
@@ -55276,7 +52564,7 @@
   "branchAvailability": "",
   "branchId": "pasig",
   "imageSrc": "/shop/care/photos/bp-50049049.webp",
-  "imageAlt": "Barry M Hazy Sunset Compact Cream Blush-SD Exclusive 3 55461",
+  "imageAlt": "Barry M Hazy Sunset Compact Cream Blush",
   "fr": {
    "category": "Maquillage",
    "subtitle": "Blush et highlighter",
@@ -55541,46 +52829,6 @@
    "category": "Maquillage",
    "subtitle": "Lèvres",
    "description": "Couleur et soin pour les lèvres. Appliquez du centre vers l’extérieur."
-  }
- },
- {
-  "id": "w-bp-50049802",
-  "name": "WATSONS Blusher Brush N 102",
-  "category": "Makeup",
-  "price": "₱149",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049802.webp",
-  "imageAlt": "WATSONS Blusher Brush N 102",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
-  }
- },
- {
-  "id": "w-bp-50049795",
-  "name": "WATSONS Retractable Lip Brush N 309",
-  "category": "Makeup",
-  "price": "₱199",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049795.webp",
-  "imageAlt": "WATSONS Retractable Lip Brush N 309",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  },
  {
@@ -58134,26 +55382,6 @@
    "category": "Maquillage",
    "subtitle": "Lèvres",
    "description": "Couleur et soin pour les lèvres. Appliquez du centre vers l’extérieur."
-  }
- },
- {
-  "id": "w-bp-50049796",
-  "name": "WATSONS Powder Brush N 103",
-  "category": "Makeup",
-  "price": "₱149",
-  "subtitle": "Brushes & Tools",
-  "description": "A tool to apply or blend makeup. Clean it often.",
-  "keyNotes": [
-   "Watsons"
-  ],
-  "branchAvailability": "",
-  "branchId": "pasig",
-  "imageSrc": "/shop/care/photos/bp-50049796.webp",
-  "imageAlt": "WATSONS Powder Brush N 103",
-  "fr": {
-   "category": "Maquillage",
-   "subtitle": "Pinceaux et accessoires",
-   "description": "Un outil pour appliquer ou estomper le maquillage. Nettoyez-le souvent."
   }
  }
 ]

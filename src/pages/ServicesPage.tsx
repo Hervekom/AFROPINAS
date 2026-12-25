@@ -6,6 +6,7 @@ import { englishField } from '../data/siteContent';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
 import { tr } from '../lib/i18n';
+import { slugify } from '../lib/slug';
 import { getServiceOptions, isOptionLine, ServiceOptionButtons } from '../components/brand/ServiceOptions';
 
 interface ServicesPageProps {
@@ -137,17 +138,6 @@ function FeatureServiceCard({
   );
 }
 
-/** "Hair & Barber" becomes "hair-and-barber", for the address of its page. */
-function categorySlug(category: string): string {
-  return category
-    .toLowerCase()
-    .replace(/&/g, ' and ')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
-}
-
 function slugFromLocation(): string {
   // "/services/hair-and-barber/african-hairstyles" gives "hair-and-barber/african-hairstyles".
   // "/services/hair-and-barber/african-hairstyles/men" gives the three parts.
@@ -175,7 +165,7 @@ function buildCategories(): ServiceCategory[] {
     const englishName = englishField('services', services[0].id, 'category');
     return {
       name,
-      slug: categorySlug(typeof englishName === 'string' && englishName.trim() ? englishName : name),
+      slug: slugify(typeof englishName === 'string' && englishName.trim() ? englishName : name),
       services,
       cardCount: services.length,
       imageSrc: cover.imageSrc,
@@ -376,7 +366,7 @@ function CategoryPage({
     const name = service.section?.trim() ?? '';
     let section = sections.find((item) => item.name === name);
     if (!section) {
-      section = { id: `section-${categorySlug(name || category.name)}`, name, services: [] };
+      section = { id: `section-${slugify(name || category.name)}`, name, services: [] };
       sections.push(section);
     }
     section.services.push(service);

@@ -94,6 +94,9 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     branchId: '',
     imageSrc: '',
     imageAlt: '',
+    oldPrice: '',
+    featured: false,
+    soldOut: false,
   },
   services: {
     title: '',
@@ -222,8 +225,21 @@ export function englishField(name: CollectionName, id: string, field: string): u
   return englishLists.get(name)?.find((item) => item.id === id)?.[field];
 }
 
+/** English entries of a list, whatever the visitor's language. */
+export function englishItems(name: CollectionName): ReadonlyArray<Record<string, unknown>> {
+  return englishLists.get(name) ?? [];
+}
+
+let contentVersion = 0;
+
+/** Changes each time the lists are filled again. */
+export function getContentVersion(): number {
+  return contentVersion;
+}
+
 /** Fills the lists shown by the website, in the visitor's language. */
 export function localizeContent(): void {
+  contentVersion += 1;
   const french = getLang() === 'fr';
   for (const name of Object.keys(COLLECTIONS) as CollectionName[]) {
     const items = (englishLists.get(name) ?? []).map((item) => {
@@ -306,6 +322,31 @@ export async function loadSiteContent(): Promise<void> {
     const cached = readCache();
     if (cached) applySiteContent(cached);
   }
+}
+
+/**
+ * Loads one product that is not in the lists, for a shared link opened on a
+ * connection too slow for the whole catalog. Returns true if it was found.
+ */
+export async function loadMissingProduct(id: string): Promise<boolean> {
+  if (!supabase) return false;
+  const { data, error } = await supabase
+    .from('content_items')
+    .select('id, data')
+    .eq('collection', 'products')
+    .eq('id', id)
+    .eq('visible', true)
+    .maybeSingle();
+  if (error || !data) return false;
+  const products = englishLists.get('products') ?? [];
+  if (!products.some((item) => item.id === id)) {
+    englishLists.set('products', [
+      ...products,
+      { ...BLANK_ITEMS.products, ...DEFAULT_ITEMS.get(`products/${id}`), ...preferWebp(data.data), id },
+    ]);
+    localizeContent();
+  }
+  return true;
 }
 
 /** Looks for changes made since the page was loaded. Returns true if any was applied. */

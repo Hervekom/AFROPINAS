@@ -106,6 +106,11 @@ export interface ProductItem {
   branchId: string;
   imageSrc: string;
   imageAlt: string;
+  /** Former price, shown crossed out when it is higher than the price. */
+  oldPrice?: string;
+  /** Shown in the selection of the shop's home page. */
+  featured?: boolean;
+  soldOut?: boolean;
 }
 
 export interface TeamMember {
