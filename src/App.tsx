@@ -10,6 +10,7 @@ import { ConversionBannerSection } from './components/sections/ConversionBannerS
 import { HeroSection } from './components/sections/HeroSection';
 import { MetricsStripSection } from './components/sections/MetricsStripSection';
 import { ServicesShowcaseSection } from './components/sections/ServicesShowcaseSection';
+import { ShopTeaserSection } from './components/sections/ShopTeaserSection';
 import { VideoReelsSection } from './components/sections/VideoReelsSection';
 import { StudioMapSection } from './components/sections/StudioMapSection';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from './data/brand';
@@ -167,6 +168,7 @@ export default function App() {
               onOpenBooking={() => handleOpenBooking()}
               onExploreServices={() => handleNavigate('services')}
             />
+            <ShopTeaserSection />
             <ServicesShowcaseSection onViewAllServices={() => handleNavigate('services')} />
             <VideoReelsSection />
             <AboutBranchesSplitSection

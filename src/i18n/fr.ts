@@ -331,4 +331,9 @@ export const FR_UI: Record<string, string> = {
   "product": "produit",
   "{0} and over": "{0} et plus",
   "{0} product(s) with a price to confirm": "{0} produit(s) au prix à confirmer",
+  "Our shop": "Notre boutique",
+  "Beauty products to take home": "Des produits de beauté à emporter",
+  "{0} products to reserve online": "{0} produits à réserver en ligne",
+  "{0} products": "{0} produits",
+  "Visit the shop": "Voir la boutique",
 };
