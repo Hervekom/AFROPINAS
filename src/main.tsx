@@ -48,9 +48,6 @@ if (/^\/admin(\/|$)/.test(window.location.pathname)) {
     );
   };
 
-  // Pages read the saved content directly, so it must be there before rendering.
-  loadSiteContent().then(render);
-
   // A visitor who comes back to an open page sees what changed in the meantime,
   // unless that would close a dialog or erase what they are writing.
   const isUnused = () =>
@@ -58,6 +55,13 @@ if (/^\/admin(\/|$)/.test(window.location.pathname)) {
     [...document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')].every(
       (field) => field.value === '',
     );
+  // Pages read the saved content directly, so it is loaded before rendering. On
+  // a slow connection it comes later: the page is then drawn again, without
+  // closing a dialog or erasing what the visitor is writing.
+  void loadSiteContent(() => {
+    if (isUnused()) version += 1;
+    render();
+  }).then(render);
   const refresh = async () => {
     if (document.visibilityState !== 'visible' || !isUnused()) return;
     if (await refreshSiteContent(isUnused)) {

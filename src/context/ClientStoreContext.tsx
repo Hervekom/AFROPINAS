@@ -516,6 +516,9 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
       const id = crypto.randomUUID();
       let saved = false;
       if (supabase) {
+        // Without an answer, the visitor is offered WhatsApp instead of waiting for ever.
+        const controller = new AbortController();
+        const timer = window.setTimeout(() => controller.abort(), 15000);
         const { error } = await supabase.from('reservations').insert({
           id,
           user_id: authUser?.id ?? null,
@@ -528,7 +531,8 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
           time_window: entry.timeWindow ?? null,
           items: entry.items ?? null,
           notes: entry.notes || null,
-        });
+        }).abortSignal(controller.signal);
+        window.clearTimeout(timer);
         if (error) console.error('Could not save the reservation:', error.message);
         saved = !error;
       }

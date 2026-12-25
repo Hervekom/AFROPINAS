@@ -6,7 +6,7 @@ import { FavoriteButton, ProductBadge, ProductImage, ProductPrice, ProductRow } 
 import { ShareButtons } from '../../components/shop/ShareProduct';
 import { useShopActions } from '../../components/shop/ShopActions';
 import { BRANCH_LOCATIONS } from '../../data/brand';
-import { loadMissingProduct } from '../../data/siteContent';
+import { getContentStatus, loadMissingProduct } from '../../data/siteContent';
 import { CONTACT, t } from '../../data/siteTexts';
 import { getCatalog, hasPhoto, similarProducts, type ShopProduct } from '../../lib/catalog';
 import { tr } from '../../lib/i18n';
@@ -251,7 +251,7 @@ export function ProductPage({ id, onReserve }: { id: string; onReserve: (name: s
     <div className="mx-auto max-w-6xl px-4 py-5 lg:px-8 lg:py-8">
       {product ? (
         <ProductDetails product={product} onReserve={onReserve} />
-      ) : missing ? (
+      ) : missing && getContentStatus() !== 'loading' ? (
         <NotFound title={tr('Product not found')} text={tr('It may have been removed from the shop.')} />
       ) : (
         <p role="status" className="flex items-center justify-center gap-3 py-24 text-sm text-[#D0C8BC]">

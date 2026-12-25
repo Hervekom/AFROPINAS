@@ -153,7 +153,10 @@ interface SiteContent {
 }
 
 const CACHE_KEY = 'afropinas_site_content_v1';
-const LOAD_TIMEOUT_MS = 4000;
+/** The first page does not wait longer than this: it then shows what is known. */
+const FIRST_RENDER_MS = 4000;
+/** The whole catalog can take a while on a phone. */
+const LOAD_TIMEOUT_MS = 30000;
 
 function readCache(): SiteContent | null {
   try {
@@ -168,7 +171,13 @@ function writeCache(content: SiteContent): void {
   try {
     window.localStorage.setItem(CACHE_KEY, JSON.stringify(content));
   } catch {
-    // Storage can be full or disabled. The website works without this copy.
+    // Storage can be full or disabled. The website works without this copy,
+    // but an older one must not stay and hide what changed since.
+    try {
+      window.localStorage.removeItem(CACHE_KEY);
+    } catch {
+      // Nothing was stored.
+    }
   }
 }
 
@@ -286,8 +295,27 @@ async function fetchAllItems(client: SupabaseClient, signal: AbortSignal): Promi
   }
 }
 
-async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
-  const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS);
+/** Runs a request that stops after a delay. AbortSignal.timeout() does not exist on older phones. */
+async function withTimeout<T>(run: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), LOAD_TIMEOUT_MS);
+  try {
+    return await run(controller.signal);
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+/** The copy served with the site: one small request, see api/site-content.ts. */
+async function fetchFromSite(signal: AbortSignal): Promise<SiteContent> {
+  const response = await fetch('/api/site-content', { signal });
+  if (!response.ok) throw new Error(`Site content: ${response.status}`);
+  const content = (await response.json()) as SiteContent;
+  if (!Array.isArray(content.items) || !Array.isArray(content.texts)) throw new Error('Site content: unexpected answer');
+  return content;
+}
+
+async function fetchFromDatabase(client: SupabaseClient, signal: AbortSignal): Promise<SiteContent> {
   const [items, texts] = await Promise.all([
     fetchAllItems(client, signal),
     client.from('site_texts').select('key, value').order('key').abortSignal(signal),
@@ -296,32 +324,61 @@ async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
   return { items, texts: texts.data };
 }
 
+async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
+  try {
+    return await withTimeout(fetchFromSite);
+  } catch (error) {
+    console.warn('Reading the database directly:', error);
+    return withTimeout((signal) => fetchFromDatabase(client, signal));
+  }
+}
+
+/** Whether the saved content is on screen, still on its way, or out of reach. */
+export type ContentStatus = 'loading' | 'ready' | 'failed';
+let status: ContentStatus = 'loading';
+
+export function getContentStatus(): ContentStatus {
+  return status;
+}
+
 /** Content on screen, to notice later changes. */
 let shown = '';
 
 /**
- * Loads what was saved in the admin area, before the first render. Without an
- * answer from the database, the last known content is used, then the defaults.
+ * Loads what was saved in the admin area, before the first render. When the
+ * answer is slow, the last known content is shown first, or else the defaults,
+ * and `onLate` is called once the page has to be drawn again.
  */
-export async function loadSiteContent(): Promise<void> {
+export async function loadSiteContent(onLate: () => void): Promise<void> {
   localizeContent();
   if (!supabase) {
     // Without a database, the care products come from this file, loaded apart to keep the site light.
     const { default: careProducts } = await import('./careProducts.json');
     englishLists.set('products', [...(englishLists.get('products') ?? []), ...careProducts]);
+    status = 'ready';
     localizeContent();
     return;
   }
-  try {
-    const content = await fetchSiteContent(supabase);
-    applySiteContent(content);
-    writeCache(content);
-    shown = JSON.stringify(content);
-  } catch (error) {
-    console.warn('Saved site content is unavailable:', error);
-    const cached = readCache();
-    if (cached) applySiteContent(cached);
-  }
+  let late = false;
+  const loading = fetchSiteContent(supabase)
+    .then((content) => {
+      applySiteContent(content);
+      writeCache(content);
+      shown = JSON.stringify(content);
+      status = 'ready';
+    })
+    .catch((error: unknown) => {
+      console.warn('Saved site content is unavailable:', error);
+      status = 'failed';
+    })
+    .then(() => {
+      if (late) onLate();
+    });
+  await Promise.race([loading, new Promise((resolve) => window.setTimeout(resolve, FIRST_RENDER_MS))]);
+  if (getContentStatus() === 'ready') return;
+  late = true;
+  const cached = readCache();
+  if (cached) applySiteContent(cached);
 }
 
 /**
@@ -359,6 +416,7 @@ export async function refreshSiteContent(canApply: () => boolean): Promise<boole
     applySiteContent(content);
     writeCache(content);
     shown = next;
+    status = 'ready';
     return true;
   } catch {
     return false;
