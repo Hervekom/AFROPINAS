@@ -1,5 +1,6 @@
 import { BRANCH_LOCATIONS, BRAND_IDENTITY } from '../data/brand';
 import { CONTACT, t, type SiteTextKey } from '../data/siteTexts';
+import type { ShopProduct } from './catalog';
 import { schemaOpeningHours } from './hours';
 
 const SITE_URL = 'https://afropinas.vercel.app';
@@ -29,7 +30,20 @@ export function applyPageSeo(page: Page): void {
   const title = page === 'home' ? t('seo.title') : t(`seo.${page}.title` as SiteTextKey) || t('seo.title');
   const description =
     page === 'home' ? t('seo.description') : t(`seo.${page}.description` as SiteTextKey) || t('seo.description');
-  const url = `${SITE_URL}${PATHS[page]}`;
+  applySeo({ title, description, path: PATHS[page] });
+}
+
+export interface PageSeo {
+  title: string;
+  description: string;
+  path: string;
+  /** Address of the picture shown when the page is shared. */
+  image?: string;
+}
+
+/** Same, for pages such as a product, whose texts come from the catalog. */
+export function applySeo({ title, description, path, image = '/og-image.jpg' }: PageSeo): void {
+  const url = `${SITE_URL}${path}`;
 
   document.title = title;
   setMeta('meta[name="description"]', 'content', description, () => {
@@ -46,6 +60,7 @@ export function applyPageSeo(page: Page): void {
     ['og:title', title],
     ['og:description', description],
     ['og:url', url],
+    ['og:image', new URL(image, SITE_URL).href],
   ]) {
     setMeta(`meta[property="${property}"]`, 'content', value, () => {
       const meta = document.createElement('meta');
@@ -53,6 +68,43 @@ export function applyPageSeo(page: Page): void {
       return meta;
     });
   }
+}
+
+/** Structured data of the page on screen. Null removes it. */
+export function setPageStructuredData(data: object | null): void {
+  const id = 'afropinas-page-data';
+  document.getElementById(id)?.remove();
+  if (!data) return;
+  const script = document.createElement('script');
+  script.id = id;
+  script.type = 'application/ld+json';
+  script.textContent = JSON.stringify(data);
+  document.head.appendChild(script);
+}
+
+/** Describes a product to Google: price, brand and picture. */
+export function productStructuredData(product: ShopProduct): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.description,
+    image: new URL(product.imageSrc, SITE_URL).href,
+    sku: product.id,
+    category: product.category,
+    ...(product.brandName ? { brand: { '@type': 'Brand', name: product.brandName } } : {}),
+    ...(product.priceValue !== null
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: `${SITE_URL}${product.url}`,
+            price: product.priceValue,
+            priceCurrency: 'PHP',
+            ...(product.soldOut ? { availability: 'https://schema.org/OutOfStock' } : {}),
+          },
+        }
+      : {}),
+  };
 }
 
 /**

@@ -106,6 +106,13 @@ export interface ProductItem {
   branchId: string;
   imageSrc: string;
   imageAlt: string;
+  /** When empty, the first key point is the brand if the name starts with it. */
+  brand?: string;
+  /** Former price, shown crossed out when it is higher than the price. */
+  oldPrice?: string;
+  /** Shown in the selection of the shop's home page. */
+  featured?: boolean;
+  soldOut?: boolean;
 }
 
 export interface TeamMember {

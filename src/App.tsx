@@ -5,7 +5,6 @@ import { Navbar, type AppPage } from './components/layout/Navbar';
 import { AboutBranchesSplitSection } from './components/sections/AboutBranchesSplitSection';
 import { AccountDrawerModal } from './components/sections/AccountDrawerModal';
 import { BookingDrawerModal, type InquiryMode } from './components/sections/BookingDrawerModal';
-import { CartDrawerModal } from './components/sections/CartDrawerModal';
 import { ClientTestimonialsSection } from './components/sections/ClientTestimonialsSection';
 import { ConversionBannerSection } from './components/sections/ConversionBannerSection';
 import { HeroSection } from './components/sections/HeroSection';
@@ -18,8 +17,9 @@ import { applyPageSeo, applyStructuredData } from './lib/seo';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { GalleryPage } from './pages/GalleryPage';
-import { ProductsPage } from './pages/ProductsPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { ShopPage } from './pages/shop/ShopPage';
+import { navigateTo } from './lib/shopRouter';
 
 function getPageFromLocation(): AppPage {
   if (typeof window === 'undefined') return 'home';
@@ -44,7 +44,6 @@ const ROUTE_PATHS: Record<AppPage, string> = {
 export default function App() {
   const [currentPage, setCurrentPage] = useState<AppPage>(getPageFromLocation);
   const [bookingOpen, setBookingOpen] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [inquiryMode, setInquiryMode] = useState<InquiryMode>('appointment');
   const [selectedBranchId, setSelectedBranchId] = useState(BRANCH_LOCATIONS[0].id);
@@ -53,7 +52,8 @@ export default function App() {
   const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0]?.name ?? '');
 
   useEffect(() => {
-    applyPageSeo(currentPage);
+    // The shop has many pages, which set their own title and description.
+    if (currentPage !== 'products') applyPageSeo(currentPage);
   }, [currentPage]);
 
   useEffect(() => {
@@ -88,8 +88,10 @@ export default function App() {
     const targetPath = ROUTE_PATHS[page] ?? '/';
     const targetUrl = sectionId ? `${targetPath}#${sectionId}` : targetPath;
 
-    if (window.location.pathname + window.location.hash !== targetUrl) {
+    if (window.location.pathname + window.location.search + window.location.hash !== targetUrl) {
       window.history.pushState({}, '', targetUrl);
+      // The pages with several addresses, such as the shop, follow this event.
+      window.dispatchEvent(new PopStateEvent('popstate'));
     }
 
     setCurrentPage(page);
@@ -129,13 +131,15 @@ export default function App() {
     setBookingOpen(true);
   };
 
+  const openBag = () => navigateTo('/shop/bag');
+
   return (
     <div id="top" className="min-h-screen bg-[#050403] text-[#FAF6EE] max-lg:pb-[calc(5rem+env(safe-area-inset-bottom))]">
       <Navbar
         currentPage={currentPage}
         onNavigate={handleNavigate}
         onOpenBooking={() => handleOpenBooking()}
-        onOpenCart={() => setCartOpen(true)}
+        onOpenCart={openBag}
         onOpenAccount={() => setAccountOpen(true)}
       />
 
@@ -148,10 +152,10 @@ export default function App() {
         ) : currentPage === 'services' ? (
           <ServicesPage onOpenBooking={handleOpenBooking} />
         ) : currentPage === 'products' ? (
-          <ProductsPage
-            onInquireProduct={handleInquireProduct}
+          <ShopPage
+            onReserveProduct={handleInquireProduct}
             onOpenBooking={() => handleOpenBooking()}
-            onOpenCart={() => setCartOpen(true)}
+            onOpenAccount={() => setAccountOpen(true)}
           />
         ) : currentPage === 'gallery' ? (
           <GalleryPage onOpenBooking={handleOpenBooking} />
@@ -196,17 +200,10 @@ export default function App() {
         onClose={() => setBookingOpen(false)}
       />
 
-      <CartDrawerModal
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        onBrowseProducts={() => handleNavigate('products')}
-        onOpenAccount={() => setAccountOpen(true)}
-      />
-
       <AccountDrawerModal
         open={accountOpen}
         onClose={() => setAccountOpen(false)}
-        onOpenCart={() => setCartOpen(true)}
+        onOpenCart={openBag}
       />
     </div>
   );

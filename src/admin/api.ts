@@ -24,6 +24,8 @@ export interface ReservationRow {
   preferred_date: string | null;
   time_window: string | null;
   notes: string | null;
+  /** Products of a bag. */
+  items: Array<{ name: string; quantity: number; price?: string }> | null;
 }
 
 export interface MessageRow {

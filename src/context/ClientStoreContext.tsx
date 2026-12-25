@@ -29,7 +29,7 @@ export interface ClientReservationRecord {
   branchId: string;
   branchName: string;
   summary: string;
-  items?: Array<{ productId: string; name: string; quantity: number }>;
+  items?: Array<{ productId: string; name: string; quantity: number; price?: string }>;
 }
 
 export interface ReservationInput extends Omit<ClientReservationRecord, 'id' | 'createdAt'> {
