@@ -119,8 +119,8 @@ export const SITE_TEXT_GROUPS = [
     fields: [
       { key: 'products.eyebrow', label: 'Petit titre', value: 'AFROPINAS Beauty Collection', max: 50 },
       { key: 'products.title', label: 'Titre', value: 'Shop', max: 40 },
-      { key: 'products.subtitle', label: 'Sous-titre', value: 'Wigs, Hair, Beard & Skin Care', max: 42 },
-      { key: 'products.text', label: 'Texte', kind: 'long', value: 'Lace front wigs in every length, texture and color, plus curated hair elixirs, braid and edge care, beard grooming essentials, and botanical skin treatments—available for studio pickup in Pasig and Taguig.' },
+      { key: 'products.subtitle', label: 'Sous-titre', value: 'Wigs & Hair Care', max: 42 },
+      { key: 'products.text', label: 'Texte', kind: 'long', value: 'Lace front wigs in every length, texture and color, plus shampoos, treatments, hair color, styling products and accessories, available for studio pickup in Pasig and Taguig.' },
     ],
   },
   {
@@ -230,8 +230,8 @@ export const SITE_TEXT_GROUPS = [
       { key: 'seo.about.description', label: 'About Us : description', kind: 'long', max: 220, value: 'Meet AFROPINAS: an African and Filipino beauty house with a flagship lounge in Pasig and a barbershop in Taguig, Metro Manila.' },
       { key: 'seo.services.title', label: 'Services : titre', value: 'Braids, Fades, Nails & Spa in Pasig and Taguig | AFROPINAS', max: 70 },
       { key: 'seo.services.description', label: 'Services : description', kind: 'long', max: 220, value: 'Knotless braids, cornrows, locs, skin fades, hair color, nails, makeup, massage, facials and studio photography. Book online or on WhatsApp.' },
-      { key: 'seo.products.title', label: 'Products : titre', value: 'Shop Wigs, Hair & Beauty Products | AFROPINAS Pasig & Taguig', max: 70 },
-      { key: 'seo.products.description', label: 'Products : description', kind: 'long', max: 220, value: 'Lace front wigs, salon-grade hair elixirs, braid and edge care, beard grooming kits and body care, for pickup at our Pasig and Taguig studios.' },
+      { key: 'seo.products.title', label: 'Products : titre', value: 'Shop Wigs & Hair Care | AFROPINAS Pasig & Taguig', max: 70 },
+      { key: 'seo.products.description', label: 'Products : description', kind: 'long', max: 220, value: 'Lace front wigs, shampoos, treatments, hair color, styling products, brushes and accessories, for pickup at our Pasig and Taguig studios.' },
       { key: 'seo.gallery.title', label: 'Gallery : titre', value: 'Gallery: Braids, Fades, Nails & Glam | AFROPINAS', max: 70 },
       { key: 'seo.gallery.description', label: 'Gallery : description', kind: 'long', max: 220, value: 'Real looks from AFROPINAS: braids, skin fades, nail art, makeup and spa sessions at our Pasig and Taguig studios.' },
       { key: 'seo.contact.title', label: 'Contact : titre', value: 'Contact & Opening Hours | AFROPINAS Pasig and Taguig', max: 70 },

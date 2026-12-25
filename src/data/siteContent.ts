@@ -249,21 +249,35 @@ function applySiteContent(content: SiteContent): void {
   localizeContent();
 }
 
-async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
-  const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS);
-  const [items, texts] = await Promise.all([
-    client
+/** The database returns at most 1000 rows per request: longer lists are read in pages. */
+const PAGE_ROWS = 1000;
+
+async function fetchAllItems(client: SupabaseClient, signal: AbortSignal): Promise<SiteContent['items']> {
+  const all: SiteContent['items'] = [];
+  for (let from = 0; ; from += PAGE_ROWS) {
+    const { data, error } = await client
       .from('content_items')
       .select('collection, id, data')
       .eq('visible', true)
       .order('position')
+      .order('collection')
       .order('id')
-      .abortSignal(signal),
+      .range(from, from + PAGE_ROWS - 1)
+      .abortSignal(signal);
+    if (error) throw error;
+    all.push(...data);
+    if (data.length < PAGE_ROWS) return all;
+  }
+}
+
+async function fetchSiteContent(client: SupabaseClient): Promise<SiteContent> {
+  const signal = AbortSignal.timeout(LOAD_TIMEOUT_MS);
+  const [items, texts] = await Promise.all([
+    fetchAllItems(client, signal),
     client.from('site_texts').select('key, value').order('key').abortSignal(signal),
   ]);
-  if (items.error) throw items.error;
   if (texts.error) throw texts.error;
-  return { items: items.data, texts: texts.data };
+  return { items, texts: texts.data };
 }
 
 /** Content on screen, to notice later changes. */
@@ -275,7 +289,13 @@ let shown = '';
  */
 export async function loadSiteContent(): Promise<void> {
   localizeContent();
-  if (!supabase) return;
+  if (!supabase) {
+    // Without a database, the care products come from this file, loaded apart to keep the site light.
+    const { default: careProducts } = await import('./careProducts.json');
+    englishLists.set('products', [...(englishLists.get('products') ?? []), ...careProducts]);
+    localizeContent();
+    return;
+  }
   try {
     const content = await fetchSiteContent(supabase);
     applySiteContent(content);

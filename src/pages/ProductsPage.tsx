@@ -1,4 +1,4 @@
-import { Check, MapPin, Plus, ShoppingBag, X, ZoomIn } from 'lucide-react';
+import { Check, MapPin, Plus, Search, ShoppingBag, X, ZoomIn } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { LuxuryButton } from '../components/brand/LuxuryButton';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
@@ -7,6 +7,12 @@ import { useClientStore } from '../context/ClientStoreContext';
 import { BEAUTY_PRODUCTS, type ProductItem } from '../data/brand';
 import { t } from '../data/siteTexts';
 import { tr } from '../lib/i18n';
+
+/** Products shown at first, and added by each "Show more". */
+const PAGE_SIZE = 24;
+
+/** Lower case without accents, so that a search ignores both. */
+const plain = (text: string) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 interface ProductsPageProps {
   onInquireProduct: (productName: string, defaultBranchId?: string) => void;
@@ -128,10 +134,29 @@ export function ProductsPage({
   const [zoomedProduct, setZoomedProduct] = useState<ProductItem | null>(null);
   const { cartItems, cartCount, addToCart } = useClientStore();
 
-  const visibleProducts =
-    selectedCategory === 'All'
-      ? BEAUTY_PRODUCTS
-      : BEAUTY_PRODUCTS.filter((item) => item.category === selectedCategory);
+  const [search, setSearch] = useState('');
+  const [selectedType, setSelectedType] = useState('');
+  const [shownCount, setShownCount] = useState(PAGE_SIZE);
+
+  // Large categories are also sorted by type, such as Shampoo, read from the subtitles.
+  const typeCounts = new Map<string, number>();
+  for (const item of BEAUTY_PRODUCTS) {
+    if (item.category === selectedCategory && item.subtitle) {
+      typeCounts.set(item.subtitle, (typeCounts.get(item.subtitle) ?? 0) + 1);
+    }
+  }
+  const types = [...typeCounts].filter(([, count]) => count > 1).sort((a, b) => b[1] - a[1]);
+  const showTypes = types.length > 1;
+
+  const words = plain(search).split(/\s+/).filter(Boolean);
+  const matchingProducts = BEAUTY_PRODUCTS.filter((item) => {
+    if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
+    if (showTypes && selectedType && item.subtitle !== selectedType) return false;
+    if (words.length === 0) return true;
+    const text = plain([item.name, item.category, item.subtitle, ...item.keyNotes].join(' '));
+    return words.every((word) => text.includes(word));
+  });
+  const visibleProducts = matchingProducts.slice(0, shownCount);
 
   const handleAddToBag = (product: ProductItem) => {
     addToCart(product, 1);
@@ -185,7 +210,11 @@ export function ProductsPage({
                     type="button"
                     role="tab"
                     aria-selected={active}
-                    onClick={() => setSelectedCategory(category)}
+                    onClick={() => {
+                      setSelectedCategory(category);
+                      setSelectedType('');
+                      setShownCount(PAGE_SIZE);
+                    }}
                     className={`rounded-[2px] border px-3.5 py-2.5 text-[11px] font-medium tracking-[0.12em] uppercase transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer sm:px-4 sm:tracking-[0.14em] ${
                       active
                         ? 'btn-gold-metallic font-semibold'
@@ -200,7 +229,7 @@ export function ProductsPage({
 
             <div className="flex items-center gap-3">
               <span className="text-[11px] tracking-[0.14em] text-[#9A9082] uppercase tabular-nums">
-                {visibleProducts.length} Curated Essentials
+                {matchingProducts.length} {tr('products')}
               </span>
               {cartCount > 0 ? (
                 <button
@@ -220,6 +249,46 @@ export function ProductsPage({
       {/* 3-Column Luxury Product Grid */}
       <section aria-label={tr('AFROPINAS beauty products')} className="bg-[#050403] py-14 lg:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-8">
+          <div className="mx-auto mb-8 flex max-w-2xl flex-col gap-3 sm:flex-row">
+          <label className="relative block flex-1">
+            <span className="sr-only">{tr('Search a product or a brand')}</span>
+            <Search
+              className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#D4AA56]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setShownCount(PAGE_SIZE);
+              }}
+              placeholder={tr('Search a product or a brand')}
+              className="w-full rounded-[2px] border border-[#D4AA56]/45 bg-[#14100B] py-3 pr-3.5 pl-10 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
+            />
+          </label>
+          {showTypes ? (
+            <select
+              aria-label={tr('Product type')}
+              value={selectedType}
+              onChange={(event) => {
+                setSelectedType(event.target.value);
+                setShownCount(PAGE_SIZE);
+              }}
+              className="rounded-[2px] border border-[#D4AA56]/45 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
+            >
+              <option value="">{tr('All types')}</option>
+              {types.map(([type, count]) => (
+                <option key={type} value={type}>
+                  {type} ({count})
+                </option>
+              ))}
+            </select>
+          ) : null}
+          </div>
+          {matchingProducts.length === 0 ? (
+            <p className="text-center text-sm text-[#D0C8BC]">{tr('No product matches this search.')}</p>
+          ) : null}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {visibleProducts.map((product) => {
               const bagQuantity =
@@ -268,10 +337,12 @@ export function ProductsPage({
                   </div>
 
                   <div className="space-y-3 border-t border-[#FAF6EE]/10 px-6 py-4">
-                    <p className="flex items-center gap-1.5 text-[11px] text-[#D0C8BC]">
-                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-                      <span>{product.branchAvailability}</span>
-                    </p>
+                    {product.branchAvailability ? (
+                      <p className="flex items-center gap-1.5 text-[11px] text-[#D0C8BC]">
+                        <MapPin className="h-3.5 w-3.5 shrink-0 text-[#D4AA56]" aria-hidden="true" />
+                        <span>{product.branchAvailability}</span>
+                      </p>
+                    ) : null}
 
                     <div className="grid grid-cols-2 gap-2.5">
                       <LuxuryButton
@@ -313,6 +384,17 @@ export function ProductsPage({
               );
             })}
           </div>
+          {matchingProducts.length > shownCount ? (
+            <div className="mt-10 text-center">
+              <LuxuryButton
+                variant="secondary"
+                size="md"
+                onClick={() => setShownCount((count) => count + PAGE_SIZE)}
+              >
+                {tr('Show more')} ({matchingProducts.length - shownCount})
+              </LuxuryButton>
+            </div>
+          ) : null}
         </div>
       </section>
 
