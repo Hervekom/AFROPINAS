@@ -29,9 +29,6 @@ function SearchBox({ initialQuery }: { initialQuery: string }) {
   const active = open && query.length >= 2;
   const catalog = getCatalog();
   const results = active ? searchProducts(catalog.products, query) : [];
-  const brands = active
-    ? catalog.brands.filter((brand) => plainText(brand.name).includes(plainText(query))).slice(0, 3)
-    : [];
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -64,8 +61,8 @@ function SearchBox({ initialQuery }: { initialQuery: string }) {
         onFocus={() => setOpen(true)}
         enterKeyHint="search"
         autoComplete="off"
-        aria-label={tr('Search a product or a brand')}
-        placeholder={tr('Search a product or a brand')}
+        aria-label={tr('Search a product')}
+        placeholder={tr('Search a product')}
         className="h-12 w-full rounded-[6px] border border-[#D4AA56]/55 bg-[#14100B] pr-14 pl-4 text-base text-ellipsis text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#E8C97E] focus:ring-1 focus:ring-[#E8C97E] focus:outline-none"
       />
       <button
@@ -77,17 +74,6 @@ function SearchBox({ initialQuery }: { initialQuery: string }) {
       </button>
       {active ? (
         <div className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-[60dvh] overflow-y-auto rounded-[6px] border border-[#D4AA56]/45 bg-[#0A0806] py-2 shadow-2xl">
-          {brands.map((brand) => (
-            <SiteLink
-              key={brand.slug}
-              href={`/shop/brand/${brand.slug}`}
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center justify-between gap-3 px-4 text-sm text-[#FFFFFF] hover:bg-[#D4AA56]/10"
-            >
-              <span>{tr('Brand: {0}', brand.name)}</span>
-              <span className="text-xs text-[#9A9082]">{brand.count}</span>
-            </SiteLink>
-          ))}
           {results.slice(0, SUGGESTIONS).map((product) => (
             <SiteLink
               key={product.id}
@@ -110,7 +96,7 @@ function SearchBox({ initialQuery }: { initialQuery: string }) {
               {tr('See the {0} results', results.length)}
             </button>
           ) : null}
-          {results.length === 0 && brands.length === 0 ? (
+          {results.length === 0 ? (
             <p className="px-4 py-3 text-sm text-[#D0C8BC]">{tr('No product matches this search.')}</p>
           ) : null}
         </div>
@@ -183,9 +169,6 @@ export function ShopHeader({ path, query }: { path: string; query: string }) {
               ) : null}
             </div>
           ))}
-          <SiteLink href="/shop/brands" className={linkClass(path === '/shop/brands' || path.startsWith('/shop/brand/'))}>
-            {tr('Brands')}
-          </SiteLink>
           {hasOffers ? (
             <SiteLink href="/shop/offers" className={linkClass(path === '/shop/offers')}>
               {tr('Offers')}

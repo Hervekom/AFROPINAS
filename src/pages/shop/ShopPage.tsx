@@ -8,7 +8,6 @@ import { tr } from '../../lib/i18n';
 import { applySeo, setPageStructuredData } from '../../lib/seo';
 import { useLocationParts } from '../../lib/shopRouter';
 import { BagPage } from './BagPage';
-import { BrandsPage } from './BrandsPage';
 import { FavoritesPage } from './FavoritesPage';
 import { ListingPage } from './ListingPage';
 import { NotFound } from './NotFound';
@@ -70,20 +69,6 @@ export function ShopPage({ onReserveProduct, onOpenBooking, onOpenAccount }: Sho
         />
       );
     }
-  } else if (section === 'brand') {
-    const brand = catalog.brands.find((item) => item.slug === first);
-    if (brand) {
-      name = brand.name;
-      content = (
-        <ListingPage
-          key={path}
-          title={brand.name}
-          crumbs={[{ name: tr('Brands'), href: '/shop/brands' }, { name: brand.name }]}
-          products={catalog.products.filter((product) => product.brandSlug === brand.slug)}
-          hideBrands
-        />
-      );
-    }
   } else if (section === 'search') {
     name = tr('Search');
     content = (
@@ -104,9 +89,6 @@ export function ShopPage({ onReserveProduct, onOpenBooking, onOpenAccount }: Sho
         products={catalog.products.filter((product) => product.oldPriceValue !== null)}
       />
     );
-  } else if (section === 'brands') {
-    name = tr('Brands');
-    content = <BrandsPage />;
   } else if (section === 'favorites') {
     name = tr('My favorites');
     content = <FavoritesPage />;

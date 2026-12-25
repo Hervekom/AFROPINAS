@@ -64,13 +64,10 @@ function ProductDetails({ product, onReserve }: { product: ShopProduct; onReserv
   const { addToBag } = useShopActions();
   const [quantity, setQuantity] = useState(1);
   const [zoomed, setZoomed] = useState(false);
-  const { categories, products, byId } = getCatalog();
+  const { categories, byId } = getCatalog();
   const category = categories.find((item) => item.slug === product.categorySlug);
   const type = category?.types.find((item) => item.slug === product.typeSlug);
   const recent = recentlyViewed.use().flatMap((id) => (id === product.id ? [] : (byId.get(id) ?? [])));
-  const sameBrand = product.brandSlug
-    ? products.filter((item) => item.brandSlug === product.brandSlug && item.id !== product.id)
-    : [];
   const question = tr('Hello AFROPINAS, I have a question about this product: {0}', product.name);
 
   useEffect(() => {
@@ -117,12 +114,7 @@ function ProductDetails({ product, onReserve }: { product: ShopProduct; onReserv
         </div>
 
         <div className="min-w-0">
-          {product.brandSlug ? (
-            <SiteLink href={`/shop/brand/${product.brandSlug}`} className="text-sm font-semibold text-[#D4AA56] hover:text-[#E8C97E]">
-              {product.brandName}
-            </SiteLink>
-          ) : null}
-          <h1 className="mt-1.5 font-display text-3xl leading-tight font-medium sm:text-4xl">{product.name}</h1>
+          <h1 className="font-display text-3xl leading-tight font-medium sm:text-4xl">{product.name}</h1>
           <p className="mt-1.5 text-sm text-[#D0C8BC]">{product.subtitle}</p>
           <div className="mt-4">
             <ProductPrice product={product} large />
@@ -222,11 +214,6 @@ function ProductDetails({ product, onReserve }: { product: ShopProduct; onReserv
           title={tr('Similar products')}
           products={similarProducts(product, 10)}
           href={`/shop/c/${product.categorySlug}${type ? `/${type.slug}` : ''}`}
-        />
-        <ProductRow
-          title={tr('More from {0}', product.brandName)}
-          products={sameBrand.slice(0, 10)}
-          href={`/shop/brand/${product.brandSlug}`}
         />
         <ProductRow title={tr('Recently viewed')} products={recent} />
       </div>

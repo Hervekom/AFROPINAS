@@ -250,8 +250,6 @@ export const ADMIN_EN: Record<string, string> = {
   "Rayon": "Department",
   "Type de produit": "Product type",
   "Par exemple Shampoo. Les produits du même type sont rangés ensemble dans leur rayon.": "For example Shampoo. Products of the same type are listed together in their department.",
-  "Marque": "Brand",
-  "Si elle est vide, le premier point clé sert de marque quand le nom du produit commence par lui.": "When empty, the first key point is used as the brand if the product name starts with it.",
   "Les services de la page Services et du formulaire de rendez-vous. Leur numéro suit leur ordre.": "The services of the Services page and of the appointment form. Their number follows their order.",
   "Libellé": "Label",
   "Ligne 1": "Line 1",

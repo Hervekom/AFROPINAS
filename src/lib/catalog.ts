@@ -1,9 +1,8 @@
 import { BEAUTY_PRODUCTS, type ProductItem } from '../data/brand';
-import promoPhotoNames from '../data/promoPhotos.json';
 import { englishItems, getContentVersion } from '../data/siteContent';
 import { plainText, slugify } from './slug';
 
-// The products of the shop, sorted by department, type and brand. Addresses are
+// The products of the shop, sorted by department and type. Addresses are
 // built from the English names, so that a shared link works in both languages.
 
 export interface ShopProduct extends ProductItem {
@@ -36,7 +35,6 @@ export interface Catalog {
   products: ShopProduct[];
   byId: Map<string, ShopProduct>;
   categories: ShopCategory[];
-  brands: ShopGroup[];
 }
 
 /** "₱1,250.50" gives 1250.5. A range or a text such as "On request" gives null. */
@@ -61,20 +59,12 @@ export function discountOf(product: ShopProduct): number {
   return Math.round((1 - product.priceValue / product.oldPriceValue) * 100);
 }
 
-const promoPhotos = new Set(promoPhotoNames);
-
-/** A real photo without another shop's sale banner, fit for the front of the shop. */
-export function hasCleanPhoto(product: ProductItem): boolean {
-  return hasPhoto(product) && !promoPhotos.has(/\/([^/]+)\.webp$/.exec(product.imageSrc)?.[1] ?? '');
-}
-
 export function hasPhoto(product: ProductItem): boolean {
   return product.imageSrc !== '' && !product.imageSrc.endsWith('.svg');
 }
 
-/** The brand typed in the admin area, else the first key point when the name starts with it. */
+/** The first key point, when the name of the product starts with it. */
 function brandOf(item: ProductItem): string {
-  if (item.brand?.trim()) return item.brand.trim();
   const first = item.keyNotes[0]?.trim() ?? '';
   const key = slugify(first).replace(/-/g, '');
   return key && slugify(item.name).replace(/-/g, '').startsWith(key) ? first : '';
@@ -123,7 +113,7 @@ function buildCatalog(): Catalog {
       products: own,
       // A type with a single product, such as the details of a wig, is not worth a page.
       types: countBy(own, (p) => p.typeSlug, (p) => p.subtitle).filter((type) => type.count > 1),
-      cover: own.find((p) => p.featured && hasPhoto(p)) ?? own.find(hasCleanPhoto) ?? own[0],
+      cover: own.find((p) => p.featured && hasPhoto(p)) ?? own.find(hasPhoto) ?? own[0],
     };
   });
 
@@ -131,7 +121,6 @@ function buildCatalog(): Catalog {
     products,
     byId: new Map(products.map((p) => [p.id, p])),
     categories,
-    brands: countBy(products, (p) => p.brandSlug, (p) => p.brandName),
   };
 }
 

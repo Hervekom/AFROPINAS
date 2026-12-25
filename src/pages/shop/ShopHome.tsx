@@ -4,7 +4,7 @@ import { ConversionBannerSection } from '../../components/sections/ConversionBan
 import { ProductImage, ProductRow } from '../../components/shop/ProductCard';
 import { BRANCH_LOCATIONS } from '../../data/brand';
 import { t } from '../../data/siteTexts';
-import { getCatalog, hasCleanPhoto, type ShopProduct } from '../../lib/catalog';
+import { getCatalog, hasPhoto, type ShopProduct } from '../../lib/catalog';
 import { tr } from '../../lib/i18n';
 import { recentlyViewed } from '../../lib/shopLists';
 import { SiteLink } from '../../lib/shopRouter';
@@ -17,7 +17,7 @@ function pickVaried(products: ShopProduct[]): ShopProduct[] {
   const picked: ShopProduct[] = [];
   for (const product of products) {
     if (picked.length === ROW_SIZE) break;
-    if (!hasCleanPhoto(product) || product.soldOut) continue;
+    if (!hasPhoto(product) || product.soldOut) continue;
     const count = perBrand.get(product.brandSlug) ?? 0;
     if (product.brandSlug && count >= 2) continue;
     perBrand.set(product.brandSlug, count + 1);
@@ -27,7 +27,7 @@ function pickVaried(products: ShopProduct[]): ShopProduct[] {
 }
 
 export function ShopHome({ onOpenBooking }: { onOpenBooking: () => void }) {
-  const { categories, brands, products, byId } = getCatalog();
+  const { categories, products, byId } = getCatalog();
   const recent = recentlyViewed.use().flatMap((id) => byId.get(id) ?? []);
   const featured = products.filter((product) => product.featured);
   const offers = products.filter((product) => product.oldPriceValue !== null);
@@ -99,29 +99,6 @@ export function ShopHome({ onOpenBooking }: { onOpenBooking: () => void }) {
             href={`/shop/c/${category.slug}`}
           />
         ))}
-
-        {brands.length > 0 ? (
-          <section className="mt-12">
-            <div className="mb-4 flex items-end justify-between gap-4">
-              <h2 className="font-display text-2xl font-medium sm:text-3xl">{tr('Shop by brand')}</h2>
-              <SiteLink href="/shop/brands" className="inline-flex min-h-10 items-center text-xs font-semibold text-[#E8C97E] hover:text-[#FFFFFF]">
-                {tr('All {0} brands', brands.length)}
-              </SiteLink>
-            </div>
-            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-              {brands.slice(0, 18).map((brand) => (
-                <li key={brand.slug}>
-                  <SiteLink
-                    href={`/shop/brand/${brand.slug}`}
-                    className="flex min-h-14 items-center justify-center rounded-[6px] border border-[#D4AA56]/30 bg-[#0A0806] px-3 text-center font-display text-lg leading-tight text-[#FAF6EE] hover:border-[#E8C97E] hover:text-[#E8C97E]"
-                  >
-                    {brand.name}
-                  </SiteLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
 
         <ProductRow title={tr('Recently viewed')} products={recent} />
       </div>

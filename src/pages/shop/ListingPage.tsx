@@ -31,16 +31,14 @@ interface ListingPageProps {
   /** Department on screen, whose types are listed. */
   category?: ShopCategory;
   activeType?: string;
-  hideBrands?: boolean;
 }
 
-function groupsOf(products: ShopProduct[], slug: 'brandSlug' | 'categorySlug', name: 'brandName' | 'category'): ShopGroup[] {
+function departmentsOf(products: ShopProduct[]): ShopGroup[] {
   const groups = new Map<string, ShopGroup>();
   for (const product of products) {
-    if (!product[slug]) continue;
-    const group = groups.get(product[slug]);
+    const group = groups.get(product.categorySlug);
     if (group) group.count += 1;
-    else groups.set(product[slug], { slug: product[slug], name: product[name], count: 1 });
+    else groups.set(product.categorySlug, { slug: product.categorySlug, name: product.category, count: 1 });
   }
   return [...groups.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
@@ -92,14 +90,13 @@ function CheckList({ title, options, selected, onToggle }: {
   );
 }
 
-/** Products of a department, a brand or a search, with filters kept in the address. */
-export function ListingPage({ title, crumbs, products, category, activeType, hideBrands = false }: ListingPageProps) {
+/** Products of a department or a search, with filters kept in the address. */
+export function ListingPage({ title, crumbs, products, category, activeType }: ListingPageProps) {
   const { query } = useLocationParts();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const top = useRef<HTMLDivElement>(null);
 
   const list = (key: string) => (query.get(key) ?? '').split(',').filter(Boolean);
-  const chosenBrands = list('brand');
   const chosenCategories = list('category');
   const band = PRICE_BANDS.find((item) => item.id === query.get('price'));
   const sortKey = query.get('sort') ?? '';
@@ -120,39 +117,30 @@ export function ListingPage({ title, crumbs, products, category, activeType, hid
   const toggle = (key: string, chosen: string[], slug: string) =>
     change({ [key]: (chosen.includes(slug) ? chosen.filter((item) => item !== slug) : [...chosen, slug]).join(',') });
 
-  const inBrands = (p: ShopProduct) => chosenBrands.length === 0 || chosenBrands.includes(p.brandSlug);
   const inCategories = (p: ShopProduct) => chosenCategories.length === 0 || chosenCategories.includes(p.categorySlug);
   const inBand = (p: ShopProduct, limits = band) =>
     !limits || (p.priceValue !== null && p.priceValue >= limits.min && p.priceValue < limits.max);
 
-  const found = products.filter((p) => inBrands(p) && inCategories(p) && inBand(p));
+  const found = products.filter((p) => inCategories(p) && inBand(p));
   const compare = SORTS[sort].compare;
   if (compare) found.sort(compare);
 
   // Each filter counts what the other ones leave.
-  const brandOptions = hideBrands ? [] : groupsOf(products.filter((p) => inCategories(p) && inBand(p)), 'brandSlug', 'brandName');
-  const categoryOptions = category ? [] : groupsOf(products.filter((p) => inBrands(p) && inBand(p)), 'categorySlug', 'category');
-  const forBands = products.filter((p) => inBrands(p) && inCategories(p));
+  const categoryOptions = category ? [] : departmentsOf(products.filter((p) => inBand(p)));
+  const forBands = products.filter(inCategories);
   const bandOptions = PRICE_BANDS.map((item) => ({ ...item, count: forBands.filter((p) => inBand(p, item)).length }));
 
   const lastPage = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
   const page = Math.min(lastPage, Math.max(1, Math.floor(Number(query.get('page'))) || 1));
   const visible = found.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
-  const activeCount = chosenBrands.length + chosenCategories.length + (band ? 1 : 0);
-  const clearAll = () => change({ brand: '', category: '', price: '' });
+  const activeCount = chosenCategories.length + (band ? 1 : 0);
+  const clearAll = () => change({ category: '', price: '' });
 
-  const nameOf = (slug: string, key: 'brandSlug' | 'categorySlug', name: 'brandName' | 'category') =>
-    products.find((p) => p[key] === slug)?.[name] ?? slug;
   const chips = [
     ...chosenCategories.map((slug) => ({
       id: `c-${slug}`,
-      label: nameOf(slug, 'categorySlug', 'category'),
+      label: products.find((p) => p.categorySlug === slug)?.category ?? slug,
       remove: () => toggle('category', chosenCategories, slug),
-    })),
-    ...chosenBrands.map((slug) => ({
-      id: `b-${slug}`,
-      label: nameOf(slug, 'brandSlug', 'brandName'),
-      remove: () => toggle('brand', chosenBrands, slug),
     })),
     ...(band ? [{ id: 'price', label: band.label(), remove: () => change({ price: '' }) }] : []),
   ];
@@ -237,14 +225,6 @@ export function ListingPage({ title, crumbs, products, category, activeType, hid
                 ))}
               </ul>
             </fieldset>
-            {brandOptions.length > 1 || chosenBrands.length > 0 ? (
-              <CheckList
-                title={tr('Brand')}
-                options={brandOptions}
-                selected={chosenBrands}
-                onToggle={(slug) => toggle('brand', chosenBrands, slug)}
-              />
-            ) : null}
             <button
               type="button"
               onClick={() => {

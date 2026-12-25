@@ -94,7 +94,6 @@ export const BLANK_ITEMS: { [K in CollectionName]: Omit<CollectionItems[K], 'id'
     branchId: '',
     imageSrc: '',
     imageAlt: '',
-    brand: '',
     oldPrice: '',
     featured: false,
     soldOut: false,

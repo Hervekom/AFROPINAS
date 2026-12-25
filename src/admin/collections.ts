@@ -70,7 +70,6 @@ export const COLLECTION_CONFIGS: CollectionConfig[] = [
       { name: 'category', label: 'Rayon', kind: 'category', required: true, max: 40 },
       { name: 'imageSrc', label: 'Photo', kind: 'image', required: true },
       { name: 'subtitle', label: 'Type de produit', hint: 'Par exemple Shampoo. Les produits du même type sont rangés ensemble dans leur rayon.', max: 100 },
-      { name: 'brand', label: 'Marque', hint: 'Si elle est vide, le premier point clé sert de marque quand le nom du produit commence par lui.', max: 60 },
       { name: 'description', label: 'Description', kind: 'long', max: 800 },
       { name: 'keyNotes', label: 'Points clés', kind: 'lines', hint: 'Un point par ligne.' },
       { name: 'branchAvailability', label: 'Disponibilité', hint: 'Par exemple : Pasig & Taguig Inquiries.', max: 80 },

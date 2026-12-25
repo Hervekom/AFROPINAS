@@ -88,7 +88,7 @@ export function ProductCard({ product }: { product: ShopProduct }) {
       </div>
       <FavoriteButton product={product} className="absolute top-2 right-2 h-10 w-10" />
       <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <p className="truncate text-[11px] font-medium text-[#D4AA56]">{product.brandName || product.category}</p>
+        <p className="truncate text-[11px] font-medium text-[#D4AA56]">{product.subtitle || product.category}</p>
         <h3 className="mt-1 font-sans text-[13px] leading-snug font-medium text-[#FFFFFF] sm:text-sm">
           <SiteLink href={product.url} className="line-clamp-3 hover:text-[#E8C97E] sm:line-clamp-2">
             {product.name}
