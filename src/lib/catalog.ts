@@ -105,6 +105,8 @@ function buildCatalog(): Catalog {
       ),
     };
   });
+  // Products that only have a drawing come last; the others keep the order of the admin area.
+  products.sort((a, b) => Number(hasPhoto(b)) - Number(hasPhoto(a)));
 
   const categories = countBy(products, (p) => p.categorySlug, (p) => p.category).map((group): ShopCategory => {
     const own = products.filter((p) => p.categorySlug === group.slug);
