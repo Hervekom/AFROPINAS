@@ -257,7 +257,7 @@ export function CartDrawerModal({
               {tr('Your Beauty Bag Is Empty')}
             </h3>
             <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[#D0C8BC]">
-              {tr('Add salon-grade hair elixirs, braid care, beard essentials, or skin treatments to reserve them together for studio pickup in Pasig or Taguig.')}
+              {tr('Add wigs, shampoos, treatments or styling products to reserve them together for studio pickup in Pasig or Taguig.')}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

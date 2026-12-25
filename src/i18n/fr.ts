@@ -3,6 +3,12 @@
 
 export const FR_UI: Record<string, string> = {
   Language: 'Langue',
+  products: 'produits',
+  'Product type': 'Type de produit',
+  'All types': 'Tous les types',
+  'Show more': 'Voir plus',
+  'Search a product or a brand': 'Chercher un produit ou une marque',
+  'No product matches this search.': 'Aucun produit ne correspond à cette recherche.',
   'Enlarge picture': 'Agrandir la photo',
   View: 'Voir',
   'Primary navigation': 'Navigation principale',
@@ -214,7 +220,7 @@ export const FR_UI: Record<string, string> = {
   "is ready to send to": "est prête à être envoyée à",
   "Our team will contact you to confirm availability and studio pricing. You can also message us directly.": "Notre équipe vous contactera pour confirmer la disponibilité et les prix. Vous pouvez aussi nous écrire directement.",
   "Send your bag list to our concierge to confirm availability and studio pricing.": "Envoyez votre liste à notre conciergerie pour confirmer la disponibilité et les prix.",
-  "Add salon-grade hair elixirs, braid care, beard essentials, or skin treatments to reserve them together for studio pickup in Pasig or Taguig.": "Ajoutez des élixirs capillaires, des soins pour tresses, des essentiels pour la barbe ou des soins de la peau pour les réserver ensemble et les retirer à Pasig ou Taguig.",
+  "Add wigs, shampoos, treatments or styling products to reserve them together for studio pickup in Pasig or Taguig.": "Ajoutez des perruques, des shampoings, des soins ou des produits coiffants pour les réserver ensemble et les retirer à Pasig ou Taguig.",
   "Studio Pickup": "Retrait au studio",
   "Price Confirmed on Inquiry": "Prix sur demande",
   "Decrease quantity for {0}": "Diminuer la quantité de {0}",

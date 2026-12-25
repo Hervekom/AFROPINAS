@@ -91,17 +91,24 @@ function checkChanged(rows: unknown[] | null): void {
 }
 
 export async function listItems(collection: CollectionName): Promise<ContentRow[]> {
-  const { data, error } = await db()
-    .from('content_items')
-    .select('collection, id, position, visible, data')
-    .eq('collection', collection)
-    .order('position')
-    .order('id');
-  if (error) {
-    console.error('Could not load the content:', error.message);
-    throw new Error('Le chargement a échoué. Vérifiez votre connexion, puis réessayez.');
+  // The database returns at most 1000 rows per request.
+  const pageRows = 1000;
+  const rows: ContentRow[] = [];
+  for (let from = 0; ; from += pageRows) {
+    const { data, error } = await db()
+      .from('content_items')
+      .select('collection, id, position, visible, data')
+      .eq('collection', collection)
+      .order('position')
+      .order('id')
+      .range(from, from + pageRows - 1);
+    if (error) {
+      console.error('Could not load the content:', error.message);
+      throw new Error('Le chargement a échoué. Vérifiez votre connexion, puis réessayez.');
+    }
+    rows.push(...(data as ContentRow[]));
+    if (data.length < pageRows) return rows;
   }
-  return data as ContentRow[];
 }
 
 /** Creates or replaces entries in one request. */
