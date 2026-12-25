@@ -167,10 +167,7 @@ export default function App() {
               onOpenBooking={() => handleOpenBooking()}
               onExploreServices={() => handleNavigate('services')}
             />
-            <ServicesShowcaseSection
-              onSelectServiceForBooking={(serviceTitle) => handleOpenBooking(undefined, serviceTitle)}
-              onViewAllServices={() => handleNavigate('services')}
-            />
+            <ServicesShowcaseSection onViewAllServices={() => handleNavigate('services')} />
             <VideoReelsSection />
             <AboutBranchesSplitSection
               onOpenBooking={(branchId) => handleOpenBooking(branchId)}
