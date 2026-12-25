@@ -158,10 +158,9 @@ export function ShopHeader({ path, query }: { path: string; query: string }) {
                         href={`/shop/c/${category.slug}/${type.slug}`}
                         // Without focus, the menu closes once the page has changed.
                         onClick={(event) => event.currentTarget.blur()}
-                        className="flex min-h-9 items-center justify-between gap-2 text-xs text-[#E5DDD0] hover:text-[#E8C97E]"
+                        className="flex min-h-9 items-center text-xs text-[#E5DDD0] hover:text-[#E8C97E]"
                       >
                         {type.name}
-                        <span className="text-[#9A9082] tabular-nums">{type.count}</span>
                       </SiteLink>
                     </li>
                   ))}

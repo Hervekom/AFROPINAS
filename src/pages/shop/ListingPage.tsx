@@ -72,7 +72,6 @@ function CheckList({ title, options, selected, onToggle }: {
                 className="h-4 w-4 shrink-0 accent-[#D4AA56]"
               />
               <span className="min-w-0 flex-1">{option.name}</span>
-              <span className="text-xs text-[#9A9082] tabular-nums">{option.count}</span>
             </label>
           </li>
         ))}
@@ -125,10 +124,10 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
   const compare = SORTS[sort].compare;
   if (compare) found.sort(compare);
 
-  // Each filter counts what the other ones leave.
+  // Each filter offers only what the other ones leave.
   const categoryOptions = category ? [] : departmentsOf(products.filter((p) => inBand(p)));
   const forBands = products.filter(inCategories);
-  const bandOptions = PRICE_BANDS.map((item) => ({ ...item, count: forBands.filter((p) => inBand(p, item)).length }));
+  const bandOptions = PRICE_BANDS.filter((item) => item === band || forBands.some((p) => inBand(p, item)));
 
   const lastPage = Math.max(1, Math.ceil(found.length / PAGE_SIZE));
   const page = Math.min(lastPage, Math.max(1, Math.floor(Number(query.get('page'))) || 1));
@@ -150,6 +149,37 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
     top.current?.scrollIntoView({ behavior: 'instant' });
   };
 
+  // Shown above and below the products.
+  const pager = (className: string) =>
+    lastPage > 1 ? (
+      <nav aria-label={tr('Pages')} className={`flex flex-wrap items-center gap-1.5 ${className}`}>
+        {pageNumbers(page, lastPage).map((number, index) =>
+          number === 0 ? (
+            <span key={`gap-${index}`} className="px-1 text-[#9A9082]">…</span>
+          ) : (
+            <a
+              key={number}
+              href={addressWith({ page: number > 1 ? String(number) : '' })}
+              aria-label={tr('Page {0}', number)}
+              aria-current={number === page ? 'page' : undefined}
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+                event.preventDefault();
+                goToPage(number);
+              }}
+              className={`inline-flex h-11 min-w-11 items-center justify-center rounded-[4px] border px-2 text-sm tabular-nums ${
+                number === page
+                  ? 'btn-gold-metallic font-semibold'
+                  : 'border-[#D4AA56]/35 text-[#E5DDD0] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
+              }`}
+            >
+              {number}
+            </a>
+          ),
+        )}
+      </nav>
+    ) : null;
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-5 lg:px-8 lg:py-8">
       <Breadcrumbs items={crumbs} />
@@ -165,21 +195,20 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
           aria-label={tr('Product type')}
           className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0"
         >
-          {[{ slug: '', name: tr('All'), count: category.count }, ...category.types].map((type) => {
+          {[{ slug: '', name: tr('All') }, ...category.types].map((type) => {
             const active = (activeType ?? '') === type.slug;
             return (
               <SiteLink
                 key={type.slug || 'all'}
                 href={`/shop/c/${category.slug}${type.slug ? `/${type.slug}` : ''}`}
                 aria-current={active ? 'page' : undefined}
-                className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-xs font-medium whitespace-nowrap ${
+                className={`inline-flex min-h-10 shrink-0 items-center rounded-full border px-4 text-xs font-medium whitespace-nowrap ${
                   active
                     ? 'btn-gold-metallic font-semibold'
                     : 'border-[#D4AA56]/35 bg-[#0A0806] text-[#E5DDD0] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
                 }`}
               >
                 {type.name}
-                <span className={active ? '' : 'text-[#9A9082]'}>{type.count}</span>
               </SiteLink>
             );
           })}
@@ -208,7 +237,7 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
             <fieldset className="border-t border-[#D4AA56]/20 py-4">
               <legend className="float-left mb-2 w-full text-sm font-semibold text-[#FFFFFF]">{tr('Price')}</legend>
               <ul className="clear-both">
-                {[{ id: '', label: () => tr('All prices'), count: forBands.length }, ...bandOptions].map((option) => (
+                {[{ id: '', label: () => tr('All prices') }, ...bandOptions].map((option) => (
                   <li key={option.id || 'all'}>
                     <label className="flex min-h-9 cursor-pointer items-center gap-2.5 text-[13px] text-[#E5DDD0] hover:text-[#FFFFFF]">
                       <input
@@ -219,7 +248,6 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
                         className="h-4 w-4 shrink-0 accent-[#D4AA56]"
                       />
                       <span className="flex-1">{option.label()}</span>
-                      <span className="text-xs text-[#9A9082] tabular-nums">{option.count}</span>
                     </label>
                   </li>
                 ))}
@@ -239,7 +267,7 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
         </aside>
 
         <div className="min-w-0">
-          <div className="mb-4 flex items-center gap-3">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               aria-expanded={filtersOpen}
@@ -262,6 +290,7 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
                 </option>
               ))}
             </select>
+            {pager('w-full justify-center lg:order-first lg:w-auto')}
           </div>
 
           {chips.length > 0 ? (
@@ -295,34 +324,7 @@ export function ListingPage({ title, crumbs, products, category, activeType }: L
             </div>
           )}
 
-          {lastPage > 1 ? (
-            <nav aria-label={tr('Pages')} className="mt-8 flex flex-wrap items-center justify-center gap-1.5">
-              {pageNumbers(page, lastPage).map((number, index) =>
-                number === 0 ? (
-                  <span key={`gap-${index}`} className="px-1 text-[#9A9082]">…</span>
-                ) : (
-                  <a
-                    key={number}
-                    href={addressWith({ page: number > 1 ? String(number) : '' })}
-                    aria-label={tr('Page {0}', number)}
-                    aria-current={number === page ? 'page' : undefined}
-                    onClick={(event) => {
-                      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-                      event.preventDefault();
-                      goToPage(number);
-                    }}
-                    className={`inline-flex h-11 min-w-11 items-center justify-center rounded-[4px] border px-2 text-sm tabular-nums ${
-                      number === page
-                        ? 'btn-gold-metallic font-semibold'
-                        : 'border-[#D4AA56]/35 text-[#E5DDD0] hover:border-[#E8C97E] hover:text-[#FFFFFF]'
-                    }`}
-                  >
-                    {number}
-                  </a>
-                ),
-              )}
-            </nav>
-          ) : null}
+          {pager('mt-8 justify-center')}
         </div>
       </div>
     </div>
