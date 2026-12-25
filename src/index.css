@@ -194,6 +194,13 @@ input[type="date"] {
 }
 
 /* The quick actions bar never covers a field in use. */
+/* The bar comes back a moment after the field is left. At once, it would cover a
+   button at the bottom of the screen while it is being tapped, and take the tap. */
+.mobile-action-bar {
+  transition: visibility 0s 0.4s;
+}
+
 body:has(input:focus, textarea:focus, select:focus) .mobile-action-bar {
-  display: none;
+  visibility: hidden;
+  transition: none;
 }

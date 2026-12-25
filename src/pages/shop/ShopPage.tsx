@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Breadcrumbs } from '../../components/shop/Breadcrumbs';
 import { ShopActionsProvider } from '../../components/shop/ShopActions';
 import { ShopHeader } from '../../components/shop/ShopHeader';
+import { getContentStatus } from '../../data/siteContent';
 import { t } from '../../data/siteTexts';
 import { getCatalog, searchProducts } from '../../lib/catalog';
 import { tr } from '../../lib/i18n';
@@ -33,6 +34,33 @@ function useShopSeo(path: string, name: string) {
   }, [path, name]);
   // The rest of the site has no page data of its own.
   useEffect(() => () => setPageStructuredData(null), []);
+}
+
+/** Says that the products are still on their way, or offers to try again. */
+function CatalogStatus() {
+  const status = getContentStatus();
+  if (status === 'ready') return null;
+  return (
+    <div role="status" className="flex min-h-14 flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-[#D4AA56]/25 bg-[#14100B] px-4 py-2 text-center text-sm text-[#E8C97E]">
+      {status === 'loading' ? (
+        <>
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#D4AA56]/30 border-t-[#E8C97E]" aria-hidden="true" />
+          {tr('Loading the products…')}
+        </>
+      ) : (
+        <>
+          {tr('Some products could not be loaded.')}
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="min-h-11 cursor-pointer font-semibold underline underline-offset-4 hover:text-[#FFFFFF]"
+          >
+            {tr('Try again')}
+          </button>
+        </>
+      )}
+    </div>
+  );
 }
 
 export function ShopPage({ onReserveProduct, onOpenBooking, onOpenAccount }: ShopPageProps) {
@@ -104,12 +132,13 @@ export function ShopPage({ onReserveProduct, onOpenBooking, onOpenAccount }: Sho
     <ShopActionsProvider>
       <div className="bg-[#050403] text-[#FAF6EE]">
         <ShopHeader path={path} query={query} />
-        {content ?? (
+        <CatalogStatus />
+        {content ?? (getContentStatus() !== 'ready' ? <div className="min-h-[50dvh]" /> : (
           <div className="mx-auto max-w-6xl px-4 py-6 lg:px-8">
             <Breadcrumbs items={[{ name: tr('Page not found') }]} />
             <NotFound title={tr('This page of the shop does not exist.')} />
           </div>
-        )}
+        ))}
       </div>
     </ShopActionsProvider>
   );
