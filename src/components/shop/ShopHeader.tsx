@@ -93,7 +93,7 @@ function SearchBox({ initialQuery }: { initialQuery: string }) {
               type="submit"
               className="mt-1 min-h-11 w-full cursor-pointer border-t border-[#D4AA56]/20 px-4 text-left text-xs font-semibold text-[#E8C97E] hover:text-[#FFFFFF]"
             >
-              {tr('See the {0} results', results.length)}
+              {tr('See all the results')}
             </button>
           ) : null}
           {results.length === 0 ? (

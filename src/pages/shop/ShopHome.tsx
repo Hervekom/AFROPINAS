@@ -65,9 +65,6 @@ export function ShopHome({ onOpenBooking }: { onOpenBooking: () => void }) {
                   </span>
                   <span className="block px-4 py-3">
                     <span className="block font-display text-xl leading-tight text-[#FFFFFF]">{category.name}</span>
-                    <span className="mt-0.5 block text-xs text-[#D0C8BC] tabular-nums">
-                      {category.count.toLocaleString('en-PH')} {tr('products')}
-                    </span>
                   </span>
                 </SiteLink>
               </li>
