@@ -2,10 +2,12 @@ import { CheckCircle2, Mail, Minus, Plus, ShoppingBag, Trash2, User } from 'luci
 import { useEffect, useState, type FormEvent } from 'react';
 import { LuxuryButton } from '../../components/brand/LuxuryButton';
 import { Breadcrumbs } from '../../components/shop/Breadcrumbs';
+import { FulfilmentFields } from '../../components/shop/FulfilmentFields';
 import { ProductImage } from '../../components/shop/ProductCard';
 import { useClientStore } from '../../context/ClientStoreContext';
 import { BRANCH_LOCATIONS } from '../../data/brand';
 import { CONTACT } from '../../data/siteTexts';
+import { branchLabel, checkFulfilment, EMPTY_FULFILMENT, formatDay, fulfilmentNotes, wantsDelivery } from '../../lib/booking';
 import { formatPrice, getCatalog } from '../../lib/catalog';
 import { tr } from '../../lib/i18n';
 import { SiteLink } from '../../lib/shopRouter';
@@ -20,6 +22,8 @@ interface SentOrder {
   branchName: string;
   guestName: string;
   totalUnits: number;
+  /** Such as "Pickup date: Friday, 2 January 2027". */
+  dateText: string;
   message: string;
   emailSubject: string;
 }
@@ -30,7 +34,7 @@ const labelClass = 'block text-xs font-medium text-[#D0C8BC]';
 const stepClass =
   'inline-flex h-10 w-10 cursor-pointer items-center justify-center text-[#D0C8BC] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-40';
 
-/** The bag with its total, and the reservation for pickup at a studio. */
+/** The bag with its total, and the reservation for pickup at a studio or for delivery. */
 export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
   const { cartItems, cartCount, updateCartQuantity, removeFromCart, clearCart, currentUser, recordReservation } =
     useClientStore();
@@ -40,6 +44,7 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [fulfilment, setFulfilment] = useState(EMPTY_FULFILMENT);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState<SentOrder | null>(null);
@@ -73,10 +78,18 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
     .filter(Boolean)
     .join(' + ');
 
+  const delivery = wantsDelivery(fulfilment);
+
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
     if (submitting || lines.length === 0) return;
 
+    const problem = checkFulfilment(fulfilment);
+    if (problem) {
+      setError(problem.message);
+      document.getElementById(`bag-${problem.field}`)?.focus();
+      return;
+    }
     const cleanName = guestName.trim();
     const cleanPhone = phone.trim();
     const digits = cleanPhone.replace(/\D/g, '');
@@ -89,10 +102,18 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
       return;
     }
 
+    const dateText = tr(delivery ? 'Delivery date: {0}' : 'Pickup date: {0}', formatDay(fulfilment.date));
     const message = [
-      tr('Hello AFROPINAS, I would like to reserve the following beauty products for pickup at {0}:', selectedBranch.name),
+      tr(
+        delivery
+          ? 'Hello AFROPINAS, I would like to reserve the following beauty products for delivery, sent from {0}:'
+          : 'Hello AFROPINAS, I would like to reserve the following beauty products for pickup at {0}:',
+        branchLabel(selectedBranch),
+      ),
       ...lines.map((line) => `• ${line.name} × ${line.quantity}${line.lineTotal === null ? '' : ` · ${formatPrice(line.lineTotal)}`}`),
       tr('Total: {0}', totalText),
+      dateText,
+      delivery ? tr('Delivery address: {0}', fulfilment.address.trim()) : null,
       tr('Name: {0}', cleanName),
       tr('Contact: {0}', cleanPhone),
       currentUser ? tr('Client Email: {0}', currentUser.email) : null,
@@ -107,7 +128,7 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
     const saved = await recordReservation({
       type: 'bag',
       branchId: selectedBranch.id,
-      branchName: selectedBranch.name,
+      branchName: branchLabel(selectedBranch),
       // The complete list is in the items.
       summary: summary.length > SUMMARY_MAX ? `${summary.slice(0, SUMMARY_MAX - 1)}…` : summary,
       items: lines.map((line) => ({
@@ -118,21 +139,24 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
       })),
       customerName: cleanName,
       phone: cleanPhone,
-      notes: notes.trim(),
+      notes: fulfilmentNotes(fulfilment, notes),
+      preferredDate: fulfilment.date,
     }).catch(() => false);
     setSubmitting(false);
 
     setSent({
       saved,
       branchCity: selectedBranch.city,
-      branchName: selectedBranch.name,
+      branchName: branchLabel(selectedBranch),
       guestName: cleanName,
       totalUnits: cartCount,
+      dateText,
       message,
       emailSubject: tr('AFROPINAS Beauty Bag Reservation ({0}) - {1}', selectedBranch.city, cleanName),
     });
     clearCart();
     setNotes('');
+    setFulfilment(EMPTY_FULFILMENT);
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
@@ -153,6 +177,7 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
             ? tr('Our team will contact you to confirm availability and studio pricing. You can also message us directly.')
             : tr('Send your bag list to our concierge to confirm availability and studio pricing.')}
         </p>
+        <p className="mt-3 text-sm font-semibold text-[#E8C97E]">{sent.dateText}</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <LuxuryButton
             href={`${CONTACT.whatsappHref}?text=${encodeURIComponent(sent.message)}`}
@@ -178,7 +203,7 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
     content = (
       <NotFound
         title={tr('Your Beauty Bag Is Empty')}
-        text={tr('Add products to your bag to reserve them together for pickup at the studio.')}
+        text={tr('Add products to your bag to reserve them together.')}
       />
     );
   } else {
@@ -270,37 +295,45 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
                 <p className="mt-1 text-right text-xs text-[#D0C8BC]">+ {tr('{0} product(s) with a price to confirm', toConfirm)}</p>
               ) : null}
               <p className="mt-2 text-xs leading-relaxed text-[#9A9082]">
-                {tr('Nothing to pay online. Our team confirms availability before you come.')}
+                {tr('Nothing to pay online. Our team confirms availability with you first.')}
               </p>
             </div>
 
-            <fieldset>
-              <legend className={labelClass}>{tr('Pickup Branch')}</legend>
-              <div className="mt-2 space-y-2">
-                {BRANCH_LOCATIONS.map((branch) => (
-                  <label
-                    key={branch.id}
-                    className={`flex cursor-pointer gap-3 rounded-[4px] border px-3.5 py-3 ${
-                      branch.id === selectedBranch.id
-                        ? 'border-[#D4AA56] bg-[#14100B]'
-                        : 'border-[#FAF6EE]/15 hover:border-[#D4AA56]/45'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="pickup-branch"
-                      checked={branch.id === selectedBranch.id}
-                      onChange={() => setBranchId(branch.id)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#D4AA56]"
-                    />
-                    <span className="text-xs leading-snug text-[#D0C8BC]">
-                      <span className="block text-sm font-semibold text-[#FFFFFF]">{branch.city}</span>
-                      {branch.address}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <FulfilmentFields
+              value={fulfilment}
+              onChange={setFulfilment}
+              idPrefix="bag"
+              labelClass={labelClass}
+              inputClass={inputClass}
+            >
+              <fieldset>
+                <legend className={labelClass}>{tr(delivery ? 'Sent From' : 'Pickup Branch')}</legend>
+                <div className="mt-2 space-y-2">
+                  {BRANCH_LOCATIONS.map((branch) => (
+                    <label
+                      key={branch.id}
+                      className={`flex cursor-pointer gap-3 rounded-[4px] border px-3.5 py-3 ${
+                        branch.id === selectedBranch.id
+                          ? 'border-[#D4AA56] bg-[#14100B]'
+                          : 'border-[#FAF6EE]/15 hover:border-[#D4AA56]/45'
+                      }`}
+                    >
+                      <input
+                        type="radio"
+                        name="pickup-branch"
+                        checked={branch.id === selectedBranch.id}
+                        onChange={() => setBranchId(branch.id)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-[#D4AA56]"
+                      />
+                      <span className="text-xs leading-snug text-[#D0C8BC]">
+                        <span className="block text-sm font-semibold text-[#FFFFFF]">{branch.city}</span>
+                        {branch.address}
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </FulfilmentFields>
 
             <div>
               <label htmlFor="bag-name" className={labelClass}>{tr('Full Name')}</label>
@@ -327,14 +360,14 @@ export function BagPage({ onOpenAccount }: { onOpenAccount: () => void }) {
               />
             </div>
             <div>
-              <label htmlFor="bag-notes" className={labelClass}>{tr('Pickup Notes (Optional)')}</label>
+              <label htmlFor="bag-notes" className={labelClass}>{tr('Notes (Optional)')}</label>
               <input
                 id="bag-notes"
                 type="text"
                 maxLength={500}
                 value={notes}
                 onChange={(event) => setNotes(event.target.value)}
-                placeholder={tr('Preferred pickup day or product question')}
+                placeholder={tr('Any note or question')}
                 className={inputClass}
               />
             </div>

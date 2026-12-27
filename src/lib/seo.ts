@@ -114,7 +114,7 @@ export function productStructuredData(product: ShopProduct): object {
 export function applyStructuredData(): void {
   const businesses = BRANCH_LOCATIONS.map((branch) => {
     const openingHours = schemaOpeningHours(branch.hours ?? []);
-    const isBarbershop = /barber/i.test(`${branch.name} ${branch.specialty}`);
+    const isBarbershop = /barber|beard|fades/i.test(branch.specialty);
     return {
       '@type': isBarbershop ? 'BarberShop' : 'HairSalon',
       '@id': `${SITE_URL}/#${branch.id}`,

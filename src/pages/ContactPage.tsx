@@ -6,6 +6,7 @@ import { placeOf } from '../components/sections/StudioMapSection';
 import { BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { saveContactMessage } from '../lib/supabase';
+import { branchLabel } from '../lib/booking';
 import { getLang, tr } from '../lib/i18n';
 
 interface ContactPageProps {
@@ -69,9 +70,9 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
     setSubmitted(true);
   };
 
-  const whatsappMessage = tr('Hello AFROPINAS ({0}), I am {1}. Topic: {2}. Email: {3}, Phone: {4}. Message: {5}', selectedBranch.name, fullName.trim(), topic, email.trim(), phone.trim(), message.trim());
+  const whatsappMessage = tr('Hello AFROPINAS ({0}), I am {1}. Topic: {2}. Email: {3}, Phone: {4}. Message: {5}', branchLabel(selectedBranch), fullName.trim(), topic, email.trim(), phone.trim(), message.trim());
   const mailtoSubject = tr('AFROPINAS Inquiry - {0} ({1})', topic, selectedBranch.city);
-  const mailtoBody = tr('Name: {0}\nEmail: {1}\nPhone: {2}\nBranch: {3}\nTopic: {4}\n\nMessage:\n{5}', fullName.trim(), email.trim(), phone.trim(), selectedBranch.name, topic, message.trim());
+  const mailtoBody = tr('Name: {0}\nEmail: {1}\nPhone: {2}\nBranch: {3}\nTopic: {4}\n\nMessage:\n{5}', fullName.trim(), email.trim(), phone.trim(), branchLabel(selectedBranch), topic, message.trim());
 
   return (
     <div className="bg-[#050403] text-[#FAF6EE]">
@@ -226,7 +227,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
             <div id="map" className="scroll-mt-24 lg:col-span-7">
               <iframe
                 key={selectedBranch.id}
-                title={tr('Map of {0}', selectedBranch.name)}
+                title={tr('Map of {0}', branchLabel(selectedBranch))}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(placeOf(selectedBranch))}&z=16&hl=${getLang()}&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -245,7 +246,7 @@ export function ContactPage({ onOpenBooking }: ContactPageProps) {
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-[#D0C8BC]">
                 Addressing your inquiry to{' '}
-                <span className="text-[#E8C97E]">{selectedBranch.name}</span>.
+                <span className="text-[#E8C97E]">{branchLabel(selectedBranch)}</span>.
               </p>
 
               {submitted ? (
