@@ -190,9 +190,9 @@ function ProductDetails({ product, onReserve }: { product: ShopProduct; onReserv
           </section>
 
           <section className="mt-6 border-t border-[#D4AA56]/25 pt-5">
-            <h2 className="font-sans text-sm font-semibold">{tr('Studio Pickup')}</h2>
+            <h2 className="font-sans text-sm font-semibold">{tr(t('booking.delivery.label') ? 'Pickup or delivery' : 'Studio Pickup')}</h2>
             <p className="mt-1.5 text-xs leading-relaxed text-[#D0C8BC]">
-              {product.branchAvailability || tr('Reserve online. Our team confirms availability before you come.')}
+              {product.branchAvailability || tr('Reserve online and choose your date. Our team confirms availability with you first.')}
             </p>
             <ul className="mt-3 space-y-2">
               {BRANCH_LOCATIONS.map((branch) => (

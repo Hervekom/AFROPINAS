@@ -379,7 +379,6 @@ export const BRAND_FR: Translations = {
   },
   branches: {
     pasig: {
-      name: 'AFROPINAS, salon phare',
       address: 'ACM Building, rez-de-chaussée, De Castro, Pasig',
       specialty: 'Salon complet, coiffures africaines, ongles, maquillage, spa et studio photo',
       availabilityNote: 'Sur rendez-vous ou sans rendez-vous',
@@ -436,7 +435,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Détend tout le corps',
       description: 'Un massage complet, de la tête aux pieds, qui libère les tensions et détend tout le corps.',
       craftFocus: ['1 heure · ₱600', '1 h 30 · ₱900', '2 heures · ₱1,100 (remise)'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage du corps entier au spa AFROPINAS',
     },
@@ -447,7 +446,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Doux et relaxant',
       description: 'De longs mouvements fluides et une pression douce pour une détente profonde et une meilleure circulation.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300 (remise)'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage suédois au spa AFROPINAS',
     },
@@ -458,7 +457,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Soulage les tensions musculaires profondes',
       description: 'Une pression lente et ferme sur les muscles profonds pour dénouer les nœuds et les tensions qui durent.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300 (remise)'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage profond au spa AFROPINAS',
     },
@@ -469,7 +468,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Pour les corps actifs et les sportifs',
       description: 'Un travail ciblé sur les muscles sollicités, pour récupérer plus vite et bouger plus librement.',
       craftFocus: ['1 heure · ₱1,000', '1 h 30 · ₱1,500', '2 heures · ₱2,000'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage sportif au spa AFROPINAS',
     },
@@ -480,7 +479,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Chaleur apaisante, détente profonde',
       description: 'Des pierres lisses et chaudes posées et glissées sur le corps pour faire fondre les tensions.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage aux pierres chaudes au spa AFROPINAS',
     },
@@ -491,7 +490,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Le toucher qui apaise, aux huiles naturelles',
       description: 'Un massage relaxant aux huiles essentielles naturelles pour calmer l’esprit et apaiser le corps.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage aromathérapie au spa AFROPINAS',
     },
@@ -502,7 +501,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Étirements, équilibre et énergie',
       description: 'Des étirements accompagnés et des pressions rythmées pour retrouver souplesse, équilibre et énergie.',
       craftFocus: ['1 heure · ₱700', '1 h 30 · ₱1,000', '2 heures · ₱1,300'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage thaï au spa AFROPINAS',
     },
@@ -513,7 +512,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Nets, limés & vernis",
       description: "Limage, soin des cuticules et vernis classique pour des mains soignées.",
       craftFocus: ["30 min · ₱250", "45 min · ₱400 (spa)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Manucure chez AFROPINAS",
     },
     'pedicure': {
@@ -523,7 +522,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Pieds doux, orteils nets",
       description: "Bain de pieds, gommage, soin des cuticules et vernis pour des pieds doux et soignés.",
       craftFocus: ["45 min · ₱300", "1 heure · ₱450 (spa)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Pédicure chez AFROPINAS",
     },
     'gel-polish': {
@@ -533,7 +532,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Brillance longue durée",
       description: "Un vernis gel semi-permanent qui reste brillant deux à trois semaines.",
       craftFocus: ["45 min · ₱500", "1 h 30 · ₱900"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Vernis semi-permanent (gel) chez AFROPINAS",
     },
     'gel-extensions': {
@@ -543,7 +542,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Longueur & forme",
       description: "Extensions en gel souple ou builder gel, à la longueur et au style de votre choix.",
       craftFocus: ["1 h 30 · ₱1,200", "2 heures · ₱1,500"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Pose d’ongles en gel chez AFROPINAS",
     },
     'acrylic-nails': {
@@ -553,7 +552,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Solides & sculptés",
       description: "Des ongles en acrylique résistants, sculptés en amande, ballerine, carré ou stiletto.",
       craftFocus: ["1 h 30 · ₱1,000", "2 heures · ₱1,300"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Ongles en acrylique chez AFROPINAS",
     },
     'nail-art': {
@@ -563,7 +562,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Motifs, chrome & cat-eye",
       description: "Motifs peints à la main, chrome, cat-eye et bijoux, en plus de toute manucure.",
       craftFocus: ["30 min · ₱300 (simple)", "1 heure · ₱600 (détaillé)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Nail art chez AFROPINAS",
     },
     'makeup-beauty': {
@@ -573,7 +572,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Un look frais et naturel",
       description: "Un maquillage léger et naturel pour tous les jours, le travail ou les photos.",
       craftFocus: ["45 min · ₱800", "1 heure · ₱1,000"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Maquillage de jour chez AFROPINAS",
     },
     'evening-glam-makeup': {
@@ -583,7 +582,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Intense & longue tenue",
       description: "Un maquillage glam complet avec contouring, fards et faux cils pour soirées et événements.",
       craftFocus: ["1 heure · ₱1,500", "1 h 30 · ₱2,000"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Maquillage de soirée & glam chez AFROPINAS",
     },
     'bridal-makeup': {
@@ -593,7 +592,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Votre look du grand jour",
       description: "Un maquillage de mariée longue tenue, pensé pour durer toute la journée et sublimer les photos.",
       craftFocus: ["2 heures · ₱4,000", "3 heures · ₱6,000 (avec essai)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Maquillage mariée chez AFROPINAS",
     },
     'brow-threading-sculpting': {
@@ -603,7 +602,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Des sourcils nets et dessinés",
       description: "Épilation au fil, mise en forme et teinture pour des sourcils nets et bien dessinés.",
       craftFocus: ["15 min · ₱200", "30 min · ₱400"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Sourcils au fil & brow sculpting chez AFROPINAS",
     },
     'lash-extensions': {
@@ -613,7 +612,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Des cils plus longs et fournis",
       description: "Extensions de cils une à une, du classique naturel au volume intense.",
       craftFocus: ["1 h 30 · ₱1,200 (classique)", "2 heures · ₱1,800 (volume)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Pose de cils (extensions) chez AFROPINAS",
     },
     'lash-lift-tint': {
@@ -623,7 +622,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Courbe naturelle, sans extensions",
       description: "Rehausse et teinte vos propres cils pour un regard recourbé qui dure plusieurs semaines.",
       craftFocus: ["45 min · ₱800", "1 heure · ₱1,000"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Rehaussement & teinture des cils chez AFROPINAS",
     },
     'body-scrub-massage': {
@@ -633,7 +632,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Exfoliation + massage relaxant",
       description: "Un gommage du corps entier suivi d’un massage relaxant, pour une peau douce et un corps détendu.",
       craftFocus: ["1 h 30 · ₱1,100", "2 heures · ₱1,400"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Gommage & massage au spa AFROPINAS",
     },
     'sugar-body-scrub': {
@@ -643,7 +642,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Exfoliation douce",
       description: "De fins cristaux de sucre retirent en douceur les peaux mortes et laissent la peau douce et lisse.",
       craftFocus: ["45 min · ₱600", "1 heure · ₱800"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Gommage au sucre au spa AFROPINAS",
     },
     'sea-salt-body-scrub': {
@@ -653,7 +652,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Exfoliation profonde & détox",
       description: "Un gommage au sel marin riche en minéraux qui exfolie en profondeur et réveille la peau fatiguée.",
       craftFocus: ["45 min · ₱650", "1 heure · ₱850"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Gommage au sel marin au spa AFROPINAS",
     },
     'coffee-body-scrub': {
@@ -663,7 +662,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Énergisant & lissant",
       description: "Un gommage au café moulu qui stimule la circulation et lisse la peau.",
       craftFocus: ["45 min · ₱650", "1 heure · ₱850"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Gommage au café au spa AFROPINAS",
     },
     'milk-honey-body-scrub': {
@@ -673,7 +672,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Nourrissant & éclat",
       description: "Un gommage onctueux au lait et au miel qui nourrit la peau sèche et lui redonne de l’éclat.",
       craftFocus: ["45 min · ₱700", "1 heure · ₱900"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Gommage lait & miel au spa AFROPINAS",
     },
     'scrub-body-wrap': {
@@ -683,7 +682,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Exfolier, puis envelopper",
       description: "Un gommage du corps suivi d’un enveloppement chaud et nourrissant, pour une peau hydratée en profondeur.",
       craftFocus: ["1 h 30 · ₱1,200", "2 heures · ₱1,500"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Gommage & enveloppement au spa AFROPINAS",
     },
     'hydrating-facial': {
@@ -693,7 +692,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Coup d’hydratation",
       description: "Nettoyage, masque hydratant et sérums pour repulper et apaiser la peau sèche ou terne.",
       craftFocus: ["45 min · ₱700", "1 heure · ₱900"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Soin hydratant au spa AFROPINAS",
     },
     'facial-treatment': {
@@ -703,7 +702,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Des pores nets et frais",
       description: "Un nettoyage des pores en profondeur avec vapeur, extraction douce et masque purifiant.",
       craftFocus: ["1 heure · ₱800", "1 h 30 · ₱1,100"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Nettoyage en profondeur au spa AFROPINAS",
     },
     'brightening-facial': {
@@ -713,7 +712,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Un teint lumineux et unifié",
       description: "Une exfoliation douce et un soin à la vitamine C pour un teint plus lumineux et plus uniforme.",
       craftFocus: ["1 heure · ₱900", "1 h 30 · ₱1,200"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Soin éclat au spa AFROPINAS",
     },
     'anti-aging-facial': {
@@ -723,7 +722,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Raffermissant & lissant",
       description: "Massage raffermissant, masque au collagène et sérums pour lisser les ridules.",
       craftFocus: ["1 heure · ₱1,000", "1 h 30 · ₱1,400"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Soin anti-âge au spa AFROPINAS",
     },
     'acne-treatment-facial': {
@@ -733,7 +732,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Une peau apaisée et nette",
       description: "Un soin purifiant qui nettoie les pores, calme les rougeurs et aide à prévenir les boutons.",
       craftFocus: ["1 heure · ₱900", "1 h 30 · ₱1,200"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Soin anti-acné au spa AFROPINAS",
     },
     'foot-massage': {
@@ -743,7 +742,7 @@ export const BRAND_FR: Translations = {
       eyebrow: 'Soulage les pieds fatigués',
       description: 'Un massage apaisant des pieds et du bas des jambes pour soulager les pieds fatigués et lourds.',
       craftFocus: ['1 heure · ₱500', '1 h 30 · ₱750', '2 heures · ₱1,000'],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       duration: '1 à 2 h',
       imageAlt: 'Massage des pieds au spa AFROPINAS',
     },
@@ -791,7 +790,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Votre portrait, dans notre studio",
       description: "Une séance portrait en studio, avec pose guidée et éclairage professionnel, idéale après coiffure et maquillage.",
       craftFocus: ["30 min · ₱1,500 (10 photos retouchées)", "1 heure · ₱2,500 (20 photos retouchées)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Portrait individuel au studio photo AFROPINAS",
     },
     'family-memories': {
@@ -800,7 +799,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Des moments à garder ensemble",
       description: "Une séance famille détendue dans notre studio, avec parents, enfants et grands-parents.",
       craftFocus: ["1 heure · ₱3,000 (jusqu’à 5 personnes)", "1 h 30 · ₱4,500 (jusqu’à 10 personnes)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Souvenirs de famille au studio photo AFROPINAS",
     },
     'group-photo-shoot': {
@@ -809,7 +808,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Amis, équipes & classes",
       description: "Des photos de groupe pour amis, équipes, classes ou entreprises, avec un studio installé pour tous.",
       craftFocus: ["1 heure · ₱4,000 (jusqu’à 10 personnes)", "2 heures · ₱6,500 (jusqu’à 20 personnes)"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Séance photo de groupe au studio photo AFROPINAS",
     },
     'weddings': {
@@ -818,7 +817,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Votre jour, magnifiquement capturé",
       description: "La photographie de votre mariage, des préparatifs à la fête, avec photos retouchées livrées après l’événement.",
       craftFocus: ["Demi-journée · ₱15,000", "Journée complète · ₱25,000"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Mariages au studio photo AFROPINAS",
     },
     'birthdays': {
@@ -827,7 +826,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Célébrer & se souvenir",
       description: "Des photos de votre anniversaire ou de vos débuts, dans notre studio ou sur votre lieu de fête.",
       craftFocus: ["2 heures · ₱5,000", "4 heures · ₱8,000"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Anniversaires au studio photo AFROPINAS",
     },
     'special-events': {
@@ -836,7 +835,7 @@ export const BRAND_FR: Translations = {
       eyebrow: "Lancements, fêtes & cérémonies",
       description: "La couverture photo de lancements, remises de diplôme, cérémonies et autres événements spéciaux.",
       craftFocus: ["2 heures · ₱6,000", "4 heures · ₱10,000"],
-      branchNote: 'Salon phare de Pasig',
+      branchNote: 'Salon de Pasig',
       imageAlt: "Événements spéciaux au studio photo AFROPINAS",
     },
   },
@@ -978,7 +977,7 @@ export const BRAND_FR: Translations = {
     'gallery-waves': {
       title: 'Brushing volume',
       category: 'Cheveux & tresses',
-      caption: 'Ondulations lumineuses et reflets champagne réalisés dans notre salon phare de Pasig.',
+      caption: 'Ondulations lumineuses et reflets champagne réalisés dans notre salon de Pasig.',
       imageAlt: 'Portrait AFROPINAS, coiffure ondulée pleine de volume',
     },
     'gallery-braids': {
@@ -1030,7 +1029,7 @@ export const BRAND_FR: Translations = {
       imageAlt: 'Séance portrait au studio photo AFROPINAS',
     },
     'gallery-lounge': {
-      title: 'Le salon phare de Pasig',
+      title: 'Le salon de Pasig',
       category: 'Bien-être & studio',
       caption: 'Miroirs en arche rétroéclairés et marbre obsidienne dans notre salon de De Castro.',
       imageAlt: 'Intérieur noir et or du salon de luxe AFROPINAS',

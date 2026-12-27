@@ -11,7 +11,7 @@ import {
 } from './api';
 import { Button, INPUT_CLASS, Loading, Notice, PanelHeader } from './ui';
 import { adminLocale, L } from './i18n';
-import { HOME_SERVICE_TAG } from '../lib/booking';
+import { DELIVERY_TAG, HOME_SERVICE_TAG } from '../lib/booking';
 
 type InboxTable = 'reservations' | 'contact_messages';
 
@@ -55,8 +55,13 @@ function fromReservation(row: ReservationRow): Entry {
     : '';
   const notes = row.notes ?? '';
   const atHome = notes.startsWith(HOME_SERVICE_TAG);
-  const [address = '', ...rest] = atHome ? notes.slice(HOME_SERVICE_TAG.length).split('\n') : [];
-  const note = atHome ? rest.join('\n').trim() : notes;
+  const delivery = notes.startsWith(DELIVERY_TAG);
+  const tag = atHome ? HOME_SERVICE_TAG : delivery ? DELIVERY_TAG : '';
+  const [address = '', ...rest] = tag ? notes.slice(tag.length).split('\n') : [];
+  const note = tag ? rest.join('\n').trim() : notes;
+  // Reservations made before the choice of a date have none.
+  const products = row.type !== 'appointment' && day !== '';
+  const dayLabel = !products ? 'Date souhaitée : {0}' : delivery ? 'Date de livraison : {0}' : 'Date de retrait : {0}';
   return {
     id: row.id,
     createdAt: row.created_at,
@@ -64,15 +69,17 @@ function fromReservation(row: ReservationRow): Entry {
     name: row.customer_name,
     phone: row.phone,
     branchId: row.branch_id,
-    heading: atHome ? L('Rendez-vous à domicile') : L(TYPE_LABELS[row.type]),
+    heading: atHome
+      ? L('Rendez-vous à domicile')
+      : `${L(TYPE_LABELS[row.type])}${products ? ` (${L(delivery ? 'à livrer' : 'à retirer')})` : ''}`,
     body: row.type === 'bag' && row.items?.length ? row.summary.split(' · ')[0] : row.summary,
     details: [
       // The summary of a large bag is cut: the complete list is here.
       ...(row.type === 'bag' && Array.isArray(row.items)
         ? row.items.map((item) => `${item.quantity} × ${item.name}${item.price ? ` · ${item.price}` : ''}`)
         : []),
-      day ? L('Date souhaitée : {0}', `${day}${row.time_window ? `, ${row.time_window}` : ''}`) : '',
-      atHome ? L('Adresse : {0}', address.trim()) : '',
+      day ? L(dayLabel, `${day}${row.time_window ? `, ${row.time_window}` : ''}`) : '',
+      tag ? L('Adresse : {0}', address.trim()) : '',
       note ? L('Note : {0}', note) : '',
     ].filter(Boolean),
   };

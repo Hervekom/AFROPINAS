@@ -1,6 +1,7 @@
 import { MapPin, Navigation } from 'lucide-react';
 import { useState } from 'react';
 import { BRANCH_LOCATIONS, type BranchLocation } from '../../data/brand';
+import { branchLabel } from '../../lib/booking';
 import { getLang, tr } from '../../lib/i18n';
 import { t } from '../../data/siteTexts';
 import { OpenNowBadge } from '../brand/BranchHours';
@@ -64,7 +65,7 @@ export function StudioMapSection() {
 
           <iframe
             key={branch.id}
-            title={tr('Map of {0}', branch.name)}
+            title={tr('Map of {0}', branchLabel(branch))}
             src={`https://www.google.com/maps?q=${place}&z=16&hl=${getLang()}&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

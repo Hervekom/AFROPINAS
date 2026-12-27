@@ -75,7 +75,7 @@ export function ShopHome({ onOpenBooking }: { onOpenBooking: () => void }) {
         <ul className="mt-6 grid gap-x-6 gap-y-3 border-y border-[#D4AA56]/25 py-5 text-xs text-[#D0C8BC] sm:grid-cols-2 lg:grid-cols-4">
           {[
             { icon: ShoppingBag, text: tr('Fill your bag and reserve online') },
-            { icon: MapPin, text: tr('Pick up at the studio: {0}', cities) },
+            { icon: MapPin, text: tr(t('booking.delivery.label') ? 'Pickup in {0}, or delivery' : 'Pick up at the studio: {0}', cities) },
             { icon: MessageCircle, text: tr('Ask us about a product on WhatsApp') },
             { icon: Share2, text: tr('Share a product with your friends') },
           ].map(({ icon: Icon, text }) => (

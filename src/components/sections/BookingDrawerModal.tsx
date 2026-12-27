@@ -5,7 +5,17 @@ import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, DETAILED_SERVICE_CATALOG } from '../
 import { CONTACT, t, tLines } from '../../data/siteTexts';
 import { LuxuryButton } from '../brand/LuxuryButton';
 import { tr } from '../../lib/i18n';
-import { HOME_SERVICE_TAG } from '../../lib/booking';
+import {
+  branchLabel,
+  checkFulfilment,
+  EMPTY_FULFILMENT,
+  formatDay,
+  fulfilmentNotes,
+  getTodayIso,
+  HOME_SERVICE_TAG,
+  wantsDelivery,
+} from '../../lib/booking';
+import { FulfilmentFields } from '../shop/FulfilmentFields';
 import { getServiceOptions, ServiceOptionButtons } from '../brand/ServiceOptions';
 
 export type InquiryMode = 'appointment' | 'product';
@@ -19,12 +29,6 @@ interface BookingDrawerModalProps {
   initialServiceOption?: string;
   initialProductName?: string;
   onClose: () => void;
-}
-
-function getTodayIso(): string {
-  const now = new Date();
-  const offsetMs = now.getTimezoneOffset() * 60000;
-  return new Date(now.getTime() - offsetMs).toISOString().split('T')[0];
 }
 
 export function BookingDrawerModal({
@@ -51,6 +55,7 @@ export function BookingDrawerModal({
   const [guestName, setGuestName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [fulfilment, setFulfilment] = useState(EMPTY_FULFILMENT);
   const selectedServiceItem = DETAILED_SERVICE_CATALOG.find((item) => item.title === service);
   const serviceOptions = selectedServiceItem ? getServiceOptions(selectedServiceItem) : [];
   const chosenOption = serviceOptions.includes(serviceOption) ? serviceOption : '';
@@ -78,6 +83,7 @@ export function BookingDrawerModal({
         setGuestName((prev) => prev || currentUser.fullName);
         setPhone((prev) => prev || currentUser.phone);
       }
+      setFulfilment(EMPTY_FULFILMENT);
       setSubmitted(false);
       setError('');
     }
@@ -113,6 +119,7 @@ export function BookingDrawerModal({
   const homeAreas = tLines('booking.home.areas');
   const homeService = !isProductMode && atHome && homeLabel !== '';
   const cleanAddress = address.trim();
+  const delivery = isProductMode && wantsDelivery(fulfilment);
 
   const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
@@ -121,6 +128,12 @@ export function BookingDrawerModal({
     const cleanPhone = phone.trim();
     const digitsOnly = cleanPhone.replace(/\D/g, '');
 
+    const problem = isProductMode ? checkFulfilment(fulfilment) : null;
+    if (problem) {
+      setError(problem.message);
+      document.getElementById(`concierge-product-${problem.field}`)?.focus();
+      return;
+    }
     if (cleanName.length < 2) {
       setError(tr('Please enter your full name (at least 2 characters).'));
       return;
@@ -150,7 +163,7 @@ export function BookingDrawerModal({
     const stored = await recordReservation({
       type: isProductMode ? 'product' : 'appointment',
       branchId: selectedBranch.id,
-      branchName: selectedBranch.name,
+      branchName: branchLabel(selectedBranch),
       summary: isProductMode
         ? productName
         : `${serviceLabel} · ${preferredDate}${timeWindow ? ` (${timeWindow})` : ''}${homeService ? ` · ${homeLabel}` : ''}`,
@@ -158,8 +171,10 @@ export function BookingDrawerModal({
       phone: cleanPhone,
       notes: homeService
         ? `${HOME_SERVICE_TAG}${cleanAddress}${notes.trim() ? `\n${notes.trim()}` : ''}`
-        : notes.trim(),
-      preferredDate: isProductMode ? undefined : preferredDate,
+        : isProductMode
+          ? fulfilmentNotes(fulfilment, notes)
+          : notes.trim(),
+      preferredDate: isProductMode ? fulfilment.date : preferredDate,
       timeWindow: isProductMode ? undefined : timeWindow || undefined,
     }).catch(() => false);
 
@@ -169,11 +184,44 @@ export function BookingDrawerModal({
   };
 
   const notesPart = notes.trim() ? tr(', Notes: {0}', notes.trim()) : '';
+  const productDay = fulfilment.date ? formatDay(fulfilment.date) : '';
   const whatsappSummary = isProductMode
-    ? tr('Hello AFROPINAS, I would like to reserve "{0}" for pickup at {1}. Name: {2}, Contact: {3}', productName, selectedBranch.name, guestName.trim(), phone.trim()) + notesPart
+    ? (delivery
+        ? tr('Hello AFROPINAS, I would like to reserve "{0}" for delivery on {1}. Address: {2}. Sent from: {3}. Name: {4}, Contact: {5}', productName, productDay, fulfilment.address.trim(), branchLabel(selectedBranch), guestName.trim(), phone.trim())
+        : tr('Hello AFROPINAS, I would like to reserve "{0}" for pickup at {1} on {2}. Name: {3}, Contact: {4}', productName, branchLabel(selectedBranch), productDay, guestName.trim(), phone.trim())) + notesPart
     : homeService
       ? tr('Hello AFROPINAS, I would like to book {0} as a home service on {1} ({2}). Address: {3}. Name: {4}, Contact: {5}', serviceLabel, preferredDate, timeWindow, cleanAddress, guestName.trim(), phone.trim()) + notesPart
-      : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', serviceLabel, selectedBranch.name, preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
+      : tr('Hello AFROPINAS, I would like to book {0} at {1} on {2} ({3}). Name: {4}, Contact: {5}', serviceLabel, branchLabel(selectedBranch), preferredDate, timeWindow, guestName.trim(), phone.trim()) + notesPart;
+
+  const branchChoice = (
+    <div>
+      <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
+        {isProductMode ? tr(delivery ? 'Sent From' : 'Pickup Branch') : homeService ? tr('Team From') : tr('Preferred Studio')}
+      </label>
+      <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+        {BRANCH_LOCATIONS.map((branch) => {
+          const active = branch.id === selectedBranch.id;
+          return (
+            <button
+              key={branch.id}
+              type="button"
+              onClick={() => setBranchId(branch.id)}
+              className={`rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                active
+                  ? 'border-[#D4AA56] bg-[#14100B] text-[#FFFFFF]'
+                  : 'border-[#FAF6EE]/15 bg-[#050403] text-[#D0C8BC] hover:border-[#D4AA56]/45'
+              }`}
+            >
+              <p className="text-xs font-semibold tracking-[0.08em] uppercase">
+                {branch.city}
+              </p>
+              <p className="mt-0.5 text-[11px] leading-snug opacity-80">{branch.address}</p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 
   return (
     <div
@@ -229,7 +277,7 @@ export function BookingDrawerModal({
                 </>
               ) : (
                 <>
-                  {tr('at')} <span className="text-[#FFFFFF]">{selectedBranch.name}</span>
+                  {tr('at')} <span className="text-[#FFFFFF]">{branchLabel(selectedBranch)}</span>
                 </>
               )}
               {!isProductMode ? (
@@ -242,6 +290,11 @@ export function BookingDrawerModal({
                 ? tr('. Our team will contact you to confirm it. You can also message us on WhatsApp.')
                 : tr(', send your details directly to our concierge via WhatsApp.')}
             </p>
+            {isProductMode ? (
+              <p className="mt-3 text-sm font-semibold text-[#E8C97E]">
+                {tr(delivery ? 'Delivery date: {0}' : 'Pickup date: {0}', productDay)}
+              </p>
+            ) : null}
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
               <LuxuryButton
                 variant="primary"
@@ -324,33 +377,7 @@ export function BookingDrawerModal({
               </div>
             ) : null}
 
-            <div>
-              <label className="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase">
-                {isProductMode ? tr('Pickup Branch') : homeService ? tr('Team From') : tr('Preferred Studio')}
-              </label>
-              <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                {BRANCH_LOCATIONS.map((branch) => {
-                  const active = branch.id === selectedBranch.id;
-                  return (
-                    <button
-                      key={branch.id}
-                      type="button"
-                      onClick={() => setBranchId(branch.id)}
-                      className={`rounded-[2px] border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
-                        active
-                          ? 'border-[#D4AA56] bg-[#14100B] text-[#FFFFFF]'
-                          : 'border-[#FAF6EE]/15 bg-[#050403] text-[#D0C8BC] hover:border-[#D4AA56]/45'
-                      }`}
-                    >
-                      <p className="text-xs font-semibold tracking-[0.08em] uppercase">
-                        {branch.city}
-                      </p>
-                      <p className="mt-0.5 text-[11px] leading-snug opacity-80">{branch.address}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+            {isProductMode ? null : branchChoice}
 
             {isProductMode ? (
               <div>
@@ -448,6 +475,18 @@ export function BookingDrawerModal({
               </>
             )}
 
+            {isProductMode ? (
+              <FulfilmentFields
+                value={fulfilment}
+                onChange={setFulfilment}
+                idPrefix="concierge-product"
+                labelClass="block text-[11px] font-medium tracking-[0.14em] text-[#D0C8BC] uppercase"
+                inputClass="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"
+              >
+                {branchChoice}
+              </FulfilmentFields>
+            ) : null}
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label
@@ -498,7 +537,7 @@ export function BookingDrawerModal({
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder={
                   isProductMode
-                    ? tr('Any pickup note or question')
+                    ? tr('Any note or question')
                     : tr('Preferred style, length, or request')
                 }
                 className="mt-2 w-full rounded-[2px] border border-[#FAF6EE]/40 bg-[#14100B] px-3.5 py-3 text-base text-[#FFFFFF] placeholder:text-[#9A9082] focus:border-[#D4AA56] focus:ring-1 focus:ring-[#D4AA56] focus:outline-none"

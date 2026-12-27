@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from 'react';
 import { BEAUTY_PRODUCTS, BRANCH_LOCATIONS, type ProductItem } from '../data/brand';
+import { branchLabel } from '../lib/booking';
 import { supabase } from '../lib/supabase';
 import { tr } from '../lib/i18n';
 
@@ -167,8 +168,24 @@ function toBranchId(value: unknown): string {
   return (BRANCH_LOCATIONS.find((branch) => branch.id === value) ?? BRANCH_LOCATIONS[0]).id;
 }
 
+// The database only accepts the three English names. The French ones are
+// translated; any other slot typed in the admin area stays in the summary.
+const TIME_WINDOWS: Record<string, string> = {
+  Morning: 'Morning',
+  Afternoon: 'Afternoon',
+  Evening: 'Evening',
+  Matin: 'Morning',
+  'Après-midi': 'Afternoon',
+  Soir: 'Evening',
+};
+
+function storedTimeWindow(slot: string | undefined): string | null {
+  return (slot && TIME_WINDOWS[slot]) || null;
+}
+
 function getBranchName(branchId: string): string {
-  return BRANCH_LOCATIONS.find((branch) => branch.id === branchId)?.name ?? branchId;
+  const branch = BRANCH_LOCATIONS.find((item) => item.id === branchId);
+  return branch ? branchLabel(branch) : branchId;
 }
 
 function readGuestCart(): CartItem[] {
@@ -528,7 +545,7 @@ export function ClientStoreProvider({ children }: { children: ReactNode }) {
           phone: entry.phone,
           summary: entry.summary,
           preferred_date: entry.preferredDate ?? null,
-          time_window: entry.timeWindow ?? null,
+          time_window: storedTimeWindow(entry.timeWindow),
           items: entry.items ?? null,
           notes: entry.notes || null,
         }).abortSignal(controller.signal);

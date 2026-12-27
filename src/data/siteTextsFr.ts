@@ -24,7 +24,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'home.studios.title1': 'Deux adresses,',
   'home.studios.title2': 'une seule exigence',
   'home.studios.text':
-    'Rendez-vous dans notre salon phare de Pasig ou dans notre barbier de Taguig pour une coiffure précise, des soins bien-être et des portraits en studio.',
+    'Rendez-vous dans notre salon de Pasig ou dans notre barbier de Taguig pour une coiffure précise, des soins bien-être et des portraits en studio.',
   'home.studios.points':
     'ACM Building, rez-de-chaussée, De Castro, Pasig\nAFROPINAS Barbershop, Lakeview Building, Taguig\nCoupes, coiffures africaines, ongles et maquillage\nGommage, massage, soins du visage et studio photo',
   'home.reviews.eyebrow': 'Ils nous aiment',
@@ -65,7 +65,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'contactPage.title': 'Contact',
   'contactPage.subtitle': 'Pasig · Taguig · Philippines',
   'contactPage.text':
-    'Joignez notre équipe directement par téléphone, WhatsApp ou e-mail, ou envoyez une demande à notre salon phare de Pasig ou à notre barbier de Taguig.',
+    'Joignez notre équipe directement par téléphone, WhatsApp ou e-mail, ou envoyez une demande à notre salon de Pasig ou à notre barbier de Taguig.',
   'contactPage.branches.eyebrow': 'Choisissez un studio',
   'contactPage.branches.title': 'Deux studios à Manille',
   'contactPage.form.eyebrow': 'Écrivez-nous',
@@ -103,6 +103,8 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
   'booking.product.eyebrow': 'Réservation de produits',
   'booking.product.title': 'Réservez vos produits AFROPINAS',
   'booking.times': 'Matin\nAprès-midi\nSoir',
+  'booking.delivery.label': 'Livraison',
+  'booking.delivery.note': 'Nous vous contactons pour confirmer la livraison et son coût avant d’envoyer votre commande.',
   'booking.home.label': 'Service à domicile',
   'booking.home.note': 'Notre équipe se déplace chez vous, dans votre condo ou à votre hôtel. Nous vous appelons pour confirmer les détails avant le rendez-vous.',
 
@@ -119,7 +121,7 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
 
   'seo.about.title': 'À propos d’AFROPINAS | Salon afro et barbier à Pasig et Taguig',
   'seo.about.description':
-    'Découvrez AFROPINAS : une maison de beauté africaine et philippine, avec un salon phare à Pasig et un barbier à Taguig, à Manille.',
+    'Découvrez AFROPINAS : une maison de beauté africaine et philippine, avec un salon à Pasig et un barbier à Taguig, à Manille.',
   'seo.services.title': 'Tresses, dégradés, ongles et spa à Pasig et Taguig | AFROPINAS',
   'seo.services.description':
     'Tresses sans nœuds, nattes collées, locks, dégradés, coloration, ongles, maquillage, massage, soins du visage et photo en studio. Réservez en ligne ou sur WhatsApp.',
@@ -131,5 +133,5 @@ export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
     'De vrais looks AFROPINAS : tresses, dégradés, nail art, maquillage et soins spa dans nos studios de Pasig et Taguig.',
   'seo.contact.title': 'Contact et horaires | AFROPINAS Pasig et Taguig',
   'seo.contact.description':
-    'Appelez, écrivez sur WhatsApp ou par e-mail à AFROPINAS. Adresses et horaires de notre salon phare de Pasig et de notre barbier de Taguig.',
+    'Appelez, écrivez sur WhatsApp ou par e-mail à AFROPINAS. Adresses et horaires de notre salon de Pasig et de notre barbier de Taguig.',
 };

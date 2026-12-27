@@ -35,7 +35,7 @@ export function ShopTeaserSection() {
           </span>
           <span className="inline-flex items-center gap-2">
             <MapPin className="h-4 w-4 shrink-0 text-[#D4AA56]" aria-hidden="true" />
-            {tr('Pick up at the studio: {0}', cities)}
+            {tr(t('booking.delivery.label') ? 'Pickup in {0}, or delivery' : 'Pick up at the studio: {0}', cities)}
           </span>
         </p>
 
