@@ -54,8 +54,8 @@ export const SITE_TEXT_GROUPS = [
     id: 'hero',
     label: 'Accueil : bannière',
     fields: [
-      { key: 'hero.title1', label: 'Titre, première ligne', value: 'Beauty. Luxury.', max: 30 },
-      { key: 'hero.title2', label: 'Titre, ligne dorée', value: 'Confidence.', max: 18 },
+      { key: 'hero.title1', label: 'Titre, première ligne', value: 'Barbershop - Fashion', max: 30 },
+      { key: 'hero.title2', label: 'Titre, ligne dorée', value: 'Wellness - Photography', max: 30 },
       { key: 'hero.subtitle', label: 'Sous-titre', value: 'AFROPINAS Salon & Studio', max: 34 },
       { key: 'hero.text', label: 'Texte', kind: 'long', value: 'Experience world-class African and Filipino & Asian hairstyles, barbering, beauty, wellness & studio photography in Pasig and Taguig.' },
       { key: 'hero.trust.before', label: 'Preuve client, début', value: 'Trusted by', max: 30 },

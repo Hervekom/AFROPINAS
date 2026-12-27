@@ -4,8 +4,8 @@ import type { SiteTextKey } from './siteTexts';
 // each of them; a text left out here is shown in English.
 
 export const SITE_TEXTS_FR: Partial<Record<SiteTextKey, string>> = {
-  'hero.title1': 'Beauté. Luxe.',
-  'hero.title2': 'Confiance.',
+  'hero.title1': 'Barbier - Mode',
+  'hero.title2': 'Bien-être - Photographie',
   'hero.subtitle': 'AFROPINAS Salon & Studio',
   'hero.text':
     'Coiffures africaines, philippines et asiatiques, barbier, beauté, bien-être et photographie en studio d’exception, à Pasig et Taguig.',

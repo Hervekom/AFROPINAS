@@ -103,10 +103,10 @@ export function HeroSection({ onOpenBooking, onExploreServices }: HeroSectionPro
               </span>
             ) : null}
             <h1 className="font-display font-medium leading-[1.02]">
-              <span className="block text-[40px] text-[#FFFFFF] sm:text-5xl lg:text-[64px] xl:text-[76px]">
+              <span className="block text-[clamp(26px,8.6vw,48px)] text-[#FFFFFF] lg:text-[44px] xl:text-[54px]">
                 {t('hero.title1')}
               </span>
-              <span className="text-champagne-gradient mt-1 block text-[40px] sm:text-5xl lg:text-[64px] xl:text-[76px]">
+              <span className="text-champagne-gradient mt-1 block pb-[0.15em] text-[clamp(26px,8.6vw,48px)] lg:text-[44px] xl:text-[54px]">
                 {t('hero.title2')}
               </span>
             </h1>
