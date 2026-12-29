@@ -16,6 +16,17 @@
       "destination": "/api/share-preview?id=:id"
     },
     {
+      "source": "/services/style/:id/:name*",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(facebookexternalhit|Facebot|meta-externalagent|WhatsApp|Viber|Twitterbot|TelegramBot|Pinterest|LinkedInBot|Slackbot|Discordbot|SkypeUriPreview).*"
+        }
+      ],
+      "destination": "/api/share-preview?type=style&id=:id"
+    },
+    {
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }

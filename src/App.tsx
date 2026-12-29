@@ -53,8 +53,8 @@ export default function App() {
   const [selectedProductName, setSelectedProductName] = useState(BEAUTY_PRODUCTS[0]?.name ?? '');
 
   useEffect(() => {
-    // The shop has many pages, which set their own title and description.
-    if (currentPage !== 'products') applyPageSeo(currentPage);
+    // The shop and the services have many pages, which set their own title and description.
+    if (currentPage !== 'products' && currentPage !== 'services') applyPageSeo(currentPage);
   }, [currentPage]);
 
   useEffect(() => {

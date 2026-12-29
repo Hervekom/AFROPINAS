@@ -1,11 +1,13 @@
-import { ArrowLeft, ArrowRight, Calendar, Check, Clock, MessageCircle } from 'lucide-react';
-import { useEffect, useState, type MouseEvent } from 'react';
+import { ArrowLeft, ArrowRight, Calendar, Check, Clock, MessageCircle, Share2 } from 'lucide-react';
+import { useCallback, useEffect, useState, type MouseEvent } from 'react';
 import { DETAILED_SERVICE_CATALOG, getServiceGroup, STYLE_ITEMS, type DetailedServiceItem, type StyleItem } from '../data/brand';
 import { CONTACT, t } from '../data/siteTexts';
 import { englishField } from '../data/siteContent';
 import { PageHeroBackdrop } from '../components/brand/PageHeroBackdrop';
 import { ConversionBannerSection } from '../components/sections/ConversionBannerSection';
+import { ShareButtons, ShareDialog, type Shareable } from '../components/shop/ShareProduct';
 import { tr } from '../lib/i18n';
+import { applyPageSeo, applySeo } from '../lib/seo';
 import { slugify } from '../lib/slug';
 import { getServiceOptions, isOptionLine, ServiceOptionButtons } from '../components/brand/ServiceOptions';
 
@@ -191,34 +193,70 @@ export function servicePagePath(serviceId: string): string {
   return section ? `/services/${category.slug}#section-${slugify(section)}` : `/services/${category.slug}`;
 }
 
+const STYLE_PAGES = 'style';
+
+/**
+ * Address of the page of one style: "/services/style/african-men-afro/afro".
+ * It has neither the category nor the service, so that a shared link still
+ * works after they are renamed in the admin area.
+ */
+function stylePagePath(style: StyleItem): string {
+  const englishName = englishField('styles', style.id, 'name');
+  const name = slugify(typeof englishName === 'string' && englishName.trim() ? englishName : style.name);
+  return `/services/${STYLE_PAGES}/${encodeURIComponent(style.id)}${name ? `/${name}` : ''}`;
+}
+
+function shareableStyle(style: StyleItem): Shareable {
+  const service = DETAILED_SERVICE_CATALOG.find((item) => item.id === style.serviceId);
+  return {
+    name: [style.name, service?.title].filter(Boolean).join(' · '),
+    imageSrc: style.imageSrc,
+    url: stylePagePath(style),
+  };
+}
+
 /** One style with its photo. A click opens the booking form on its service. */
 function StyleCard({ style, onBook }: { style: StyleItem; onBook: () => void }) {
+  const [sharing, setSharing] = useState(false);
+  const closeShare = useCallback(() => setSharing(false), []);
   return (
-    <button
-      type="button"
-      onClick={onBook}
-      className="group flex w-full cursor-pointer flex-col overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors hover:border-[#E8C97E]"
-    >
-      <span className="relative block aspect-[4/5] w-full overflow-hidden bg-[#0A0806]">
-        <img
-          src={style.imageSrc}
-          alt={style.imageAlt || style.name}
-          loading="lazy"
-          decoding="async"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-      </span>
-      <span className="block border-t border-[#D4AA56]/25 px-3 py-2.5">
-        <span className="block font-display text-base leading-tight text-[#FFFFFF] lg:text-lg">{style.name}</span>
-        {style.description ? (
-          <span className="mt-0.5 block text-[11px] leading-snug text-[#D0C8BC] line-clamp-2">{style.description}</span>
-        ) : null}
-        <span className="mt-1 block text-xs font-semibold text-[#E8C97E]">
-          {tr('Book')} <span aria-hidden="true">→</span>
+    <div className="relative">
+      <button
+        type="button"
+        onClick={onBook}
+        className="group flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-[8px] border border-[#D4AA56]/30 bg-[#120E0A] text-left transition-colors hover:border-[#E8C97E]"
+      >
+        <span className="relative block aspect-[4/5] w-full overflow-hidden bg-[#0A0806]">
+          <img
+            src={style.imageSrc}
+            alt={style.imageAlt || style.name}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+          />
         </span>
-      </span>
-    </button>
+        <span className="block border-t border-[#D4AA56]/25 px-3 py-2.5">
+          <span className="block font-display text-base leading-tight text-[#FFFFFF] lg:text-lg">{style.name}</span>
+          {style.description ? (
+            <span className="mt-0.5 block text-[11px] leading-snug text-[#D0C8BC] line-clamp-2">{style.description}</span>
+          ) : null}
+          <span className="mt-1 block text-xs font-semibold text-[#E8C97E]">
+            {tr('Book')} <span aria-hidden="true">→</span>
+          </span>
+        </span>
+      </button>
+      <button
+        type="button"
+        onClick={() => setSharing(true)}
+        aria-label={tr('Share: {0}', style.name)}
+        title={tr('Share this style')}
+        className="absolute top-2 right-2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#D4AA56]/45 bg-[#050403]/75 text-[#E8C97E] backdrop-blur-sm transition-colors hover:border-[#E8C97E] hover:text-[#FFFFFF]"
+      >
+        <Share2 className="h-4 w-4" aria-hidden="true" />
+      </button>
+      {sharing ? <ShareDialog product={shareableStyle(style)} title={tr('Share this style')} onClose={closeShare} /> : null}
+    </div>
   );
 }
 
@@ -259,6 +297,23 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
   const current = categories.find((category) => category.slug === categoryPart);
   const currentService = servicePart ? current?.services.find((service) => service.id === servicePart) : undefined;
 
+  const currentStyle =
+    categoryPart === STYLE_PAGES ? STYLE_ITEMS.find((style) => style.id === servicePart && style.imageSrc) : undefined;
+  const styleCategory = categories.find((category) =>
+    category.services.some((service) => service.id === currentStyle?.serviceId),
+  );
+  const styleService = styleCategory?.services.find((service) => service.id === currentStyle?.serviceId);
+
+  const seoStyle = styleService ? currentStyle : undefined;
+  const seoTitle = seoStyle ? `${seoStyle.name} · ${styleService?.title} | AFROPINAS` : '';
+  const seoDescription = seoStyle ? seoStyle.description || seoStyle.imageAlt || styleService?.description || '' : '';
+  const seoPath = seoStyle ? stylePagePath(seoStyle) : '';
+  const seoImage = seoStyle && !seoStyle.imageSrc.endsWith('.svg') ? seoStyle.imageSrc : undefined;
+  useEffect(() => {
+    if (seoPath) applySeo({ title: seoTitle, description: seoDescription, path: seoPath, image: seoImage });
+    else applyPageSeo('services');
+  }, [seoTitle, seoDescription, seoPath, seoImage]);
+
   const openCategory = (nextSlug: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
@@ -272,7 +327,16 @@ export function ServicesPage({ onOpenBooking }: ServicesPageProps) {
 
   return (
     <div className="bg-[#050403] text-[#FAF6EE]">
-      {current && currentService ? (
+      {currentStyle && styleCategory && styleService ? (
+        <StylePage
+          key={currentStyle.id}
+          style={currentStyle}
+          category={styleCategory}
+          service={styleService}
+          openCategory={openCategory}
+          onBook={bookService}
+        />
+      ) : current && currentService ? (
         <StylesPage
           category={current}
           service={currentService}
@@ -533,6 +597,82 @@ function CategoryPage({
         </div>
       </section>
     </>
+  );
+}
+
+/** The page of one style, where a shared link leads. */
+function StylePage({
+  style,
+  category,
+  service,
+  openCategory,
+  onBook,
+}: {
+  style: StyleItem;
+  category: ServiceCategory;
+  service: DetailedServiceItem;
+  openCategory: (slug: string) => (event: MouseEvent<HTMLAnchorElement>) => void;
+  onBook: (service: DetailedServiceItem) => void;
+}) {
+  const audience = AUDIENCES.find((item) => item === style.audience);
+  const listSlug = [category.slug, service.id, audience].filter(Boolean).join('/');
+  const family = stylesOf(service).filter((item) => item.audience === style.audience);
+  // The styles that follow this one in the list, then those from its start.
+  const position = family.indexOf(style);
+  const others = [...family.slice(position + 1), ...family.slice(0, position)].slice(0, 6);
+
+  return (
+    <section aria-label={style.name} className="bg-[#050403] pt-6 pb-10 lg:pt-10 lg:pb-14">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <a
+          href={`/services/${listSlug}`}
+          onClick={openCategory(listSlug)}
+          className="inline-flex min-h-10 items-center gap-2 text-xs font-semibold text-[#E8C97E] hover:text-[#FFFFFF]"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          {[service.title, audience ? audienceName(audience) : ''].filter(Boolean).join(' · ')}
+        </a>
+        <div className="mt-4 grid gap-6 md:grid-cols-[minmax(0,380px)_minmax(0,1fr)] md:gap-10">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[10px] border border-[#D4AA56]/35 bg-[#0A0806]">
+            <img
+              src={style.imageSrc}
+              alt={style.imageAlt || style.name}
+              decoding="async"
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+          </div>
+          <div className="md:self-center">
+            <p className="text-[11px] font-medium tracking-[0.22em] text-[#D4AA56] uppercase">{service.title}</p>
+            <h1 className="mt-2 font-display text-4xl leading-[1.05] text-[#FFFFFF] sm:text-5xl">{style.name}</h1>
+            {style.description ? <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#E5DDD0]">{style.description}</p> : null}
+            <ServicePriceLine priceFrom={service.priceFrom} duration={service.duration} className="mt-4" />
+            <button
+              type="button"
+              onClick={() => onBook(service)}
+              className="btn-gold-metallic mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[6px] px-5 text-xs font-semibold tracking-[0.12em] uppercase"
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              {tr('Book this style')}
+            </button>
+            <div className="mt-7 border-t border-[#D4AA56]/25 pt-5">
+              <h2 className="mb-3 font-sans text-sm font-semibold">{tr('Share this style')}</h2>
+              <ShareButtons product={shareableStyle(style)} />
+            </div>
+          </div>
+        </div>
+        {others.length > 0 ? (
+          <div className="mt-12">
+            <h2 className="font-display text-2xl text-[#FFFFFF] lg:text-3xl">{tr('More styles')}</h2>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
+              {others.map((item) => (
+                <StyleCard key={item.id} style={item} onBook={() => onBook(service)} />
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </section>
   );
 }
 
