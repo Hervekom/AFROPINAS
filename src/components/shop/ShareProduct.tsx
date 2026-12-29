@@ -1,8 +1,16 @@
 import { Check, Link2, Mail, Share2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import type { ShopProduct } from '../../lib/catalog';
 import { tr } from '../../lib/i18n';
 import { NETWORK_ICONS } from './networkIcons';
+
+/** What can be shared: a product of the shop, or a style of the salon. */
+export interface Shareable {
+  name: string;
+  price?: string;
+  imageSrc: string;
+  /** Address on the site, without the domain. */
+  url: string;
+}
 
 interface Network {
   id: keyof typeof NETWORK_ICONS;
@@ -12,7 +20,7 @@ interface Network {
   phoneOnly?: boolean;
 }
 
-function networksFor(product: ShopProduct, url: string): Network[] {
+function networksFor(product: Shareable, url: string): Network[] {
   const text = [product.name, product.price].filter(Boolean).join(' · ');
   const u = encodeURIComponent(url);
   const message = encodeURIComponent(`${text}\n${url}`);
@@ -31,8 +39,8 @@ function networksFor(product: ShopProduct, url: string): Network[] {
 const buttonClass =
   'inline-flex h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#D4AA56]/45 bg-[#0A0806] px-3 text-xs font-medium text-[#E8C97E] transition-colors hover:border-[#E8C97E] hover:bg-[#D4AA56]/10 hover:text-[#FFFFFF]';
 
-/** Buttons that share the address of a product. */
-export function ShareButtons({ product }: { product: ShopProduct }) {
+/** Buttons that share the address of a product or a style. */
+export function ShareButtons({ product }: { product: Shareable }) {
   const [copied, setCopied] = useState(false);
   const [failed, setFailed] = useState(false);
   const url = `${window.location.origin}${product.url}`;
@@ -104,7 +112,15 @@ export function ShareButtons({ product }: { product: ShopProduct }) {
   );
 }
 
-export function ShareDialog({ product, onClose }: { product: ShopProduct; onClose: () => void }) {
+export function ShareDialog({
+  product,
+  title = tr('Share this product'),
+  onClose,
+}: {
+  product: Shareable;
+  title?: string;
+  onClose: () => void;
+}) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') onClose();
@@ -127,7 +143,7 @@ export function ShareDialog({ product, onClose }: { product: ShopProduct; onClos
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <h2 id="share-title" className="font-display text-2xl">
-              {tr('Share this product')}
+              {title}
             </h2>
             <p className="mt-1 line-clamp-2 text-xs text-[#D0C8BC]">{product.name}</p>
           </div>
